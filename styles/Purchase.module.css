@@ -1,0 +1,121 @@
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px var(--spacing_24px);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.badge {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--foreground_secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing_16px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  border: 1px solid var(--stroke_separator);
+  border-radius: var(--radius_cards_large);
+  text-align: center;
+  transition: box-shadow var(--transition_duration) var(--transition_timing_function), border-color var(--transition_duration) var(--transition_timing_function);
+  position: relative;
+}
+
+.card:hover {
+  box-shadow: var(--elevation_m);
+  border-color: var(--accents_accent);
+}
+
+.popular {
+  border-color: var(--accents_accent);
+  box-shadow: 0 0 0 2px var(--accents_accent);
+}
+
+.popularBadge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accents_accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius_full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stars {
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.starsLabel {
+  font-size: 14px;
+  color: var(--foreground_secondary);
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.buyBtn {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--accents_accent);
+  color: #fff;
+  border-radius: var(--radius_buttons_medium);
+  transition: background var(--transition_duration_fast);
+}
+
+.buyBtn:hover {
+  background: var(--accents_accent_hover);
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 32px var(--spacing_16px);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

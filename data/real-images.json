@@ -1,0 +1,41 @@
+﻿{
+    "collection_image":  "https://nft.fragment.com/collection/vicecream.webp",
+    "nft_lottie_pattern":  "https://nft.fragment.com/gift/vicecream-{id}.lottie.json",
+    "collection_image_500":  "https://cache.tonapi.io/imgproxy/CAPnQp2ctX905dBN6Mir0zfT7NzoVD2Oe0SAbFF2GfU/rs:fill:500:500:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2NvbGxlY3Rpb24vdmljZWNyZWFtLndlYnA.webp",
+    "image_proxy_base":  "https://cache.tonapi.io/imgproxy/",
+    "verified_images":  [
+                            {
+                                "url":  "https://nft.fragment.com/collection/vicecream.webp",
+                                "type":  "collection"
+                            },
+                            {
+                                "url":  "https://nft.fragment.com/gift/vicecream-219043.webp",
+                                "type":  "nft"
+                            },
+                            {
+                                "url":  "https://nft.fragment.com/gift/vicecream-186608.webp",
+                                "type":  "nft"
+                            },
+                            {
+                                "url":  "https://nft.fragment.com/gift/vicecream-265180.webp",
+                                "type":  "nft"
+                            },
+                            {
+                                "url":  "https://nft.fragment.com/gift/vicecream-89899.webp",
+                                "type":  "nft"
+                            },
+                            {
+                                "url":  "https://nft.fragment.com/gift/vicecream-141779.webp",
+                                "type":  "nft"
+                            },
+                            {
+                                "url":  "https://cache.tonapi.io/imgproxy/CAPnQp2ctX905dBN6Mir0zfT7NzoVD2Oe0SAbFF2GfU/rs:fill:500:500:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2NvbGxlY3Rpb24vdmljZWNyZWFtLndlYnA.webp",
+                                "type":  "proxy"
+                            },
+                            {
+                                "url":  "https://s.getgems.io/nft/c/695ac26a77cdca038feee35b/avatar/1695277.png",
+                                "type":  "getgems"
+                            }
+                        ],
+    "nft_image_pattern":  "https://nft.fragment.com/gift/vicecream-{id}.webp"
+}

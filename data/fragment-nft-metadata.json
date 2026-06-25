@@ -1,0 +1,20 @@
+﻿{
+    "name":  "Vice Cream #219043",
+    "description":  "An exclusive Vice Cream with the appearance Love Glazed on a Pistachio background with Mask icons.",
+    "image":  "https://nft.fragment.com/gift/vicecream-219043.webp",
+    "attributes":  [
+                       {
+                           "trait_type":  "Model",
+                           "value":  "Love Glazed"
+                       },
+                       {
+                           "trait_type":  "Backdrop",
+                           "value":  "Pistachio"
+                       },
+                       {
+                           "trait_type":  "Symbol",
+                           "value":  "Mask"
+                       }
+                   ],
+    "lottie":  "https://nft.fragment.com/gift/vicecream-219043.lottie.json"
+}

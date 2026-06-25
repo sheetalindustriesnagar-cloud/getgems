@@ -1,0 +1,234 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "responseTimeMs": 982,
+  "body": {
+    "data": {
+      "allGetSaleDataGetgems": {
+        "nodes": [
+          {
+            "accountRawAddress": "0:d1194b66a9a9a7463c56871c6e54980751f477acb93c1498bf01f2b5905deb75",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:fb505ce0d8f95fa6b70072746e975ae4fa64cb71adf10a98b6bc681d9c52478e",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "5000000000",
+            "marketplaceFee": "250000000",
+            "royaltyAmount": "500000000",
+            "isComplete": false,
+            "createdAt": "1655941306"
+          },
+          {
+            "accountRawAddress": "0:51bb719ad174cb395d757be20f35e0085e80d3fd15c3993ebe9501196f8f0086",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:60e84ae2b035c2dc1eac4f53ce1bcf6ec492797559edd0b94bd3b7279aca9005",
+            "nftOwnerRawAddress": "0:dddcddf5694118082b81ba6f0a8b44c5a3d1686cee8dec60aed2716eecac9f99",
+            "fullPrice": "1000000000",
+            "marketplaceFee": "50000000",
+            "royaltyAmount": "100000000",
+            "isComplete": false,
+            "createdAt": "1708878426"
+          },
+          {
+            "accountRawAddress": "0:07ea26eb49542b94eb34c810e385f3a1a12e475fa991d89ab4e75444dd468fe6",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:3cb4ae89e0196afa5246dbd19aa4f0c825456a1a0d1e0ac5ba8920a0c8f557a1",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "150000000000",
+            "marketplaceFee": "7500000000",
+            "royaltyAmount": "7500000000",
+            "isComplete": false,
+            "createdAt": "1651065020"
+          },
+          {
+            "accountRawAddress": "0:bbb623ed378307f6ff1d4c48a341fe80e921bda0886741eb1dc98d87989003b7",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:13097028faf956b85e1e510a0f8034f37f3bf9a5912147c3d191fea1fcfabbc4",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "500000000000",
+            "marketplaceFee": "25000000000",
+            "royaltyAmount": "50000000000",
+            "isComplete": false,
+            "createdAt": "1651065215"
+          },
+          {
+            "accountRawAddress": "0:408cb1c7433f7f2cef627b81ce3c4dc368d85d12a9e7837c8b2ea2e76db0b659",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:3cb4ae89e0196afa5246dbd19aa4f0c825456a1a0d1e0ac5ba8920a0c8f557a1",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "150000000000",
+            "marketplaceFee": "7500000000",
+            "royaltyAmount": "7500000000",
+            "isComplete": false,
+            "createdAt": "1651065238"
+          },
+          {
+            "accountRawAddress": "0:81a6e1fc171d0fc059ead35e58d002043bd1d6597b4561607dc49d0d553b2f0c",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:13097028faf956b85e1e510a0f8034f37f3bf9a5912147c3d191fea1fcfabbc4",
+            "nftOwnerRawAddress": "0:455df84ab89f211abc2d76d35049e5b4c9f00a79816a5d9170dce01f863d928e",
+            "fullPrice": "500000000000",
+            "marketplaceFee": "25000000000",
+            "royaltyAmount": "50000000000",
+            "isComplete": false,
+            "createdAt": "1651065304"
+          },
+          {
+            "accountRawAddress": "0:1fe538a1ce5168dcddae9dfcc8e908bf8207a5a87b52741bbe3b6a2e0c88bfea",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:6a24903e434fbb68fd1dbc7a1aa62a672a3058e07064d51f3464c1f6d5df78e6",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "150000000000",
+            "marketplaceFee": "7500000000",
+            "royaltyAmount": "7500000000",
+            "isComplete": false,
+            "createdAt": "1651065333"
+          },
+          {
+            "accountRawAddress": "0:d45c84ae2e3cdda03c9a18509c21f8d9ff0ba852a4eed2fcbeecc6e8d56f11ee",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:6a24903e434fbb68fd1dbc7a1aa62a672a3058e07064d51f3464c1f6d5df78e6",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "150000000000",
+            "marketplaceFee": "7500000000",
+            "royaltyAmount": "7500000000",
+            "isComplete": false,
+            "createdAt": "1651065595"
+          },
+          {
+            "accountRawAddress": "0:11e9b972c58fdd9c85351e9e21ef8e3ab4bbd4863e2459733a90123d67f1b2e5",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:c1e0ecc3912f3b95aa2f4ba4cc5f4ecfc63812c4fcea2c74cba9933bb4ca7412",
+            "nftOwnerRawAddress": "0:455df84ab89f211abc2d76d35049e5b4c9f00a79816a5d9170dce01f863d928e",
+            "fullPrice": "100000000000",
+            "marketplaceFee": "5000000000",
+            "royaltyAmount": "10000000000",
+            "isComplete": false,
+            "createdAt": "1651065635"
+          },
+          {
+            "accountRawAddress": "0:a5435461b522410befb4afb2262f349b6d8c34b00d2cf8ce779dc7c223de6f03",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:41b10f957f81242048e1db449552c7d75569cd0b7deb131c270d1f48b08c824c",
+            "nftOwnerRawAddress": "0:bacc783fd09f0939e5ef2f08bca9d1774a65138ee1bd027c48cde0af49d79798",
+            "fullPrice": "50000000000",
+            "marketplaceFee": "2500000000",
+            "royaltyAmount": "5000000000",
+            "isComplete": false,
+            "createdAt": "1651065796"
+          },
+          {
+            "accountRawAddress": "0:fb0e1e1592c498708ed2fbedbb3429380a66b0b6728e02406501e9d2a1616816",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:6a24903e434fbb68fd1dbc7a1aa62a672a3058e07064d51f3464c1f6d5df78e6",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "150000000000",
+            "marketplaceFee": "7500000000",
+            "royaltyAmount": "7500000000",
+            "isComplete": false,
+            "createdAt": "1651065808"
+          },
+          {
+            "accountRawAddress": "0:2af737b9678bdf9c67167f9d933d00a3b76c41e9d6e2033820397922183247c7",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:6a24903e434fbb68fd1dbc7a1aa62a672a3058e07064d51f3464c1f6d5df78e6",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "150000000000",
+            "marketplaceFee": "7500000000",
+            "royaltyAmount": "7500000000",
+            "isComplete": false,
+            "createdAt": "1651065858"
+          },
+          {
+            "accountRawAddress": "0:8d9354a7130ce9833f7318ca987c9962f14efc454ff74d229f89eca469017899",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:ce646403c5fa6abf1ce5a619f59d9868acdf6c437e1b460d014920e0647a1081",
+            "nftOwnerRawAddress": "0:69cbcefcfba4cb32e862a891b3408c56017d3594fd40ca50ca7b1151dab24876",
+            "fullPrice": "777000000000",
+            "marketplaceFee": "38850000000",
+            "royaltyAmount": "77700000000",
+            "isComplete": false,
+            "createdAt": "1651066152"
+          },
+          {
+            "accountRawAddress": "0:2e7969cbf0d8421cfde996aed6040b92fbc50d41426583dbd7c8a365ea422739",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:3cb4ae89e0196afa5246dbd19aa4f0c825456a1a0d1e0ac5ba8920a0c8f557a1",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "300000000000",
+            "marketplaceFee": "15000000000",
+            "royaltyAmount": "15000000000",
+            "isComplete": false,
+            "createdAt": "1651066400"
+          },
+          {
+            "accountRawAddress": "0:9666fe633b1e6bd2d134ea520fefc8103bd915d1dc7cfc3c171c567fb5341afa",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:3e620fa2e7de25efa275e84e9d09827d2177a8632c645043fd16737aa6fc6aa3",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "25000000000",
+            "marketplaceFee": "1250000000",
+            "royaltyAmount": "2500000000",
+            "isComplete": false,
+            "createdAt": "1654214323"
+          },
+          {
+            "accountRawAddress": "0:45ba6c8fe63b9b1b0314dc6980524c95c62a10175afb9c3cc05fbd87349eb64c",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:3cb4ae89e0196afa5246dbd19aa4f0c825456a1a0d1e0ac5ba8920a0c8f557a1",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "150000000000",
+            "marketplaceFee": "7500000000",
+            "royaltyAmount": "7500000000",
+            "isComplete": false,
+            "createdAt": "1651067775"
+          },
+          {
+            "accountRawAddress": "0:74b9513ebd55d0dc142121ace80941df8b393524180de736f1fa946fd6c8bee3",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:f28f76c6ef9e0ae1515c430f5585bbf388e8a4715aad4e0f5dd81f96115df35d",
+            "nftOwnerRawAddress": "0:69cbcefcfba4cb32e862a891b3408c56017d3594fd40ca50ca7b1151dab24876",
+            "fullPrice": "222000000000",
+            "marketplaceFee": "11100000000",
+            "royaltyAmount": "22200000000",
+            "isComplete": false,
+            "createdAt": "1651067826"
+          },
+          {
+            "accountRawAddress": "0:81a51d384bc029424a83e3be6f3a585e119724cfa7217b5517e8539a801c0d81",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:2f65be07fe188520adf77d631714fcc32d6e7658a7d3010ef5dc91d2097fc5e0",
+            "nftOwnerRawAddress": "0:69cbcefcfba4cb32e862a891b3408c56017d3594fd40ca50ca7b1151dab24876",
+            "fullPrice": "555000000000",
+            "marketplaceFee": "27750000000",
+            "royaltyAmount": "55500000000",
+            "isComplete": false,
+            "createdAt": "1651068257"
+          },
+          {
+            "accountRawAddress": "0:1b6dfdea142203d569abe33026ab4de9f9109df500a83ae921cb53cb8757f184",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:e24c0124da965515d64fd5ea29fb4de025bf79c76437cee9233c9c097b6c7ef0",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "33000000000",
+            "marketplaceFee": "1650000000",
+            "royaltyAmount": "10890000000",
+            "isComplete": false,
+            "createdAt": "1651068529"
+          },
+          {
+            "accountRawAddress": "0:dd4556cdaa98d1e348379fb8ce2ac38eb45dc0898bcd5f1dee0498065643dd79",
+            "marketplaceRawAddress": "0:584ee61b2dff0837116d0fcb5078d93964bcbe9c05fd6a141b1bfca5d6a43e18",
+            "nftRawAddress": "0:e24c0124da965515d64fd5ea29fb4de025bf79c76437cee9233c9c097b6c7ef0",
+            "nftOwnerRawAddress": null,
+            "fullPrice": "33000000000",
+            "marketplaceFee": "1650000000",
+            "royaltyAmount": "10890000000",
+            "isComplete": false,
+            "createdAt": "1651068587"
+          }
+        ],
+        "totalCount": 572257
+      }
+    }
+  }
+}

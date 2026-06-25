@@ -1,0 +1,64 @@
+{
+  "status": 200,
+  "statusText": "OK",
+  "responseTimeMs": 325,
+  "body": {
+    "data": {
+      "allGetNftApiInfos": {
+        "nodes": [
+          {
+            "accountRawAddress": "0:1f5c6229afb499597d8440e600073ab9cee8c1aa84625c2b6571d80e9fa8cde1",
+            "version": "1",
+            "uri": "https://api.getgems.io/cnft/EQAfXGIpr7SZWX2EQOYABzq5zujBqoRiXCtlcdgOn6jN4SL3/"
+          },
+          {
+            "accountRawAddress": "0:dbe40a89098d2d860bf3e1b73298791ad771b0cf90b3176f119382ef00188b3e",
+            "version": "1",
+            "uri": "https://api.getgems.io/cnft/EQDb5AqJCY0thgvz4bcymHka13Gwz5CzF28Rk4LvABiLPoTa/"
+          },
+          {
+            "accountRawAddress": "0:181e4b406379e7f63d5d077050d22a607b83c20355d4d974c39755c96a78c8c5",
+            "version": "1",
+            "uri": "https://api.getgems.io/cnft/EQAYHktAY3nn9j1dB3BQ0ipge4PCA1XU2XTDl1XJanjIxcuD/"
+          },
+          {
+            "accountRawAddress": "0:f1bb13ee3e54927eb7e2f5f35f73f57b48c1be149bd9397a5770866c379f16e0",
+            "version": "1",
+            "uri": "https://api.getgems.io/cnft/EQDxuxPuPlSSfrfi9fNfc_V7SMG-FJvZOXpXcIZsN58W4BTU/"
+          },
+          {
+            "accountRawAddress": "0:79abd6b841c76e7dc1f6c22accaef24515e82612e9293b294d89e7262596760f",
+            "version": "1",
+            "uri": "https://api.getgems.io/cnft/EQB5q9a4QcdufcH2wirMrvJFFegmEukpOylNiecmJZZ2D5fP/"
+          },
+          {
+            "accountRawAddress": "0:4462afaa922b9449440e8fb9fcade139880dbbfd426439915beb44317cde8091",
+            "version": "1",
+            "uri": "http://127.0.0.1"
+          },
+          {
+            "accountRawAddress": "0:8163c88ed088f79bd13777284f68762fde7572e8991c97c992e12e7806724ef2",
+            "version": "1",
+            "uri": "http://127.0.0.1"
+          },
+          {
+            "accountRawAddress": "0:acce965e3ceea3e9774ab5ea9cfea3319921c9be3ea1bcfc79f97acffe93d817",
+            "version": "1",
+            "uri": "https://api.getgems.io/cnft/EQCszpZePO6j6XdKteqc_qMxmSHJvj6hvPx5-XrP_pPYF-3D/"
+          },
+          {
+            "accountRawAddress": "0:2c0e52401fcb23032680252d67c3ce479dc41f94b393c685b4e9798a8756272b",
+            "version": "1",
+            "uri": "https://society.ton.org/v1/csbts/collections/25/v1"
+          },
+          {
+            "accountRawAddress": "0:7f7135230afaba7847a13d1a5044a6842902f38e60a2782da32d900bd7eb0bea",
+            "version": "1",
+            "uri": "https://society.ton.org/v1/csbts/collections/1934/v1"
+          }
+        ],
+        "totalCount": 4561
+      }
+    }
+  }
+}

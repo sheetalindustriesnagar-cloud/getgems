@@ -1,0 +1,60 @@
+﻿{
+    "address":  "0:ad66c6bfcb1c7a9c3c6cd3b4507cee0651801b8daf9945a3c50e369adeaf4bcf",
+    "index":  -6175938130320162630,
+    "owner":  {
+                  "address":  "0:158136239adb15dd59df90c641f9efd312cfeb8664f218f4c3e5fce9d95e6c07",
+                  "name":  "Fragment Gift Minter",
+                  "is_scam":  false,
+                  "is_wallet":  true
+              },
+    "collection":  {
+                       "address":  "0:dcd3c631cd95ad94a028852c9b35cde45c09003cfb47721fa363f13a28c4376f",
+                       "name":  "Vice Creams",
+                       "description":  "Vice Creams is an exclusive NFT collection by Telegram. Owners can showcase these unique NFTs in the Gifts section of their Telegram account and ‘wear’ them — displaying them next to their names and applying the gift’s unique style to personalize their profile page."
+                   },
+    "verified":  true,
+    "metadata":  {
+                     "image":  "https://nft.fragment.com/gift/vicecream-219043.webp",
+                     "lottie":  "https://nft.fragment.com/gift/vicecream-219043.lottie.json",
+                     "attributes":  [
+                                        {
+                                            "trait_type":  "Model",
+                                            "value":  "Love Glazed"
+                                        },
+                                        {
+                                            "trait_type":  "Backdrop",
+                                            "value":  "Pistachio"
+                                        },
+                                        {
+                                            "trait_type":  "Symbol",
+                                            "value":  "Mask"
+                                        }
+                                    ],
+                     "description":  "An exclusive Vice Cream with the appearance Love Glazed on a Pistachio background with Mask icons.",
+                     "name":  "Vice Cream #219043"
+                 },
+    "previews":  [
+                     {
+                         "resolution":  "5x5",
+                         "url":  "https://cache.tonapi.io/imgproxy/HRTD-AFy6bvlXNgw_OS6FUrrrCy0598KgDYfZYgr0ko/rs:fill:5:5:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2dpZnQvdmljZWNyZWFtLTIxOTA0My53ZWJw.webp"
+                     },
+                     {
+                         "resolution":  "100x100",
+                         "url":  "https://cache.tonapi.io/imgproxy/FOKOMyDpQRf6Yhl4T5XoCBt2Fy6q1JWpgmmZxVS29fU/rs:fill:100:100:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2dpZnQvdmljZWNyZWFtLTIxOTA0My53ZWJw.webp"
+                     },
+                     {
+                         "resolution":  "500x500",
+                         "url":  "https://cache.tonapi.io/imgproxy/vLi6gm7gHiuu37IK6l1R5WkkuwSZ5JyPoEz0I_m9sQ8/rs:fill:500:500:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2dpZnQvdmljZWNyZWFtLTIxOTA0My53ZWJw.webp"
+                     },
+                     {
+                         "resolution":  "1500x1500",
+                         "url":  "https://cache.tonapi.io/imgproxy/JTheYHvv8RyLLEQ2Is6EL5z-Y5mzgqN20EMoDHE51TM/rs:fill:1500:1500:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2dpZnQvdmljZWNyZWFtLTIxOTA0My53ZWJw.webp"
+                     }
+                 ],
+    "approved_by":  [
+                        "getgems"
+                    ],
+    "trust":  "whitelist",
+    "code_hash":  "i3EeaAlnLAM13GHR2h3MQFnJcySK9we9WGJFCF6nCzI=",
+    "data_hash":  "Ishcyvi7vhl8l2nfT87HGu1sFdfGY7ESD7MJJqV2vVM="
+}

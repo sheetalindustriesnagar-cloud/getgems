@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": {
+    "data": {
+      "collections": 90756,
+      "nfts": {
+        "error": "unknown"
+      },
+      "sales": 3325568,
+      "auctions": 358919,
+      "basicSales": 106241
+    }
+  }
+}

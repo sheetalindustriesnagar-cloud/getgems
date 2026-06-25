@@ -1,0 +1,109 @@
+﻿{
+    "graphql_queries":  [
+                            {
+                                "query":  "query { allGetCollectionData(first: 10) { nodes { accountId collectionContent url nextItemIndex } } }",
+                                "name":  "allGetCollectionData"
+                            },
+                            {
+                                "query":  "query { allGetNftData(condition: {collectionRawAddress: \"0:...\"}, first: 50) { nodes { accountRawAddress collectionRawAddress index individualContent url } } }",
+                                "name":  "allGetNftData_filtered"
+                            },
+                            {
+                                "query":  "query { allGetSaleDataGetgems(first: 50) { nodes { nftRawAddress fullPrice marketplaceFee createdAt } } }",
+                                "name":  "allGetSaleDataGetgems"
+                            }
+                        ],
+    "vice_creams_collection":  {
+                                   "address":  "0:dcd3c631cd95ad94a028852c9b35cde45c09003cfb47721fa363f13a28c4376f",
+                                   "collection_image_url":  "https://nft.fragment.com/collection/vicecream.webp",
+                                   "name":  "Vice Creams",
+                                   "collection_page_url":  "https://fragment.com/gifts/vicecream",
+                                   "slug":  "vicecream",
+                                   "collection_metadata_url":  "https://nft.fragment.com/collection/vicecream.json",
+                                   "total_items":  28103,
+                                   "friendly_address":  "EQDc08YxzZWtlKAohSybNc3kXAkAPPtHch-jY_E6KMQ3b1mn"
+                               },
+    "nft_examples_from_vice_creams":  [
+                                          {
+                                              "backdrop":  "Pistachio",
+                                              "name":  "Vice Cream #219043",
+                                              "model":  "Love Glazed",
+                                              "symbol":  "Mask"
+                                          },
+                                          {
+                                              "backdrop":  "Amber",
+                                              "name":  "Vice Cream #186608",
+                                              "model":  "Gummy Bear",
+                                              "symbol":  "French Fries"
+                                          },
+                                          {
+                                              "backdrop":  "Electric Purple",
+                                              "name":  "Vice Cream #265180",
+                                              "model":  "Sub-Zero",
+                                              "symbol":  "Oxen of Fire"
+                                          },
+                                          {
+                                              "backdrop":  "Hunter Green",
+                                              "name":  "Vice Cream #89899",
+                                              "model":  "Iceman",
+                                              "symbol":  "Basketball"
+                                          },
+                                          {
+                                              "backdrop":  "Pine Green",
+                                              "name":  "Vice Cream #141779",
+                                              "model":  "Stay Chill",
+                                              "symbol":  "Coin Purse"
+                                          },
+                                          {
+                                              "backdrop":  "Gunmetal",
+                                              "name":  "Vice Cream #33755",
+                                              "model":  "Dark Lord",
+                                              "symbol":  "Unicorn Head"
+                                          }
+                                      ],
+    "data_sources":  [
+                         {
+                             "status":  "working",
+                             "url":  "https://tonapi.io/v2/",
+                             "name":  "TON API v2 REST"
+                         },
+                         {
+                             "status":  "working",
+                             "url":  "https://tonapi.io/v2/graphql",
+                             "name":  "TON API v2 GraphQL"
+                         },
+                         {
+                             "status":  "working",
+                             "url":  "https://nft.fragment.com/",
+                             "name":  "Fragment.com NFT Metadata"
+                         },
+                         {
+                             "status":  "working",
+                             "url":  "https://fragment.com/gifts",
+                             "name":  "Fragment.com Gifts"
+                         },
+                         {
+                             "status":  "working",
+                             "url":  "https://s.getgems.io/",
+                             "name":  "Getgems.io Image CDN"
+                         },
+                         {
+                             "status":  "working",
+                             "url":  "https://cache.tonapi.io/imgproxy/",
+                             "name":  "TON API Image Proxy"
+                         }
+                     ],
+    "telegram_gifts_overview":  {
+                                    "source":  "https://fragment.com/gifts",
+                                    "gift_types_url_pattern":  "https://fragment.com/gifts/{slug}",
+                                    "collection_image_pattern":  "https://nft.fragment.com/collection/{slug}.webp",
+                                    "total_gift_types":  114,
+                                    "collection_metadata_pattern":  "https://nft.fragment.com/collection/{slug}.json",
+                                    "total_gifts_minted":  1187351,
+                                    "nft_lottie_pattern":  "https://nft.fragment.com/gift/{slug}-{id}.lottie.json",
+                                    "nft_image_pattern":  "https://nft.fragment.com/gift/{slug}-{id}.webp",
+                                    "nft_metadata_pattern":  "https://nft.fragment.com/gift/{slug}-{id}.json"
+                                },
+    "last_updated":  "2026-06-23 21:29:05",
+    "notes":  "fullPrice in sales data is in nanoTON (divide by 1e9 for TON). The original collection address EQDc08YxzZWtlKAohSybNc3kXAkAPPtHch-jY_E6KMQ3b1mn is the Vice Creams collection, one of 114 Telegram Gift types."
+}

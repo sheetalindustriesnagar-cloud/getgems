@@ -1,0 +1,37 @@
+﻿{
+    "address":  "0:dcd3c631cd95ad94a028852c9b35cde45c09003cfb47721fa363f13a28c4376f",
+    "next_item_index":  -1,
+    "raw_collection_content":  "b5ee9c720101010100350000660168747470733a2f2f6e66742e667261676d656e742e636f6d2f636f6c6c656374696f6e2f76696365637265616d2e6a736f6e",
+    "metadata":  {
+                     "name":  "Vice Creams",
+                     "image":  "https://nft.fragment.com/collection/vicecream.webp",
+                     "description":  "Vice Creams is an exclusive NFT collection by Telegram. Owners can showcase these unique NFTs in the Gifts section of their Telegram account and ‘wear’ them — displaying them next to their names and applying the gift’s unique style to personalize their profile page.",
+                     "external_link":  "https://fragment.com/gifts/vicecream"
+                 },
+    "previews":  [
+                     {
+                         "resolution":  "5x5",
+                         "url":  "https://cache.tonapi.io/imgproxy/vWMobJefodvX8wZIEachxISNxDO-3CGBM3lSHKKaraA/rs:fill:5:5:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2NvbGxlY3Rpb24vdmljZWNyZWFtLndlYnA.webp"
+                     },
+                     {
+                         "resolution":  "100x100",
+                         "url":  "https://cache.tonapi.io/imgproxy/T8HgBev6jWF7ZkJr3m4f1ZIi5k2opRlJa1zul5lGOcE/rs:fill:100:100:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2NvbGxlY3Rpb24vdmljZWNyZWFtLndlYnA.webp"
+                     },
+                     {
+                         "resolution":  "500x500",
+                         "url":  "https://cache.tonapi.io/imgproxy/CAPnQp2ctX905dBN6Mir0zfT7NzoVD2Oe0SAbFF2GfU/rs:fill:500:500:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2NvbGxlY3Rpb24vdmljZWNyZWFtLndlYnA.webp"
+                     },
+                     {
+                         "resolution":  "1500x1500",
+                         "url":  "https://cache.tonapi.io/imgproxy/DEEbyguBu-LDrZDVZAn-aKHUMMrLQO3ULo2KVQP6rnI/rs:fill:1500:1500:1/g:no/aHR0cHM6Ly9uZnQuZnJhZ21lbnQuY29tL2NvbGxlY3Rpb24vdmljZWNyZWFtLndlYnA.webp"
+                     }
+                 ],
+    "approved_by":  [
+                        "getgems"
+                    ],
+    "trust":  "whitelist",
+    "source":  "TON API v2",
+    "fragment_url":  "https://fragment.com/gifts/vicecream",
+    "metadata_json_url":  "https://nft.fragment.com/collection/vicecream.json",
+    "gift_type_slug":  "vicecream"
+}

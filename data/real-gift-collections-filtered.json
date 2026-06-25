@@ -1,0 +1,155 @@
+﻿[
+    {
+        "address":  "0:bd153781094f999b189912c11b5da48ca038dc8a721040c5428c01d5c1316459",
+        "next_item_index":  0,
+        "owner":  {
+                      "address":  "0:7d04b3df099a88ad94115c76676f1c80687933cd64ef113b8159320471481cf4",
+                      "is_scam":  false,
+                      "is_wallet":  true
+                  },
+        "raw_collection_content":  "b5ee9c720102090100010c00010300c00102012002030143bff082eb663b57a00192f4a6ac467288df2dfeddb9da1bee28f6521c8bebd21f1ec004020120050600480068747470733a2f2f61717561627265657a65776176652e636f6d2f62616e362e6a70670142bf82a3537ff0dbce7eec35d69edc3a189ee6f17d82f353a553f9aa96cb0be3ce89070142bf89046f7a37ad0ea7cee73355984fa5428982f8b37c8f7bcec91f7ac71a7cd10408003a004769667423333830362066726f6d20746f6e626f756e74792e636f6d00920045786368616e6765207468697320766f756368657220666f722035303020544f4e206f6e20746865206f6666696369616c20776562736974653a20746f6e626f756e74792e636f6d",
+        "metadata":  {
+                         "description":  "Exchange this voucher for 500 TON on the official website: tonbounty.com",
+                         "name":  "Gift#3806 from tonbounty.com",
+                         "image":  "https://aquabreezewave.com/ban6.jpg"
+                     },
+        "previews":  [
+                         {
+                             "resolution":  "5x5",
+                             "url":  "https://cache.tonapi.io/imgproxy/xnDmVg7et1jTvf6o6uFKzqQLqE7htfWCRLL7tfNqVvI/rs:fill:5:5:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNi5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "100x100",
+                             "url":  "https://cache.tonapi.io/imgproxy/vwr1Wds0jWMeHzBmW4HuO5Yn25rwLHdQxJ4mQr0xyuo/rs:fill:100:100:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNi5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "500x500",
+                             "url":  "https://cache.tonapi.io/imgproxy/Ly22I0UtqK-LPUx5Ui8xVof1BYB9Z9YdVKXqWGR0wls/rs:fill:500:500:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNi5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "1500x1500",
+                             "url":  "https://cache.tonapi.io/imgproxy/J2dwnS8BfvtporZmqpgnlFIiHJIAlIBk-9Leyk23MZc/rs:fill:1500:1500:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNi5qcGc.webp"
+                         }
+                     ],
+        "approved_by":  [
+
+                        ],
+        "trust":  "blacklist"
+    },
+    {
+        "address":  "0:179f99da16cac0a184c257a1f0b99ea6c0b9f30969e81c0287aaaf36f58ac0ea",
+        "next_item_index":  59,
+        "owner":  {
+                      "address":  "0:7d04b3df099a88ad94115c76676f1c80687933cd64ef113b8159320471481cf4",
+                      "is_scam":  false,
+                      "is_wallet":  true
+                  },
+        "raw_collection_content":  "b5ee9c720102090100010c00010300c00102012002030143bff082eb663b57a00192f4a6ac467288df2dfeddb9da1bee28f6521c8bebd21f1ec004020120050600480068747470733a2f2f61717561627265657a65776176652e636f6d2f62616e342e6a70670142bf82a3537ff0dbce7eec35d69edc3a189ee6f17d82f353a553f9aa96cb0be3ce89070142bf89046f7a37ad0ea7cee73355984fa5428982f8b37c8f7bcec91f7ac71a7cd10408003a004769667423323536362066726f6d20746f6e626f756e74792e636f6d00920045786368616e6765207468697320766f756368657220666f722035303020544f4e206f6e20746865206f6666696369616c20776562736974653a20746f6e626f756e74792e636f6d",
+        "metadata":  {
+                         "description":  "Exchange this voucher for 500 TON on the official website: tonbounty.com",
+                         "name":  "Gift#2566 from tonbounty.com",
+                         "image":  "https://aquabreezewave.com/ban4.jpg"
+                     },
+        "previews":  [
+                         {
+                             "resolution":  "5x5",
+                             "url":  "https://cache.tonapi.io/imgproxy/aX8LlSr-cQLUErk3ItjcY4wco2THgkTIXkAB3X-L-p4/rs:fill:5:5:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "100x100",
+                             "url":  "https://cache.tonapi.io/imgproxy/6Olg5swCnZdNiJYCXysznYVuSjpMXlhHhNmRmPCi3sc/rs:fill:100:100:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "500x500",
+                             "url":  "https://cache.tonapi.io/imgproxy/n1mtYjkLrPUYKRvJXh2JOIFenRTbA1q9mDho93QQO6I/rs:fill:500:500:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "1500x1500",
+                             "url":  "https://cache.tonapi.io/imgproxy/RPLSd825O_wTxQgCiV1RB28qHyS0BjbwbVrXuLe1UzI/rs:fill:1500:1500:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         }
+                     ],
+        "approved_by":  [
+
+                        ],
+        "trust":  "blacklist"
+    },
+    {
+        "address":  "0:3f8bb715c742e4a13f85fab429aaf5c69249fa0c77303af65edf414860e84f0e",
+        "next_item_index":  2,
+        "owner":  {
+                      "address":  "0:3b32330929c642caef6bb8e80b157c159b0cf877449dcca8f25b5ee31ab3b006",
+                      "is_scam":  false,
+                      "is_wallet":  true
+                  },
+        "raw_collection_content":  "b5ee9c7201010101004000007c0168747470733a2f2f732e67657467656d732e696f2f6e66742f632f3639356163323661373763646361303338666565653335622f6d6574612e6a736f6e",
+        "metadata":  {
+                         "external_url":  "https://getgems.io/collection/EQA_i7cVx0LkoT-F-rQpqvXGkkn6DHcwOvZe30FIYOhPDlQA",
+                         "social_links":  [
+
+                                          ],
+                         "name":  "Telegram Gifts",
+                         "image":  "https://s.getgems.io/nft/c/695ac26a77cdca038feee35b/avatar/1695277.png",
+                         "description":  "Personal gifts",
+                         "marketplace":  "getgems.io"
+                     },
+        "previews":  [
+                         {
+                             "resolution":  "5x5",
+                             "url":  "https://cache.tonapi.io/imgproxy/dFmDjHb3i93rHLmSaZ_PZ6EwSBe31wIrKnXJibcuRQY/rs:fill:5:5:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2MvNjk1YWMyNmE3N2NkY2EwMzhmZWVlMzViL2F2YXRhci8xNjk1Mjc3LnBuZw.webp"
+                         },
+                         {
+                             "resolution":  "100x100",
+                             "url":  "https://cache.tonapi.io/imgproxy/ITqGtodpE9BS8wwFSBPIW0iU9SenjqYUBV5aXheuqoI/rs:fill:100:100:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2MvNjk1YWMyNmE3N2NkY2EwMzhmZWVlMzViL2F2YXRhci8xNjk1Mjc3LnBuZw.webp"
+                         },
+                         {
+                             "resolution":  "500x500",
+                             "url":  "https://cache.tonapi.io/imgproxy/6eZfHlgB4JgkEAmtS41bml21z9md4CVPB1o1gXb8VAU/rs:fill:500:500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2MvNjk1YWMyNmE3N2NkY2EwMzhmZWVlMzViL2F2YXRhci8xNjk1Mjc3LnBuZw.webp"
+                         },
+                         {
+                             "resolution":  "1500x1500",
+                             "url":  "https://cache.tonapi.io/imgproxy/a1TvFFasG7AXjWyCTXWhgEbOkG2jINqqvqQ69U2LLpA/rs:fill:1500:1500:1/g:no/aHR0cHM6Ly9zLmdldGdlbXMuaW8vbmZ0L2MvNjk1YWMyNmE3N2NkY2EwMzhmZWVlMzViL2F2YXRhci8xNjk1Mjc3LnBuZw.webp"
+                         }
+                     ],
+        "approved_by":  [
+
+                        ],
+        "trust":  "none"
+    },
+    {
+        "address":  "0:52d247ffce9116496091ae2a1b831e20d0dd0308306fc09cc06ecb748bb6e42a",
+        "next_item_index":  59,
+        "owner":  {
+                      "address":  "0:7d04b3df099a88ad94115c76676f1c80687933cd64ef113b8159320471481cf4",
+                      "is_scam":  false,
+                      "is_wallet":  true
+                  },
+        "raw_collection_content":  "b5ee9c720102090100010c00010300c00102012002030143bff082eb663b57a00192f4a6ac467288df2dfeddb9da1bee28f6521c8bebd21f1ec004020120050600480068747470733a2f2f61717561627265657a65776176652e636f6d2f62616e342e6a70670142bf82a3537ff0dbce7eec35d69edc3a189ee6f17d82f353a553f9aa96cb0be3ce89070142bf89046f7a37ad0ea7cee73355984fa5428982f8b37c8f7bcec91f7ac71a7cd10408003a004769667423333238372066726f6d20746f6e626f756e74792e636f6d00920045786368616e6765207468697320766f756368657220666f722035303020544f4e206f6e20746865206f6666696369616c20776562736974653a20746f6e626f756e74792e636f6d",
+        "metadata":  {
+                         "image":  "https://aquabreezewave.com/ban4.jpg",
+                         "description":  "Exchange this voucher for 500 TON on the official website: tonbounty.com",
+                         "name":  "Gift#3287 from tonbounty.com"
+                     },
+        "previews":  [
+                         {
+                             "resolution":  "5x5",
+                             "url":  "https://cache.tonapi.io/imgproxy/aX8LlSr-cQLUErk3ItjcY4wco2THgkTIXkAB3X-L-p4/rs:fill:5:5:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "100x100",
+                             "url":  "https://cache.tonapi.io/imgproxy/6Olg5swCnZdNiJYCXysznYVuSjpMXlhHhNmRmPCi3sc/rs:fill:100:100:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "500x500",
+                             "url":  "https://cache.tonapi.io/imgproxy/n1mtYjkLrPUYKRvJXh2JOIFenRTbA1q9mDho93QQO6I/rs:fill:500:500:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         },
+                         {
+                             "resolution":  "1500x1500",
+                             "url":  "https://cache.tonapi.io/imgproxy/RPLSd825O_wTxQgCiV1RB28qHyS0BjbwbVrXuLe1UzI/rs:fill:1500:1500:1/g:no/aHR0cHM6Ly9hcXVhYnJlZXpld2F2ZS5jb20vYmFuNC5qcGc.webp"
+                         }
+                     ],
+        "approved_by":  [
+
+                        ],
+        "trust":  "blacklist"
+    }
+]
