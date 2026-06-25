@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { useState, useRef } from 'react';
+import { useState } from 'react';
+import type { NextPageWithLayout } from './_app';
 import {
   banners,
   topCollectionsData,
@@ -576,3 +577,5 @@ export default function Home() {
     </>
   );
 }
+
+Home.noLayout = true;
