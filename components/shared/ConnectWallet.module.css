@@ -6,20 +6,27 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #fff;
   background: #007aff;
+  color: #fff;
   border: none;
-  border-radius: 24px;
+  padding: 8px 12px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s;
+  transition: background 0.2s;
 }
 
 .connectBtn:hover {
-  background: #005bbf;
+  background: #0062cc;
+}
+
+@media (min-width: 768px) {
+  .connectBtn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
 }
 
 .connected {

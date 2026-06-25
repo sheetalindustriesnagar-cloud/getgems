@@ -1,0 +1,240 @@
+.root {
+  background: var(--background_page, #000);
+  min-height: 100vh;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  padding-bottom: 64px;
+}
+
+.headerSection {
+  padding: 24px 16px;
+}
+
+.profileTop {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2a2a2d;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.walletAddress {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.domainLink {
+  font-size: 14px;
+  color: #3b82f6; /* Blue link */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statLabel {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+}
+
+.statValue {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.actionsRow::-webkit-scrollbar { display: none; }
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.actionBtnPrimary {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.actionBtnSecondary {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.iconOnly {
+  padding: 8px;
+}
+
+.tabsContainer {
+  display: flex;
+  gap: 24px;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 16px;
+}
+.tabsContainer::-webkit-scrollbar { display: none; }
+
+.tab {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.4);
+  padding-bottom: 12px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  background: none;
+  border-top: none; border-left: none; border-right: none;
+  cursor: pointer;
+}
+
+.tabActive {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+.toolbar {
+  padding: 0 16px;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.searchWrap {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.searchIcon {
+  color: rgba(255,255,255,0.4);
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  color: #fff;
+  height: 40px;
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+}
+
+.searchInput::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+.toolbarBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.filtersRow {
+  padding: 0 16px;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.filterSelect {
+  background: rgba(255,255,255,0.05);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.emptyImage {
+  width: 200px;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.emptyDesc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  max-width: 320px;
+}
+
+.addNftBtn {
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 100px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}

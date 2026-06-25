@@ -1,79 +1,205 @@
 import Head from 'next/head';
-import { giftTypes } from '@/data/mock';
-import { formatNumber } from '@/utils/formatters';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { giftItems } from '@/data/mock';
 import styles from '@/styles/Gifts.module.css';
 
+const DiamondIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" style={{ color: '#3069ff' }}>
+    <path d="M12 2L2 12l10 10 10-10L12 2z"/>
+  </svg>
+);
+
+const SearchIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/>
+  </svg>
+);
+
+const FilterIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+    <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+    <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+    <line x1="1" y1="14" x2="7" y2="14"></line>
+    <line x1="9" y1="8" x2="15" y2="8"></line>
+    <line x1="17" y1="16" x2="23" y2="16"></line>
+  </svg>
+);
+
+const CloverIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2a4 4 0 0 0-4 4 4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4z"/>
+  </svg>
+);
+
+const OffchainIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <line x1="3" y1="3" x2="21" y2="21" />
+    <path d="M4 12h2M18 12h2M12 4v2M12 18v2M8 8l-1.5-1.5M16 16l1.5 1.5M16 8l1.5-1.5M8 16l-1.5 1.5" />
+  </svg>
+);
+
+const HeartIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+  </svg>
+);
+
+const DownChevron = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <polyline points="6 9 12 15 18 9"/>
+  </svg>
+);
+
 export default function GiftsCollectionPage() {
+  const [visibleCount, setVisibleCount] = useState(20);
+  const [activeTab, setActiveTab] = useState('Collection');
+  const observerTarget = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && activeTab === 'Collection') {
+          setVisibleCount((prev) => Math.min(prev + 10, giftItems.length));
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (observerTarget.current) {
+      observer.observe(observerTarget.current);
+    }
+
+    return () => {
+      if (observerTarget.current) {
+        observer.unobserve(observerTarget.current);
+      }
+    };
+  }, [activeTab]);
+
+  const visibleItems = giftItems.slice(0, visibleCount);
+
   return (
     <>
       <Head>
         <title>Telegram Gifts Collection — Getgems</title>
-        <meta name="description" content="Browse, collect, and trade all 114 Telegram Gift types on Getgems." />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
       </Head>
 
-      <div className={styles.hero}>
-        <div className={styles.heroContent}>
-          <h1 className={styles.heroTitle}>Telegram Gifts</h1>
-          <p className={styles.heroSubtitle}>
-            Limited edition digital collectibles from Telegram. Send, collect, and display them on your profile.
-          </p>
-          <div className={styles.heroStats}>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatValue}>1,187,351</span>
-              <span className={styles.heroStatLabel}>Total Minted</span>
+      <div className={styles.root}>
+        {/* Header Tabs */}
+        <div className={styles.headerTabs}>
+          {['Collection', 'My Gifts', 'History', 'Stats', 'Comments'].map(tab => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`${styles.headerTab} ${activeTab === tab ? styles.headerTabActive : ''}`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        {/* Actions Bar */}
+        <div className={styles.actionsBar}>
+          <button className={styles.addBtn}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Add Gift
+          </button>
+
+          <div className={styles.toolbarRow}>
+            <div className={styles.searchWrap}>
+              <span className={styles.searchIcon}><SearchIcon /></span>
+              <input type="text" placeholder="Name or description" className={styles.searchInput} />
             </div>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatValue}>114</span>
-              <span className={styles.heroStatLabel}>Gift Types</span>
-            </div>
-            <div className={styles.heroStat}>
-              <span className={styles.heroStatValue}>520K+</span>
-              <span className={styles.heroStatLabel}>Collectors</span>
-            </div>
+            <button className={styles.iconBtn}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </button>
+            <button className={styles.iconBtn}>
+              <FilterIcon />
+            </button>
+            <button className={styles.iconBtn}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div className={styles.filtersRow}>
+            <button className={styles.filterBtn}>
+              <FilterIcon />
+            </button>
+            <button className={styles.filterBtn}>
+              Collections <DownChevron />
+            </button>
+            <button className={styles.filterBtn}>
+              Backdrop <DownChevron />
+            </button>
+            <button className={styles.filterBtn}>
+              Symbol <DownChevron />
+            </button>
           </div>
         </div>
-      </div>
 
-      <div className={styles.pageOuter}>
-        <div className={styles.page}>
-          <div className={styles.toolbar}>
-            <input type="text" placeholder="Search gifts..." className={styles.searchInput} />
-            <select className={styles.sortSelect}>
-              <option>Popular</option>
-              <option>A-Z</option>
-              <option>Minted: High to Low</option>
-              <option>Minted: Low to High</option>
-            </select>
-          </div>
+        {/* Content Area */}
+        {activeTab === 'Collection' ? (
+          <>
+            <div className={styles.grid}>
+              {visibleItems.map((item, i) => (
+                <Link key={item.id} href={`/nft/${item.id}`} className={styles.card}>
+                  <div className={`${styles.cardImageWrap} ${i % 2 !== 0 ? styles.altBg : ''}`}>
+                    <div className={styles.cloverIcon}><CloverIcon /></div>
+                    <div className={styles.offchainPill}>
+                      <OffchainIcon /> {item.collection}
+                    </div>
+                    <img src={item.image} alt={item.name} className={styles.cardMainImage} />
+                  </div>
+                  <div className={styles.cardFooter}>
+                    <div className={styles.cardFooterTop}>
+                      <div className={styles.cardHeart}>
+                        <HeartIcon /> 1
+                      </div>
+                      <div className={styles.cardMore}>...</div>
+                    </div>
+                    <div className={styles.cardName}>{item.name}</div>
+                    <div className={styles.cardPriceRow}>
+                      <DiamondIcon /> {item.price}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
 
-          <div className={styles.grid}>
-            {giftTypes.map((gift) => (
-              <Link
-                key={gift.slug}
-                href={`/collection/gift_${gift.slug}`}
-                className={styles.giftCard}
-              >
-                <div className={styles.giftImageWrap}>
-                  <img
-                    src={`https://nft.fragment.com/collection/${gift.slug}.webp`}
-                    alt={gift.name}
-                    className={styles.giftImage}
-                    loading="lazy"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.src = 'https://nft.fragment.com/collection/vicecream.webp';
-                    }}
-                  />
-                </div>
-                <div className={styles.giftInfo}>
-                  <h3 className={styles.giftName}>{gift.name}</h3>
-                  <span className={styles.giftCount}>{formatNumber(gift.count)} minted</span>
-                </div>
-              </Link>
-            ))}
+            {/* Intersection Observer Target */}
+            {visibleCount < giftItems.length && (
+              <div ref={observerTarget} className={styles.loadingSpinner}>
+                Loading more...
+              </div>
+            )}
+          </>
+        ) : (
+          <div className={styles.emptyState}>
+            <div className={styles.emptyIcon}>
+              <FilterIcon />
+            </div>
+            <div className={styles.emptyTitle}>Nothing here yet</div>
+            <div className={styles.emptyDesc}>
+              This {activeTab.toLowerCase()} section is currently empty.
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </>
   );
