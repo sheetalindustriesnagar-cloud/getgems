@@ -1,7 +1,7 @@
 .card {
   background: var(--background_content);
   border: 1px solid var(--stroke_separator);
-  border-radius: var(--radius_cards_small);
+  border-radius: 22px;
   overflow: hidden;
   text-decoration: none;
   color: var(--foreground_primary);
@@ -58,10 +58,10 @@
 }
 
 .info {
-  padding: var(--spacing_12px);
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing_4px);
+  gap: 8px;
   flex: 1;
 }
 
@@ -80,7 +80,7 @@
 }
 
 .collectionName {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--foreground_secondary);
   font-weight: 500;
   overflow: hidden;
@@ -89,7 +89,7 @@
 }
 
 .nftName {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--foreground_primary);
   overflow: hidden;
@@ -106,14 +106,14 @@
 }
 
 .priceLabel {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--foreground_tertiary);
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
 
 .price {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--foreground_primary);
 }

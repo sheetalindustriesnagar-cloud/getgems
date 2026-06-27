@@ -29,6 +29,22 @@ const DiamondIcon = ({ size = 14 }: { size?: number }) => (
     <path d="M12 2L2 12l10 10 10-10L12 2z"/>
   </svg>
 );
+const CloverIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2a4 4 0 0 0-4 4 4 4 0 0 0-4-4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4z"/>
+  </svg>
+);
+const OffchainIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <line x1="3" y1="3" x2="21" y2="21" />
+    <path d="M4 12h2M18 12h2M12 4v2M12 18v2M8 8l-1.5-1.5M16 16l1.5 1.5M16 8l1.5-1.5M8 16l-1.5 1.5" />
+  </svg>
+);
+const HeartIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+  </svg>
+);
 
 /* ── Animation Variants ──────────────────────────────────────── */
 const sectionVariants: any = {
@@ -320,19 +336,32 @@ export default function Home() {
             <div className={styles.sectionHead}>
               <h2 className={styles.sectionTitle}>Gift Gallery</h2>
             </div>
-            <div className={styles.giftGrid}>
-              {shuffleGifts(localGifts).map(item => {
-                const badge = ['HOT', 'RARE', 'NEW', 'SALE'][Math.floor(Math.random() * 4)];
-                const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6bcb', '#a66cff'];
-                const gradient = `linear-gradient(135deg, ${colors[Math.floor(Math.random() * colors.length)]}, ${colors[Math.floor(Math.random() * colors.length)]})`;
+            <div className={styles.galleryGrid}>
+              {shuffleGifts(localGifts).map((item, i) => {
+                const seed = item.id.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+                const prices = ['125', '230', '100', '340', '75', '510', '45', '890'];
+                const bgColors = ['#398888', '#3b3b40'];
                 return (
-                  <div key={item.id} className={styles.giftCard}>
-                    <div className={styles.giftImgWrap}>
-                      <img src={item.image} alt={item.name} className={styles.giftImg} />
-                      <span className={styles.giftBadge} style={{ background: gradient }}>{badge}</span>
-                      <span className={styles.giftShine} />
+                  <div key={item.id} className={styles.galleryCard}>
+                    <div className={styles.galleryImgWrap} style={{ background: bgColors[i % 2] }}>
+                      <div className={styles.galleryClover}><CloverIcon /></div>
+                      <div className={styles.galleryOffchain}>
+                        <OffchainIcon /> offchain
+                      </div>
+                      <img src={item.image} alt={item.name} className={styles.galleryMainImg} />
                     </div>
-                    <div className={styles.giftName}>{item.name}</div>
+                    <div className={styles.galleryFooter}>
+                      <div className={styles.galleryFooterTop}>
+                        <div className={styles.galleryHeart}>
+                          <HeartIcon /> {(seed % 20) + 1}
+                        </div>
+                        <div className={styles.galleryMore}>...</div>
+                      </div>
+                      <div className={styles.galleryName}>{item.name}</div>
+                      <div className={styles.galleryPrice}>
+                        <DiamondIcon size={12} /> {prices[seed % prices.length]}
+                      </div>
+                    </div>
                   </div>
                 );
               })}

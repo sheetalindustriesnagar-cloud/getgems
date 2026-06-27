@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   right: 0;
-  min-height: 80px;
+  min-height: var(--navbar_height, 88px);
   background: var(--background_header);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -62,16 +62,16 @@
 .subnav {
   display: flex;
   align-items: center;
-  gap: var(--spacing_8px);
+  gap: var(--spacing_16px);
 }
 
 .subnavLink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
+  gap: 10px;
+  padding: 12px 24px;
   border-radius: 1000px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--foreground_secondary);
   text-decoration: none;
@@ -93,10 +93,10 @@
 .subnavStar {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
+  gap: 10px;
+  padding: 12px 24px;
   border-radius: 1000px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--foreground_secondary);
   text-decoration: none;
@@ -116,8 +116,8 @@
 }
 
 .iconBtn {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -135,8 +135,8 @@
   display: flex;
   align-items: center;
   gap: var(--spacing_8px);
-  padding: var(--spacing_8px) var(--spacing_16px);
-  font-size: 15px;
+  padding: 12px 20px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--foreground_primary);
   border-radius: 1000px;
@@ -152,8 +152,8 @@
   display: flex;
   align-items: center;
   gap: var(--spacing_8px);
-  padding: 10px 20px;
-  font-size: 15px;
+  padding: 12px 24px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--button_primary_foreground);
   background: var(--button_primary_background);
