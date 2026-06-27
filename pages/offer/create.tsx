@@ -1,8 +1,11 @@
 import Head from 'next/head';
 import { useState } from 'react';
 import Link from 'next/link';
+import { useTonAddress, useTonConnectUI } from '@tonconnect/ui-react';
 
 export default function CreateOfferPage() {
+  const [tonConnectUI] = useTonConnectUI();
+  const walletAddress = useTonAddress();
   const [sellerUsername, setSellerUsername] = useState('');
   const [nftContract, setNftContract] = useState('');
   const [nftImage, setNftImage] = useState('');
@@ -17,10 +20,12 @@ export default function CreateOfferPage() {
     setLoading(true);
 
     try {
+      const body: Record<string, string> = { sellerUsername, nftContract, nftImage, price };
+      if (walletAddress) body.walletAddress = walletAddress;
       const res = await fetch('/api/offers/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sellerUsername, nftContract, nftImage, price }),
+        body: JSON.stringify(body),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -69,14 +74,32 @@ export default function CreateOfferPage() {
     <div style={{ maxWidth: 480, margin: '60px auto', padding: '0 16px' }}>
       <Head><title>Create Offer — Getgems</title></Head>
 
-      <div style={{ marginBottom: 32 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, margin: '0 0 4px' }}>Create Offer</h1>
-        <p style={{ color: 'var(--foreground_secondary)', fontSize: 14, margin: 0 }}>
-          Your offer link will be: <code style={{ background: 'var(--segment_background)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>bitvora.in/offer/<b>{sellerUsername || 'your-username'}</b></code>
-        </p>
+      <div style={{ marginBottom: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div>
+          <h1 style={{ fontSize: 24, fontWeight: 800, margin: '0 0 4px' }}>Create Offer</h1>
+          <p style={{ color: 'var(--foreground_secondary)', fontSize: 14, margin: 0 }}>
+            Your offer link will be: <code style={{ background: 'var(--segment_background)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>bitvora.in/offer/<b>{sellerUsername || 'your-username'}</b></code>
+          </p>
+        </div>
+        <Link href="/seller" style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'none', whiteSpace: 'nowrap', marginTop: 4 }}>
+          My Dashboard →
+        </Link>
       </div>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {!walletAddress && (
+          <div style={{ padding: 12, borderRadius: 12, background: 'var(--segment_background)', fontSize: 13, color: 'var(--foreground_secondary)', textAlign: 'center' }}>
+            <button type="button" onClick={() => tonConnectUI.openModal().catch(() => {})} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#fff', fontWeight: 600, cursor: 'pointer', fontSize: 13 }}>
+              Connect Wallet
+            </button>
+            <div style={{ marginTop: 6 }}>to auto-register as a seller</div>
+          </div>
+        )}
+        {walletAddress && (
+          <div style={{ padding: 12, borderRadius: 12, background: 'var(--segment_background)', fontSize: 12, color: 'var(--foreground_secondary)', fontFamily: 'monospace', wordBreak: 'break-all' }}>
+            Wallet: {walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}
+          </div>
+        )}
         <div>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--foreground_secondary)' }}>Seller Username</label>
           <input required value={sellerUsername} onChange={e => setSellerUsername(e.target.value)} placeholder="@username" style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--stroke_primary)', background: 'var(--segment_background)', fontSize: 14, color: 'var(--foreground_primary)', outline: 'none', boxSizing: 'border-box' }} />

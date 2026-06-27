@@ -130,3 +130,14 @@ export interface Offer {
   status: OfferStatus;
   createdAt: string;
 }
+
+export interface Seller {
+  id: string;
+  username: string;
+  walletAddress: string;
+  walletAuthToken: string;
+  offers: string[];
+  createdAt: string;
+  updatedAt: string;
+  metadata?: Record<string, unknown>;
+}

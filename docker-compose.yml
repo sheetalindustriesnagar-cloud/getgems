@@ -16,8 +16,8 @@ services:
       - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
       - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
     volumes:
-      - offer_data:/app/data
+      - app_data:/app/data
     restart: unless-stopped
 
 volumes:
-  offer_data:
+  app_data:
