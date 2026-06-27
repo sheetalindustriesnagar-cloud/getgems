@@ -3,19 +3,16 @@
   top: 0;
   left: 0;
   right: 0;
-  min-height: var(--navbar_height, 64px);
   background: var(--background_header);
   z-index: 100;
-  padding-bottom: 12px;
-  display: flex;
-  flex-direction: column;
 }
 
 .inner {
   max-width: var(--max_content_width);
   margin: 0 auto;
   width: 100%;
-  padding: 16px var(--spacing_56px);
+  padding: 0 var(--spacing_56px);
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,292 +21,80 @@
 .left {
   display: flex;
   align-items: center;
-  gap: var(--spacing_32px);
+  gap: 0;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: var(--spacing_8px);
-  font-size: 20px;
-  font-weight: 700;
   color: var(--foreground_primary);
-}
-
-.logoIcon {
-  width: 32px;
-  height: 32px;
   flex-shrink: 0;
-}
-
-.logoText {
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.subnavWrapper {
-  display: flex;
-  align-items: center;
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin-left: var(--spacing_16px);
-}
-.subnavWrapper::-webkit-scrollbar { display: none; }
-
-.subnav {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing_16px);
-}
-
-.subnavLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 24px;
-  border-radius: 1000px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--foreground_secondary);
-  background: rgba(255,255,255,0.06);
-  text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease;
-  white-space: nowrap;
-}
-
-.subnavLink:hover {
-  background: rgba(255,255,255,0.1);
-  color: var(--foreground_primary);
-}
-
-.subnavLinkActive {
-  background: transparent;
-  color: #ffffff;
-  border: 1px solid #ffffff;
-}
-
-.subnavStar {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 24px;
-  border-radius: 1000px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--foreground_secondary);
-  background: rgba(255,255,255,0.06);
-  text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease;
-  white-space: nowrap;
-}
-
-.subnavStar:hover {
-  background: rgba(255,255,255,0.1);
-  color: var(--foreground_primary);
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: var(--spacing_8px);
+  gap: 4px;
 }
 
 .iconBtn {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 1000px;
   color: var(--foreground_primary);
-  background: rgba(255,255,255,0.06);
-  transition: background 0.25s ease;
+  background: transparent;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
 }
 
 .iconBtn:hover {
-  background: rgba(255,255,255,0.12);
-}
-
-.tonPrice {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing_8px);
-  padding: 12px 20px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--foreground_primary);
-  border-radius: 1000px;
-  transition: background 0.25s ease;
-  cursor: default;
-}
-
-.tonPrice:hover {
-  background: var(--background_hover);
-}
-
-.walletBtn {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing_8px);
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--button_primary_foreground);
-  background: var(--button_primary_background);
-  border-radius: 1000px;
-  transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.walletBtn:hover {
-  background: var(--button_primary_background_hover);
-  box-shadow: 0 4px 16px rgba(48,105,255,0.3);
+  background: rgba(255,255,255,0.08);
 }
 
 .burger {
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 4px;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   justify-content: center;
   align-items: center;
-  background: rgba(255,255,255,0.06);
+  background: transparent;
   border-radius: 1000px;
   color: var(--foreground_primary);
+  transition: background 0.2s ease;
 }
 
-.burger span {
-  display: block;
-  width: 18px;
-  height: 2px;
-  background: var(--foreground_primary);
-  border-radius: 2px;
-}
-
-.searchOverlay {
-  position: absolute;
-  top: 80px;
-  left: 0;
-  right: 0;
-  background: var(--background_content);
-  border-bottom: 1px solid var(--stroke_separator);
-  padding: var(--spacing_16px) var(--spacing_56px);
-}
-
-.searchBar {
-  max-width: 600px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing_12px);
-  background: var(--background_page);
-  border-radius: 1000px;
-  padding: var(--spacing_12px) var(--spacing_20px);
-  color: var(--foreground_tertiary);
-  border: 1px solid var(--stroke_separator);
-}
-
-.searchInput {
-  flex: 1;
-  font-size: 16px;
-  background: none;
-  color: var(--foreground_primary);
-}
-
-.searchInput::placeholder {
-  color: var(--foreground_tertiary);
-}
-
-.searchClose {
-  color: var(--foreground_tertiary);
-  transition: color var(--transition_duration) var(--transition_timing_function);
-}
-
-.searchClose:hover {
-  color: var(--foreground_primary);
+.burger:hover {
+  background: rgba(255,255,255,0.08);
 }
 
 @media (max-width: 1150px) {
   .inner {
-    padding: 16px var(--spacing_40px);
-  }
-
-  .searchOverlay {
-    padding: var(--spacing_16px) var(--spacing_40px);
+    padding: 0 var(--spacing_32px);
   }
 }
 
 @media (max-width: 768px) {
   .inner {
-    padding: 12px var(--spacing_16px);
+    padding: 0 var(--spacing_16px);
+    height: 48px;
   }
 
-  .subnavLink, .subnavStar {
-    padding: 8px 16px;
-    font-size: 14px;
-    gap: 6px;
-  }
-  
-  .subnavLinkActive {
-    padding: 8px 16px;
-  }
-
-  .burger {
-    display: flex;
-  }
-  
   .iconBtn {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 
   .burger {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
   }
 
   .right {
-    gap: 6px;
-  }
-
-  .left {
-    gap: var(--spacing_8px);
-    margin-left: 0;
-  }
-
-  .logoText {
-    font-size: 18px;
-  }
-
-  .nav {
-    display: none;
-    position: absolute;
-    top: 80px;
-    left: 0;
-    right: 0;
-    background: var(--background_content);
-    border-bottom: 1px solid var(--stroke_separator);
-    flex-direction: column;
-    padding: var(--spacing_8px);
-    gap: var(--spacing_2px);
-  }
-
-  .navOpen {
-    display: flex;
-  }
-
-  .navLink {
-    width: 100%;
-    padding: var(--spacing_12px) var(--spacing_16px);
-  }
-
-  .searchOverlay {
-    padding: var(--spacing_16px);
-  }
-}
-
-@media (max-width: 400px) {
-  .logoText {
-    display: none;
+    gap: 2px;
   }
 }

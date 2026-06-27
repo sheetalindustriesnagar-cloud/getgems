@@ -28,8 +28,14 @@ export function ConnectWallet() {
   const [tonConnectUI] = useTonConnectUI();
   const address = useTonAddress();
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  // Prevent hydration mismatch — only render wallet state after mount
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -58,41 +64,44 @@ export function ConnectWallet() {
     return () => unsubscribe();
   }, [tonConnectUI]);
 
-  if (address) {
+  // Always render a consistent user icon button until mounted (no flash)
+  if (!mounted || !address) {
     return (
-      <div className={styles.wrapper} ref={ref}>
-        <button className={styles.connected} onClick={() => setOpen(!open)}>
-          <img src={avatarSvg(address)} alt="" className={styles.avatar} />
-        </button>
-        {open && (
-          <div className={styles.dropdown}>
-            <button className={styles.dropdownItem} onClick={() => {
-              router.push(`/user/${address}`);
-              setOpen(false);
-            }}>
-              My Profile
-            </button>
-            <button className={styles.dropdownItem} onClick={() => {
-              tonConnectUI.disconnect();
-              setOpen(false);
-            }}>
-              Disconnect
-            </button>
-          </div>
-        )}
-      </div>
+      <button
+        className={styles.userIconBtn}
+        onClick={mounted ? () => tonConnectUI.openModal().catch(() => {}) : undefined}
+        aria-label="Connect Wallet"
+        suppressHydrationWarning
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </button>
     );
   }
 
   return (
-    <button
-      className={styles.connectBtn}
-      onClick={() => tonConnectUI.openModal().catch(() => {})}
-    >
-      <span className={styles.connectText}>Connect Wallet</span>
-      <span className={styles.connectIcon}>
-        <img src={avatarSvg("getgems_user")} alt="" />
-      </span>
-    </button>
+    <div className={styles.wrapper} ref={ref}>
+      <button className={styles.connected} onClick={() => setOpen(!open)}>
+        <img src={avatarSvg(address)} alt="" className={styles.avatar} />
+      </button>
+      {open && (
+        <div className={styles.dropdown}>
+          <button className={styles.dropdownItem} onClick={() => {
+            router.push(`/user/${address}`);
+            setOpen(false);
+          }}>
+            My Profile
+          </button>
+          <button className={styles.dropdownItem} onClick={() => {
+            tonConnectUI.disconnect();
+            setOpen(false);
+          }}>
+            Disconnect
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
