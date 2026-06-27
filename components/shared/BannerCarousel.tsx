@@ -65,9 +65,9 @@ export function BannerCarousel({ banners }: BannerCarouselProps) {
           onClick={() => goTo((current - 1 + banners.length) % banners.length)}
           aria-label="Previous"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
+           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+             <polyline points="15 18 9 12 15 6" />
+           </svg>
         </button>
         <div className={styles.dots}>
           {banners.map((_, i) => (

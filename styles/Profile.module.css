@@ -26,6 +26,20 @@
   border: 2px solid rgba(255,255,255,0.1);
 }
 
+.avatarPlaceholder {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--accents_accent, #3069ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
 .profileInfo {
   display: flex;
   flex-direction: column;

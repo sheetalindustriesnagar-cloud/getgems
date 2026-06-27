@@ -6,26 +6,27 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #007aff;
+  background: var(--button_primary_background);
   color: #fff;
   border: none;
-  padding: 8px 12px;
-  border-radius: 100px;
-  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 1000px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.2s;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .connectBtn:hover {
-  background: #0062cc;
+  background: var(--button_primary_background_hover);
+  box-shadow: 0 4px 16px rgba(48,105,255,0.3);
 }
 
 @media (min-width: 768px) {
   .connectBtn {
-    padding: 8px 16px;
-    font-size: 14px;
+    padding: 10px 20px;
+    font-size: 15px;
   }
 }
 
@@ -34,18 +35,27 @@
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--foreground_primary);
   background: var(--segment_background);
   border: 1px solid var(--stroke_separator);
-  border-radius: 24px;
+  border-radius: 1000px;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 0.25s ease;
 }
 
 .connected:hover {
   background: var(--background_hover);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .dot {
@@ -61,11 +71,11 @@
   right: 0;
   background: var(--background_content);
   border: 1px solid var(--stroke_separator);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  min-width: 160px;
+  min-width: 180px;
   z-index: 200;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
 .dropdownItem {

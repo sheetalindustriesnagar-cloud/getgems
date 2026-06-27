@@ -3,6 +3,27 @@ import { useTonConnectUI, useTonAddress } from '@tonconnect/ui-react';
 import { useRouter } from 'next/router';
 import styles from './ConnectWallet.module.css';
 
+function avatarSvg(address: string): string {
+  const hash = address.split('').reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0);
+  const r = ((hash >> 16) & 0xff).toString(16).padStart(2, '0');
+  const g = ((hash >> 8) & 0xff).toString(16).padStart(2, '0');
+  const b = (hash & 0xff).toString(16).padStart(2, '0');
+  const bg = `#${r}${g}${b}`;
+  const cells: string[] = [];
+  for (let y = 0; y < 4; y++) {
+    for (let x = 0; x < 4; x++) {
+      const bit = (hash >> (y * 4 + x)) & 1;
+      if (bit) {
+        const cr = ((hash >> (x + 8)) & 0xff).toString(16).padStart(2, '0');
+        const cg = ((hash >> (y + 8)) & 0xff).toString(16).padStart(2, '0');
+        const cb = ((hash >> (x + y + 4)) & 0xff).toString(16).padStart(2, '0');
+        cells.push(`<rect x="${x*8}" y="${y*8}" width="8" height="8" fill="#${cr}${cg}${cb}" />`);
+      }
+    }
+  }
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" fill="${bg}" rx="16"/>${cells.join('')}</svg>`)}`;
+}
+
 export function ConnectWallet() {
   const [tonConnectUI] = useTonConnectUI();
   const address = useTonAddress();
@@ -23,31 +44,34 @@ export function ConnectWallet() {
   useEffect(() => {
     const unsubscribe = tonConnectUI.onStatusChange(async (wallet) => {
       if (wallet && wallet.account.address) {
-        // Save to database
         try {
           await fetch('/api/wallet/save', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ address: wallet.account.address })
           });
-          // Redirect
-          router.push(`/user/${wallet.account.address}`);
         } catch (e) {
           console.error('Failed to save connection', e);
         }
       }
     });
     return () => unsubscribe();
-  }, [tonConnectUI, router]);
+  }, [tonConnectUI]);
 
   if (address) {
     return (
       <div className={styles.wrapper} ref={ref}>
-        <button className={styles.profileAvatarBtn} onClick={() => setOpen(!open)}>
-          <img src="https://s.getgems.io/nft/c/6594d21dfc6a38096e832d20/192/image.png" alt="Profile" className={styles.profileAvatar} />
+        <button className={styles.connected} onClick={() => setOpen(!open)}>
+          <img src={avatarSvg(address)} alt="" className={styles.avatar} />
         </button>
         {open && (
           <div className={styles.dropdown}>
+            <button className={styles.dropdownItem} onClick={() => {
+              router.push(`/user/${address}`);
+              setOpen(false);
+            }}>
+              My Profile
+            </button>
             <button className={styles.dropdownItem} onClick={() => {
               tonConnectUI.disconnect();
               setOpen(false);

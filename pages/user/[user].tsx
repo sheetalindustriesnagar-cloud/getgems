@@ -1,5 +1,6 @@
 import Head from 'next/head';
 import { useState } from 'react';
+import { useRouter } from 'next/router';
 import styles from '@/styles/Profile.module.css';
 
 const GiftIcon = () => (
@@ -86,12 +87,18 @@ const DownChevron = () => (
 );
 
 export default function ProfilePage() {
+  const router = useRouter();
+  const { user: id } = router.query;
+  const displayAddress = typeof id === 'string'
+    ? `${id.slice(0, 6)}...${id.slice(-4)}`
+    : '...';
+
   const [activeTab, setActiveTab] = useState('Collected');
 
   return (
     <>
       <Head>
-        <title>UQDVr-...g8S2 — Getgems</title>
+        <title>{displayAddress} — Getgems</title>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
       </Head>
 
@@ -99,9 +106,11 @@ export default function ProfilePage() {
         {/* Header Area */}
         <div className={styles.headerSection}>
           <div className={styles.profileTop}>
-            <img src="https://s.getgems.io/nft/c/6594d21dfc6a38096e832d20/192/image.png" alt="Avatar" className={styles.avatar} />
+            <div className={styles.avatarPlaceholder}>
+              {typeof id === 'string' ? id.slice(0, 2).toUpperCase() : '?'}
+            </div>
             <div className={styles.profileInfo}>
-              <div className={styles.walletAddress}>UQDVr-...g8S2</div>
+              <div className={styles.walletAddress}>{displayAddress}</div>
               <a href="#" className={styles.domainLink}>Set Getgems Domain</a>
             </div>
           </div>

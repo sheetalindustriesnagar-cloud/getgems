@@ -5,8 +5,8 @@
   right: 0;
   min-height: 80px;
   background: var(--background_header);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   z-index: 100;
   border-bottom: 1px solid var(--stroke_separator);
   padding-bottom: 12px;
@@ -18,7 +18,7 @@
   max-width: var(--max_content_width);
   margin: 0 auto;
   width: 100%;
-  padding: 16px var(--spacing_40px);
+  padding: 16px var(--spacing_56px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -68,14 +68,14 @@
 .subnavLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 100px;
-  font-size: 14px;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 1000px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--foreground_secondary);
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.25s ease, color 0.25s ease;
   white-space: nowrap;
 }
 
@@ -93,14 +93,14 @@
 .subnavStar {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border-radius: 100px;
-  font-size: 14px;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 1000px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--foreground_secondary);
   text-decoration: none;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.25s ease, color 0.25s ease;
   white-space: nowrap;
 }
 
@@ -116,14 +116,14 @@
 }
 
 .iconBtn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius_buttons_medium);
+  border-radius: 1000px;
   color: var(--foreground_secondary);
-  transition: background var(--transition_duration) var(--transition_timing_function);
+  transition: background 0.25s ease;
 }
 
 .iconBtn:hover {
@@ -134,13 +134,13 @@
 .tonPrice {
   display: flex;
   align-items: center;
-  gap: var(--spacing_4px);
-  padding: var(--spacing_8px) var(--spacing_12px);
-  font-size: 14px;
+  gap: var(--spacing_8px);
+  padding: var(--spacing_8px) var(--spacing_16px);
+  font-size: 15px;
   font-weight: 600;
   color: var(--foreground_primary);
-  border-radius: var(--radius_buttons_medium);
-  transition: background var(--transition_duration) var(--transition_timing_function);
+  border-radius: 1000px;
+  transition: background 0.25s ease;
   cursor: default;
 }
 
@@ -152,17 +152,18 @@
   display: flex;
   align-items: center;
   gap: var(--spacing_8px);
-  padding: var(--spacing_8px) var(--spacing_16px);
-  font-size: 14px;
+  padding: 10px 20px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--button_primary_foreground);
   background: var(--button_primary_background);
-  border-radius: var(--radius_buttons_medium);
-  transition: background var(--transition_duration) var(--transition_timing_function);
+  border-radius: 1000px;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .walletBtn:hover {
   background: var(--button_primary_background_hover);
+  box-shadow: 0 4px 16px rgba(48,105,255,0.3);
 }
 
 .burger {
@@ -189,7 +190,7 @@
   right: 0;
   background: var(--background_content);
   border-bottom: 1px solid var(--stroke_separator);
-  padding: var(--spacing_16px) var(--spacing_40px);
+  padding: var(--spacing_16px) var(--spacing_56px);
 }
 
 .searchBar {
@@ -199,9 +200,10 @@
   align-items: center;
   gap: var(--spacing_12px);
   background: var(--background_page);
-  border-radius: var(--radius_components_input);
-  padding: var(--spacing_12px) var(--spacing_16px);
+  border-radius: 1000px;
+  padding: var(--spacing_12px) var(--spacing_20px);
   color: var(--foreground_tertiary);
+  border: 1px solid var(--stroke_separator);
 }
 
 .searchInput {
@@ -226,11 +228,11 @@
 
 @media (max-width: 1150px) {
   .inner {
-    padding: 16px var(--spacing_32px);
+    padding: 16px var(--spacing_40px);
   }
 
   .searchOverlay {
-    padding: var(--spacing_16px) var(--spacing_32px);
+    padding: var(--spacing_16px) var(--spacing_40px);
   }
 }
 
