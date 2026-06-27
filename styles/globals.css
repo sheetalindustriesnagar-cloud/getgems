@@ -4,7 +4,7 @@
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 
   --max_content_width: 1920px;
-  --navbar_height: 88px;
+  --navbar_height: 64px;
   --entity_sidebar_width: 240px;
   --scrollbar_width: 16px;
 
@@ -100,7 +100,7 @@ body {
   --background_skeleton: rgba(255,255,255,0.04);
   --background_hover: #171717;
   --background_hover_alpha: rgba(255,255,255,0.04);
-  --background_header: rgba(10,10,10,0.9);
+  --background_header: #101010;
   --background_tooltip: rgba(17,17,17,0.95);
   --background_tabbar: rgba(10,10,10,0.6);
   --foreground_primary: #ffffff;

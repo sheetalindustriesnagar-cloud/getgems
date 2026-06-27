@@ -89,7 +89,10 @@ export function ConnectWallet() {
       className={styles.connectBtn}
       onClick={() => tonConnectUI.openModal().catch(() => {})}
     >
-      Connect Wallet
+      <span className={styles.connectText}>Connect Wallet</span>
+      <span className={styles.connectIcon}>
+        <img src={avatarSvg("getgems_user")} alt="" />
+      </span>
     </button>
   );
 }

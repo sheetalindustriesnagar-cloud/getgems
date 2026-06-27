@@ -1,14 +1,11 @@
 .header {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
-  min-height: var(--navbar_height, 88px);
+  min-height: var(--navbar_height, 64px);
   background: var(--background_header);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   z-index: 100;
-  border-bottom: 1px solid var(--stroke_separator);
   padding-bottom: 12px;
   display: flex;
   flex-direction: column;
@@ -118,19 +115,19 @@
 }
 
 .iconBtn {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 1000px;
-  color: var(--foreground_secondary);
+  color: var(--foreground_primary);
+  background: rgba(255,255,255,0.06);
   transition: background 0.25s ease;
 }
 
 .iconBtn:hover {
-  background: var(--background_hover);
-  color: var(--foreground_primary);
+  background: rgba(255,255,255,0.12);
 }
 
 .tonPrice {
@@ -172,14 +169,18 @@
   display: none;
   flex-direction: column;
   gap: 4px;
-  width: 24px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
   justify-content: center;
+  align-items: center;
+  background: rgba(255,255,255,0.06);
+  border-radius: 1000px;
+  color: var(--foreground_primary);
 }
 
 .burger span {
   display: block;
-  width: 20px;
+  width: 18px;
   height: 2px;
   background: var(--foreground_primary);
   border-radius: 2px;
@@ -258,16 +259,22 @@
   }
   
   .iconBtn {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .burger {
+    width: 36px;
+    height: 36px;
   }
 
   .right {
-    gap: var(--spacing_4px);
+    gap: 6px;
   }
 
   .left {
     gap: var(--spacing_8px);
+    margin-left: 0;
   }
 
   .logoText {

@@ -35,14 +35,15 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     return () => window.removeEventListener('unhandledrejection', handleUnhandled);
   }, []);
 
-  const content = (
+  const pageContent = (
     <AnimatePresence mode="wait">
       <motion.div
         key={router.pathname}
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.2, ease: 'easeInOut' }}
+        exit={{ opacity: 0, y: -6 }}
+        transition={{ duration: 0.18, ease: 'easeInOut' }}
+        style={{ minHeight: '100%' }}
       >
         <Component {...pageProps} />
       </motion.div>
@@ -50,13 +51,13 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   );
 
   if (Component.noLayout) {
-    return <WalletProvider>{content}</WalletProvider>;
+    return <WalletProvider>{pageContent}</WalletProvider>;
   }
 
   return (
     <WalletProvider>
       <Layout>
-        {content}
+        {pageContent}
       </Layout>
     </WalletProvider>
   );

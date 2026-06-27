@@ -221,35 +221,35 @@ export default function Home() {
 
           {/* ── FEATURED ── */}
           <motion.section 
-            className={styles.bannerSection}
+            className={styles.section}
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={sectionVariants}
           >
             <div className={styles.sectionHead}>
               <div className={styles.sectionTitleRow}>
                 <h2 className={styles.sectionTitle}>Featured</h2>
+                <span className={styles.adBadge}>Ad promo</span>
               </div>
             </div>
-            <div className={styles.featuredScroll} data-featured-scroll onScroll={(e) => {
-              const el = e.currentTarget;
-              const idx = Math.round(el.scrollLeft / (el.children[0] as HTMLElement)?.offsetWidth || 1);
-              setFeaturedIdx(idx);
-            }}>
-              {featuredImages.map(img => (
-                <div key={img.id} className={styles.featuredCard}>
-                  <div className={styles.featuredImgWrap}>
-                    <img src={img.image} alt={img.name} className={styles.featuredImg} />
-                    <div className={styles.featuredBadge}>Featured</div>
-                  </div>
-                </div>
-              ))}
+            <div className={styles.promoCard}>
+              <div className={styles.promoContent}>
+                <h3 className={styles.promoTitle}>Save 30% on Stars</h3>
+                <button className={styles.promoBtn}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <line x1="7" y1="17" x2="17" y2="7"/>
+                    <polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                  Get Stars
+                </button>
+              </div>
+              <div className={styles.promoImgWrap}>
+                <img src="/stars-promo.png" alt="Stars" className={styles.promoImg} />
+                <div className={styles.promoDiscount}>-30%</div>
+              </div>
             </div>
-            <div className={styles.dots}>
-              {featuredImages.map((_, i) => (
-                <button key={i} className={`${styles.dot} ${i === featuredIdx ? styles.dotActive : ''}`} onClick={() => {
-                  const el = document.querySelector('[data-featured-scroll]');
-                  if (el) (el as HTMLElement).children[i]?.scrollIntoView({ behavior: 'smooth', inline: 'start' });
-                }} />
-              ))}
+            <div className={styles.dots} style={{ marginTop: '16px' }}>
+              <button className={`${styles.dot} ${styles.dotActive}`} />
+              <button className={styles.dot} />
+              <button className={styles.dot} />
             </div>
           </motion.section>
 

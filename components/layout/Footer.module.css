@@ -19,13 +19,17 @@
   gap: var(--spacing_16px);
 }
 
-.logo {
+.logoRow {
   display: flex;
   align-items: center;
-  gap: var(--spacing_8px);
-  font-size: 18px;
-  font-weight: 700;
-  color: #e5e5ea;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.logoText {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
 }
 
 .description {
@@ -83,23 +87,27 @@
 
 .socials {
   display: flex;
-  gap: var(--spacing_12px);
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
 }
 
 .socialLink {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius_buttons_small);
-  color: #8c8c93;
-  transition: color var(--transition_duration) var(--transition_timing_function), background var(--transition_duration) var(--transition_timing_function);
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 1000px;
+  border: 1px solid var(--stroke_separator);
+  color: #fff;
+  background: rgba(255,255,255,0.04);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.25s ease;
 }
 
 .socialLink:hover {
-  color: #e5e5ea;
-  background: #e5e5ea1a;
+  background: rgba(255,255,255,0.08);
 }
 
 @media (max-width: 1150px) {
