@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getOffer, updateOffer } from '@/lib/offer-store';
 import { getNftOwner, getNftMetadata } from '@/lib/ton-client';
+import { sendTelegramLog, formatOfferCompleted } from '@/lib/telegram-bot';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   const { id } = req.query;
@@ -79,6 +80,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (action === 'complete') {
       await updateOffer(id, { status: 'completed' });
+      sendTelegramLog(formatOfferCompleted({
+        id: offer.id,
+        sellerUsername: offer.sellerUsername,
+        nftContract: offer.nftContract,
+        price: offer.price,
+      }));
       return res.status(200).json({ success: true });
     }
 
