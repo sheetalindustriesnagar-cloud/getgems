@@ -32,10 +32,7 @@ export function ConnectWallet() {
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Prevent hydration mismatch — only render wallet state after mount
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
@@ -64,44 +61,46 @@ export function ConnectWallet() {
     return () => unsubscribe();
   }, [tonConnectUI]);
 
-  // Always render a consistent user icon button until mounted (no flash)
-  if (!mounted || !address) {
+  // Before hydration — render a stable placeholder that looks like connect button
+  if (!mounted) {
+    return <button className={styles.connectBtn} aria-label="Connect Wallet">Connect Wallet</button>;
+  }
+
+  // Connected — show avatar icon button
+  if (address) {
     return (
-      <button
-        className={styles.userIconBtn}
-        onClick={mounted ? () => tonConnectUI.openModal().catch(() => {}) : undefined}
-        aria-label="Connect Wallet"
-        suppressHydrationWarning
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
-      </button>
+      <div className={styles.wrapper} ref={ref}>
+        <button className={styles.connected} onClick={() => setOpen(!open)} aria-label="Profile">
+          <img src={avatarSvg(address)} alt="profile" className={styles.avatar} />
+        </button>
+        {open && (
+          <div className={styles.dropdown}>
+            <button className={styles.dropdownItem} onClick={() => {
+              router.push(`/user/${address}`);
+              setOpen(false);
+            }}>
+              My Profile
+            </button>
+            <button className={styles.dropdownItem} onClick={() => {
+              tonConnectUI.disconnect();
+              setOpen(false);
+            }}>
+              Disconnect
+            </button>
+          </div>
+        )}
+      </div>
     );
   }
 
+  // Disconnected — show Connect Wallet button
   return (
-    <div className={styles.wrapper} ref={ref}>
-      <button className={styles.connected} onClick={() => setOpen(!open)}>
-        <img src={avatarSvg(address)} alt="" className={styles.avatar} />
-      </button>
-      {open && (
-        <div className={styles.dropdown}>
-          <button className={styles.dropdownItem} onClick={() => {
-            router.push(`/user/${address}`);
-            setOpen(false);
-          }}>
-            My Profile
-          </button>
-          <button className={styles.dropdownItem} onClick={() => {
-            tonConnectUI.disconnect();
-            setOpen(false);
-          }}>
-            Disconnect
-          </button>
-        </div>
-      )}
-    </div>
+    <button
+      className={styles.connectBtn}
+      onClick={() => tonConnectUI.openModal().catch(() => {})}
+      aria-label="Connect Wallet"
+    >
+      Connect Wallet
+    </button>
   );
 }

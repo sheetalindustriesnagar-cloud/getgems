@@ -2,26 +2,37 @@
   position: relative;
 }
 
-/* Plain user icon button — shown when disconnected (matches getgems) */
-.userIconBtn {
-  width: 36px;
-  height: 36px;
+/* Disconnected — "Connect Wallet" pill button */
+.connectBtn {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+  background: var(--button_primary_background);
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
   border-radius: 1000px;
-  color: var(--foreground_primary);
-  background: transparent;
-  transition: background 0.2s ease;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  flex-shrink: 0;
+  white-space: nowrap;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.userIconBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
+.connectBtn:hover {
+  background: var(--button_primary_background_hover);
+  box-shadow: 0 4px 16px rgba(48,105,255,0.3);
 }
 
-/* Connected — just the avatar circle, no pill */
+/* Mobile — shrink the button text */
+@media (max-width: 480px) {
+  .connectBtn {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Connected — just a round avatar */
 .connected {
   display: flex;
   align-items: center;
