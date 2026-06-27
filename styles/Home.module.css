@@ -536,42 +536,49 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   FEATURED
+   FEATURED (Swiper)
 ══════════════════════════════════════════════════════════════ */
-.featuredGrid {
-  display: grid;
-  grid-template-columns: 1fr;
+.featuredScroll {
+  display: flex;
   gap: 16px;
+  overflow-x: auto;
+  padding: 0 16px 16px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-
-@media (min-width: 640px) {
-  .featuredGrid { grid-template-columns: repeat(2, 1fr); }
-}
+.featuredScroll::-webkit-scrollbar { display: none; }
 
 @media (min-width: 1024px) {
-  .featuredGrid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .featuredScroll {
+    padding: 0 0 24px;
+  }
 }
 
 .featuredCard {
-  border-radius: 20px;
-  overflow: hidden;
+  min-width: 75vw;
+  max-width: 280px;
+  flex-shrink: 0;
+  scroll-snap-align: center;
   cursor: pointer;
-  background: var(--background_card);
-  border: 1px solid var(--stroke_image_border);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.featuredCard:hover {
-  transform: scale(1.02);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+@media (min-width: 768px) {
+  .featuredCard {
+    min-width: 280px;
+    max-width: 280px;
+    flex: 0 0 280px;
+  }
 }
 
 .featuredImgWrap {
   width: 100%;
   aspect-ratio: 1;
+  border-radius: 20px;
   overflow: hidden;
+  position: relative;
   background: var(--background_tint_card);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  border: 1px solid var(--stroke_image_border);
 }
 
 .featuredImg {
@@ -585,23 +592,19 @@
   transform: scale(1.05);
 }
 
-.featuredMeta {
-  padding: 14px 18px;
-}
-
-.featuredName {
-  font-size: 16px;
+.featuredBadge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--foreground_primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.featuredType {
-  font-size: 13px;
-  color: var(--foreground_secondary);
-  margin-top: 4px;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+  border-radius: 1000px;
+  text-transform: uppercase;
 }
 
 /* ═══════════════════════════════════════════════════════════

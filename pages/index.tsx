@@ -91,6 +91,9 @@ export default function Home() {
   const [stickersTab, setStickersTab] = useState('1 day');
   const [auctionsTab, setAuctionsTab] = useState('All');
   const [featuredIdx, setFeaturedIdx] = useState(0);
+  const [collectionsShowAll, setCollectionsShowAll] = useState(false);
+  const [giftsShowAll, setGiftsShowAll] = useState(false);
+  const [stickersShowAll, setStickersShowAll] = useState(false);
 
   const handleDotClick = (i: number) => {
     const el = document.querySelector('[data-banner-scroll]');
@@ -192,17 +195,17 @@ export default function Home() {
               const pool = isNumber ? localGifts.filter(g => g.type === 'Anonymous Telegram Number') : localGifts;
               const g = pool.length > 0 ? pool[i % pool.length] : localGifts[i % localGifts.length];
               return { ...item, avatar: g.image };
-            })} />
+            }).slice(0, collectionsShowAll ? undefined : 7)} />
             <div className={`${styles.centered} ${styles.mt24}`}>
-              <button className={styles.seeAllBtn}>
-                See All <ChevronRightIcon />
+              <button className={styles.seeAllBtn} onClick={() => setCollectionsShowAll(!collectionsShowAll)}>
+                {collectionsShowAll ? 'Show Less' : 'See All'} <ChevronRightIcon />
               </button>
             </div>
           </motion.section>
 
           {/* ── FEATURED ── */}
           <motion.section 
-            className={styles.section}
+            className={styles.bannerSection}
             initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={sectionVariants}
           >
             <div className={styles.sectionHead}>
@@ -210,17 +213,26 @@ export default function Home() {
                 <h2 className={styles.sectionTitle}>Featured</h2>
               </div>
             </div>
-            <div className={styles.featuredGrid}>
+            <div className={styles.featuredScroll} data-featured-scroll onScroll={(e) => {
+              const el = e.currentTarget;
+              const idx = Math.round(el.scrollLeft / (el.children[0] as HTMLElement)?.offsetWidth || 1);
+              setFeaturedIdx(idx);
+            }}>
               {featuredImages.map(img => (
                 <div key={img.id} className={styles.featuredCard}>
                   <div className={styles.featuredImgWrap}>
                     <img src={img.image} alt={img.name} className={styles.featuredImg} />
-                  </div>
-                  <div className={styles.featuredMeta}>
-                    <div className={styles.featuredName}>{img.name}</div>
-                    <div className={styles.featuredType}>Featured</div>
+                    <div className={styles.featuredBadge}>Featured</div>
                   </div>
                 </div>
+              ))}
+            </div>
+            <div className={styles.dots}>
+              {featuredImages.map((_, i) => (
+                <button key={i} className={`${styles.dot} ${i === featuredIdx ? styles.dotActive : ''}`} onClick={() => {
+                  const el = document.querySelector('[data-featured-scroll]');
+                  if (el) (el as HTMLElement).children[i]?.scrollIntoView({ behavior: 'smooth', inline: 'start' });
+                }} />
               ))}
             </div>
           </motion.section>
@@ -240,10 +252,10 @@ export default function Home() {
             <RankingList items={topGiftsData.map((item, i) => {
               const g = localGifts[i % localGifts.length];
               return { ...item, avatar: g.image };
-            })} />
+            }).slice(0, giftsShowAll ? undefined : 7)} />
             <div className={`${styles.centered} ${styles.mt24}`}>
-              <button className={styles.seeAllBtn}>
-                See All <ChevronRightIcon />
+              <button className={styles.seeAllBtn} onClick={() => setGiftsShowAll(!giftsShowAll)}>
+                {giftsShowAll ? 'Show Less' : 'See All'} <ChevronRightIcon />
               </button>
             </div>
           </motion.section>
@@ -260,10 +272,10 @@ export default function Home() {
             <RankingList items={topStickersData.map((item, i) => {
               const g = localGifts[i % localGifts.length];
               return { ...item, avatar: g.image };
-            })} />
+            }).slice(0, stickersShowAll ? undefined : 7)} />
             <div className={`${styles.centered} ${styles.mt24}`}>
-              <button className={styles.seeAllBtn}>
-                See All <ChevronRightIcon />
+              <button className={styles.seeAllBtn} onClick={() => setStickersShowAll(!stickersShowAll)}>
+                {stickersShowAll ? 'Show Less' : 'See All'} <ChevronRightIcon />
               </button>
             </div>
           </motion.section>
