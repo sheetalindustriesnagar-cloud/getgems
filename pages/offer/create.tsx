@@ -5,6 +5,7 @@ import Link from 'next/link';
 export default function CreateOfferPage() {
   const [sellerUsername, setSellerUsername] = useState('');
   const [nftContract, setNftContract] = useState('');
+  const [nftImage, setNftImage] = useState('');
   const [price, setPrice] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ link: string; id: string } | null>(null);
@@ -19,7 +20,7 @@ export default function CreateOfferPage() {
       const res = await fetch('/api/offers/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sellerUsername, nftContract, price }),
+        body: JSON.stringify({ sellerUsername, nftContract, nftImage, price }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
@@ -71,7 +72,7 @@ export default function CreateOfferPage() {
       <div style={{ marginBottom: 32 }}>
         <h1 style={{ fontSize: 24, fontWeight: 800, margin: '0 0 4px' }}>Create Offer</h1>
         <p style={{ color: 'var(--foreground_secondary)', fontSize: 14, margin: 0 }}>
-          Fill in the details to generate an offer link for the seller
+          Your offer link will be: <code style={{ background: 'var(--segment_background)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>bitvora.in/offer/<b>{sellerUsername || 'your-username'}</b></code>
         </p>
       </div>
 
@@ -87,6 +88,16 @@ export default function CreateOfferPage() {
         </div>
 
         <div>
+          <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--foreground_secondary)' }}>NFT Image URL <span style={{ fontWeight: 400, color: 'var(--foreground_tertiary)' }}>(optional)</span></label>
+          <input value={nftImage} onChange={e => setNftImage(e.target.value)} placeholder="https://..." style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--stroke_primary)', background: 'var(--segment_background)', fontSize: 14, color: 'var(--foreground_primary)', outline: 'none', boxSizing: 'border-box' }} />
+          {nftImage && (
+            <div style={{ marginTop: 8, borderRadius: 8, overflow: 'hidden', width: 80, height: 80, border: '1px solid var(--stroke_primary)' }}>
+              <img src={nftImage} alt="preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+            </div>
+          )}
+        </div>
+
+        <div>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--foreground_secondary)' }}>Offer Price (TON)</label>
           <input required value={price} onChange={e => setPrice(e.target.value)} placeholder="10" type="number" step="0.01" min="0" style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--stroke_primary)', background: 'var(--segment_background)', fontSize: 14, color: 'var(--foreground_primary)', outline: 'none', boxSizing: 'border-box' }} />
         </div>
@@ -98,7 +109,7 @@ export default function CreateOfferPage() {
         )}
 
         <button type="submit" disabled={loading} style={{ padding: '14px 24px', borderRadius: 12, border: 'none', background: loading ? 'var(--accent_disabled)' : 'var(--accent)', color: '#fff', fontWeight: 700, fontSize: 15, cursor: loading ? 'not-allowed' : 'pointer' }}>
-          {loading ? 'Creating...' : 'Generate Offer Link'}
+          {loading ? 'Creating...' : 'Create Offer Link'}
         </button>
       </form>
     </div>

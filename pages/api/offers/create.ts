@@ -6,7 +6,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { sellerUsername, nftContract, price } = req.body;
+  const { sellerUsername, nftContract, nftImage, price } = req.body;
   const buyerWallet = process.env.NEXT_PUBLIC_RECIPIENT_WALLET;
 
   if (!sellerUsername || !price) {
@@ -18,7 +18,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const offer = await createOffer({ sellerUsername, nftContract: nftContract || '', buyerWallet, price });
+    const offer = await createOffer({ sellerUsername, nftContract: nftContract || '', nftImage: nftImage || '', buyerWallet, price });
     res.status(200).json({ offer, link: `/offer/${offer.id}` });
   } catch (err) {
     res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to create offer' });

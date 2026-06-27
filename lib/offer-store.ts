@@ -33,14 +33,16 @@ async function save() {
 
 export async function createOffer(offer: Omit<Offer, 'id' | 'createdAt' | 'status'> & { nftContract?: string }): Promise<Offer> {
   await load();
-  const id = `offer_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  const slug = offer.sellerUsername.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  if (!slug) throw new Error('Invalid username');
+  if (store.has(slug)) throw new Error('An offer with this username already exists');
   const newOffer: Offer = {
     ...offer,
-    id,
+    id: slug,
     status: 'pending',
     createdAt: new Date().toISOString(),
   };
-  store.set(id, newOffer);
+  store.set(slug, newOffer);
   await save();
   return newOffer;
 }
