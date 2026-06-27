@@ -8,7 +8,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   res.status(200).json({
     url: baseUrl,
     name: 'Getgems',
-    iconUrl: `${baseUrl}/favicon.ico`,
+    iconUrl: `${baseUrl}/logo.jpg`,
     termsOfUseUrl: `${baseUrl}/terms-of-service`,
     privacyPolicyUrl: `${baseUrl}/privacy-policy`,
   });

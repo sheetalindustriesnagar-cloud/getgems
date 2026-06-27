@@ -158,8 +158,8 @@
 }
 
 .bannerCard {
-  min-width: 70vw;
-  max-width: 220px;
+  min-width: 90vw;
+  max-width: 90vw;
   flex-shrink: 0;
   scroll-snap-align: center;
   cursor: pointer;
@@ -214,17 +214,17 @@
 }
 
 .bannerTitle {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--foreground_primary);
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
   text-transform: uppercase;
   letter-spacing: 0px;
 }
 
 .bannerDesc {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--foreground_secondary);
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 /* Dots */
@@ -236,8 +236,8 @@
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--color_basic_white_alpha_20);
   border: none;
@@ -247,7 +247,7 @@
 
 .dotActive {
   background: var(--foreground_primary);
-  width: 24px;
+  width: 16px;
   border-radius: 4px;
 }
 

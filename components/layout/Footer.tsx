@@ -36,10 +36,7 @@ export function Footer() {
       <div className={styles.inner}>
         <div className={styles.info}>
           <Link href="/" className={styles.logo}>
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-              <rect width="32" height="32" rx="8" fill="currentColor" />
-              <path d="M8 24V8h6l4 8 4-8h6v16h-5V16l-3 6-3-6v8H8z" fill="#131314" />
-            </svg>
+            <img src="/logo.jpg" alt="Getgems" width="28" height="28" style={{ borderRadius: 6, objectFit: 'cover' }} />
             <span>Getgems</span>
           </Link>
           <p className={styles.description}>
