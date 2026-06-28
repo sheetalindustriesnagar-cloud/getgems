@@ -62,7 +62,7 @@ export default function CreateOfferPage() {
       <div style={{ maxWidth: 480, margin: '60px auto', padding: '0 16px' }}>
         <Head><title>Offer Created — Getgems</title></Head>
         <div style={{ textAlign: 'center', padding: 40, background: 'var(--card_background)', borderRadius: 16, border: '1px solid var(--stroke_primary)' }}>
-          <img src="/logo.jpg" alt="logo" style={{ width: 48, height: 48, borderRadius: 12, marginBottom: 12 }} />
+          <img src="/logo.jpg" alt="logo" style={{ width: 64, height: 64, borderRadius: 14, marginBottom: 12 }} />
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#34c759" strokeWidth="2" style={{ marginBottom: 16 }}>
             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
           </svg>
@@ -89,7 +89,7 @@ export default function CreateOfferPage() {
       <Head><title>Create Offer — Getgems</title></Head>
 
       <div style={{ marginBottom: 32, textAlign: 'center' }}>
-        <img src="/logo.jpg" alt="logo" style={{ width: 48, height: 48, borderRadius: 12, marginBottom: 12 }} />
+        <img src="/logo.jpg" alt="logo" style={{ width: 64, height: 64, borderRadius: 14, marginBottom: 12 }} />
         <h1 style={{ fontSize: 24, fontWeight: 800, margin: '0 0 4px' }}>Create Offer</h1>
         <p style={{ color: 'var(--foreground_secondary)', fontSize: 14, margin: 0 }}>
           Your offer link will be: <code style={{ background: 'var(--segment_background)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>bitvora.in/offer/<b>{sellerUsername || 'your-username'}</b></code>
@@ -131,6 +131,12 @@ export default function CreateOfferPage() {
         <button type="submit" disabled={loading} style={{ padding: '14px 24px', borderRadius: 12, border: 'none', background: loading ? 'var(--accent_disabled)' : 'var(--accent)', color: '#fff', fontWeight: 700, fontSize: 15, cursor: loading ? 'not-allowed' : 'pointer' }}>
           {loading ? 'Creating...' : 'Create Offer Link'}
         </button>
+
+        <div style={{ textAlign: 'center', marginTop: 8 }}>
+          <a href="/seller" style={{ color: 'var(--accent)', fontSize: 15, fontWeight: 500, textDecoration: 'none' }}>
+            Seller Dashboard →
+          </a>
+        </div>
       </form>
     </div>
   );
