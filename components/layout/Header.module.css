@@ -5,18 +5,19 @@
   right: 0;
   background: var(--background_header, #1a1a2e);
   z-index: 100;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.08);
 }
 
 .inner {
   max-width: var(--max_content_width, 1400px);
   margin: 0 auto;
   width: 100%;
-  padding: 0 20px;
-  height: 72px;
+  padding: 0 16px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  font-weight: 700;
 }
 
 .logo {
@@ -27,7 +28,9 @@
 }
 
 .logoImg {
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   object-fit: cover;
   display: block;
 }
@@ -79,7 +82,7 @@
 @media (max-width: 768px) {
   .inner {
     padding: 0 12px;
-    height: 48px;
+    height: 60px;
   }
 
   .iconBtn,
