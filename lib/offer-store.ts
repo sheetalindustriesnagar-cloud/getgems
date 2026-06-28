@@ -35,7 +35,6 @@ export async function createOffer(offer: Omit<Offer, 'id' | 'createdAt' | 'statu
   await load();
   const slug = offer.sellerUsername.toLowerCase().replace(/[^a-z0-9_-]/g, '');
   if (!slug) throw new Error('Invalid username');
-  if (store.has(slug)) throw new Error('An offer with this username already exists');
   const newOffer: Offer = {
     ...offer,
     id: slug,
@@ -45,6 +44,14 @@ export async function createOffer(offer: Omit<Offer, 'id' | 'createdAt' | 'statu
   store.set(slug, newOffer);
   await save();
   return newOffer;
+}
+
+export async function deleteOffer(id: string): Promise<boolean> {
+  await load();
+  const existed = store.has(id);
+  store.delete(id);
+  if (existed) await save();
+  return existed;
 }
 
 export async function getOffer(id: string): Promise<Offer | null> {

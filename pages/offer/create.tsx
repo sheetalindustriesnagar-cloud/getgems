@@ -1,18 +1,26 @@
 import Head from 'next/head';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
-import { useTonAddress, useTonConnectUI } from '@tonconnect/ui-react';
 
 export default function CreateOfferPage() {
-  const [tonConnectUI] = useTonConnectUI();
-  const walletAddress = useTonAddress();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [sellerUsername, setSellerUsername] = useState('');
   const [nftContract, setNftContract] = useState('');
-  const [nftImage, setNftImage] = useState('');
   const [price, setPrice] = useState('');
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<{ link: string; id: string } | null>(null);
   const [error, setError] = useState('');
+
+  function handleImagePick(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImageFile(file);
+    const reader = new FileReader();
+    reader.onload = () => setImagePreview(reader.result as string);
+    reader.readAsDataURL(file);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -20,8 +28,13 @@ export default function CreateOfferPage() {
     setLoading(true);
 
     try {
-      const body: Record<string, string> = { sellerUsername, nftContract, nftImage, price };
-      if (walletAddress) body.walletAddress = walletAddress;
+      const body: Record<string, string> = {
+        sellerUsername,
+        nftContract,
+        price,
+      };
+      if (imagePreview) body.nftImageBase64 = imagePreview;
+
       const res = await fetch('/api/offers/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -74,32 +87,14 @@ export default function CreateOfferPage() {
     <div style={{ maxWidth: 480, margin: '60px auto', padding: '0 16px' }}>
       <Head><title>Create Offer — Getgems</title></Head>
 
-      <div style={{ marginBottom: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div>
-          <h1 style={{ fontSize: 24, fontWeight: 800, margin: '0 0 4px' }}>Create Offer</h1>
-          <p style={{ color: 'var(--foreground_secondary)', fontSize: 14, margin: 0 }}>
-            Your offer link will be: <code style={{ background: 'var(--segment_background)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>bitvora.in/offer/<b>{sellerUsername || 'your-username'}</b></code>
-          </p>
-        </div>
-        <Link href="/seller" style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'none', whiteSpace: 'nowrap', marginTop: 4 }}>
-          My Dashboard →
-        </Link>
+      <div style={{ marginBottom: 32 }}>
+        <h1 style={{ fontSize: 24, fontWeight: 800, margin: '0 0 4px' }}>Create Offer</h1>
+        <p style={{ color: 'var(--foreground_secondary)', fontSize: 14, margin: 0 }}>
+          Your offer link will be: <code style={{ background: 'var(--segment_background)', padding: '2px 6px', borderRadius: 4, fontSize: 13 }}>bitvora.in/offer/<b>{sellerUsername || 'your-username'}</b></code>
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-        {!walletAddress && (
-          <div style={{ padding: 12, borderRadius: 12, background: 'var(--segment_background)', fontSize: 13, color: 'var(--foreground_secondary)', textAlign: 'center' }}>
-            <button type="button" onClick={() => tonConnectUI.openModal().catch(() => {})} style={{ padding: '8px 16px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#fff', fontWeight: 600, cursor: 'pointer', fontSize: 13 }}>
-              Connect Wallet
-            </button>
-            <div style={{ marginTop: 6 }}>to auto-register as a seller</div>
-          </div>
-        )}
-        {walletAddress && (
-          <div style={{ padding: 12, borderRadius: 12, background: 'var(--segment_background)', fontSize: 12, color: 'var(--foreground_secondary)', fontFamily: 'monospace', wordBreak: 'break-all' }}>
-            Wallet: {walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}
-          </div>
-        )}
         <div>
           <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--foreground_secondary)' }}>Seller Username</label>
           <input required value={sellerUsername} onChange={e => setSellerUsername(e.target.value)} placeholder="@username" style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--stroke_primary)', background: 'var(--segment_background)', fontSize: 14, color: 'var(--foreground_primary)', outline: 'none', boxSizing: 'border-box' }} />
@@ -111,11 +106,11 @@ export default function CreateOfferPage() {
         </div>
 
         <div>
-          <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--foreground_secondary)' }}>NFT Image URL <span style={{ fontWeight: 400, color: 'var(--foreground_tertiary)' }}>(optional)</span></label>
-          <input value={nftImage} onChange={e => setNftImage(e.target.value)} placeholder="https://..." style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1px solid var(--stroke_primary)', background: 'var(--segment_background)', fontSize: 14, color: 'var(--foreground_primary)', outline: 'none', boxSizing: 'border-box' }} />
-          {nftImage && (
+          <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6, color: 'var(--foreground_secondary)' }}>NFT Image <span style={{ fontWeight: 400, color: 'var(--foreground_tertiary)' }}>(optional)</span></label>
+          <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/gif,image/webp" onChange={handleImagePick} style={{ width: '100%', padding: '10px 14px', borderRadius: 12, border: '1px solid var(--stroke_primary)', background: 'var(--segment_background)', fontSize: 14, color: 'var(--foreground_primary)', outline: 'none', boxSizing: 'border-box' }} />
+          {imagePreview && (
             <div style={{ marginTop: 8, borderRadius: 8, overflow: 'hidden', width: 80, height: 80, border: '1px solid var(--stroke_primary)' }}>
-              <img src={nftImage} alt="preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+              <img src={imagePreview} alt="preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
           )}
         </div>

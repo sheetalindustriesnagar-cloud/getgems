@@ -93,3 +93,11 @@ export async function addOfferToSeller(sellerId: string, offerId: string): Promi
     offers: [...(store.get(sellerId)?.offers ?? []), offerId],
   });
 }
+
+export async function removeOfferFromSeller(sellerId: string, offerId: string): Promise<Seller | null> {
+  const seller = store.get(sellerId);
+  if (!seller) return null;
+  return updateSeller(sellerId, {
+    offers: seller.offers.filter(id => id !== offerId),
+  });
+}
