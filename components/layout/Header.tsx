@@ -15,8 +15,8 @@ export function Header() {
           <Image
             src="/logo.jpg"
             alt="GetGems Logo"
-            width={44}
-            height={44}
+            width={48}
+            height={48}
             className={styles.logoImg}
             priority
           />
