@@ -87,21 +87,21 @@ body {
   --accents_accent_hover: #4076ff;
   --accents_accent_alpha_08: #3069ff14;
   --accents_destructive: #ff5c5c;
-  --background_page: #18181b;
-  --background_content: #1c1c1f;
+  --background_page: #000;
+  --background_content: #000;
   --background_content_alpha_0: transparent;
-  --background_modal: #222225;
+  --background_modal: #111;
   --background_modal_alpha_0: transparent;
-  --background_card: #1c1c1f;
-  --background_tint_card: #222225;
-  --background_tint_card_modal: #222225;
+  --background_card: #000;
+  --background_tint_card: #111;
+  --background_tint_card_modal: #111;
   --background_snackbar: rgba(255,255,255,0.1);
-  --background_content_alpha: rgba(28,28,31,0.9);
+  --background_content_alpha: rgba(0,0,0,0.9);
   --background_skeleton: rgba(255,255,255,0.04);
-  --background_hover: #222225;
+  --background_hover: #111;
   --background_hover_alpha: rgba(255,255,255,0.04);
-  --background_header: #1c1c1f;
-  --background_tooltip: rgba(28,28,31,0.95);
+  --background_header: #000;
+  --background_tooltip: rgba(0,0,0,0.95);
   --background_tabbar: rgba(10,10,10,0.6);
   --foreground_primary: #ffffff;
   --foreground_subhead: rgba(255,255,255,0.85);
@@ -170,14 +170,16 @@ p, span {
 }
 
 html {
-  position: relative;
-  min-height: 100vh;
+  min-height: 100%;
   font-size: 18px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   scrollbar-gutter: stable;
+  background-color: #18181b;
+  margin: 0;
+  padding: 0;
 }
 
 body {
@@ -189,6 +191,25 @@ body {
   min-height: 100vh;
   cursor: default;
   white-space: pre-line;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure Next.js root div has no accidental top gap */
+#__next {
+  min-height: 100vh;
+  background-color: var(--background_page);
+}
+
+/* TonConnect UI injects a widget div — prevent it from adding top gap */
+#tc-widget-root,
+[id^="tc-"] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 a {
