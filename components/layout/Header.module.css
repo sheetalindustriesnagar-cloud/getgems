@@ -3,98 +3,92 @@
   top: 0;
   left: 0;
   right: 0;
-  background: var(--background_header);
+  background: var(--background_header, #1a1a2e);
   z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .inner {
-  max-width: var(--max_content_width);
+  max-width: var(--max_content_width, 1400px);
   margin: 0 auto;
   width: 100%;
-  padding: 0 var(--spacing_56px);
-  height: 52px;
+  padding: 0 20px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.left {
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
 .logo {
   display: flex;
   align-items: center;
-  color: var(--foreground_primary);
   flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logoImg {
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
 }
 
 .right {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .iconBtn {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 1000px;
-  color: var(--foreground_primary);
+  border-radius: 50%;
+  color: var(--foreground_primary, #e0e0e0);
   background: transparent;
-  transition: background 0.2s ease;
+  border: none;
+  cursor: pointer;
+  transition: background 0.18s ease;
   flex-shrink: 0;
 }
 
 .iconBtn:hover {
-  background: rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .burger {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 36px;
-  height: 36px;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
   background: transparent;
-  border-radius: 1000px;
-  color: var(--foreground_primary);
-  transition: background 0.2s ease;
+  border: none;
+  border-radius: 50%;
+  color: var(--foreground_primary, #e0e0e0);
+  cursor: pointer;
+  transition: background 0.18s ease;
+  flex-shrink: 0;
 }
 
 .burger:hover {
-  background: rgba(255,255,255,0.08);
-}
-
-@media (max-width: 1150px) {
-  .inner {
-    padding: 0 var(--spacing_32px);
-  }
+  background: rgba(255, 255, 255, 0.09);
 }
 
 @media (max-width: 768px) {
   .inner {
-    padding: 0 var(--spacing_16px);
+    padding: 0 12px;
     height: 48px;
   }
 
-  .iconBtn {
-    width: 34px;
-    height: 34px;
-  }
-
+  .iconBtn,
   .burger {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
 
   .right {
-    gap: 2px;
+    gap: 0px;
   }
 }
