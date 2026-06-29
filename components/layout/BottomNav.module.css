@@ -9,9 +9,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(15, 15, 20, 0.72);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: var(--background_header, #1a1a2e);
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     z-index: 100;
   }
@@ -45,36 +43,12 @@
     height: 24px;
   }
 
-  .avatarIcon {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid rgba(255,255,255,0.2);
-  }
-
   .label {
     font-size: 10px;
     font-weight: 500;
   }
 
   .navItemActive {
-    color: #ffffff;
-    position: relative;
-  }
-
-  .navItemActive::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 20%;
-    right: 20%;
-    height: 2px;
-    background: #ffffff;
-    border-radius: 0 0 2px 2px;
-  }
-
-  .navItemActive .label {
-    font-weight: 700;
+    color: #0088cc; /* Active color */
   }
 }
