@@ -1,5 +1,5 @@
 import { Offer } from '@/types';
-import { query, queryOne } from '@/lib/db';
+import { supabase } from './supabase';
 import crypto from 'crypto';
 
 interface DbOffer {
@@ -32,59 +32,71 @@ function toOffer(row: DbOffer): Offer {
 export async function createOffer(offer: Omit<Offer, 'id' | 'createdAt' | 'status'> & { nftContract?: string }): Promise<Offer> {
   const id = crypto.randomUUID();
 
-  const row = await queryOne<DbOffer>(
-    `INSERT INTO offers (id, seller_username, nft_contract, nft_name, nft_image, buyer_wallet, price, status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending')
-     RETURNING *`,
-    [
+  const { data, error } = await supabase
+    .from('offers')
+    .insert({
       id,
-      offer.sellerUsername,
-      offer.nftContract || '',
-      (offer as any).nftName || '',
-      (offer as any).nftImage || null,
-      offer.buyerWallet || '',
-      offer.price || 0,
-    ]
-  );
+      seller_username: offer.sellerUsername,
+      nft_contract: offer.nftContract || '',
+      nft_name: (offer as any).nftName || '',
+      nft_image: (offer as any).nftImage || null,
+      buyer_wallet: offer.buyerWallet || '',
+      price: offer.price || 0,
+      status: 'pending',
+    })
+    .select()
+    .single();
 
-  if (!row) throw new Error('Failed to create offer');
-  return toOffer(row);
+  if (error) throw new Error(`Failed to create offer: ${error.message}`);
+  return toOffer(data as DbOffer);
 }
 
 export async function deleteOffer(id: string): Promise<boolean> {
-  const rows = await query<Pick<DbOffer, 'id'>>('DELETE FROM offers WHERE id = $1 RETURNING id', [id]);
-  return rows.length > 0;
+  const { error } = await supabase.from('offers').delete().eq('id', id);
+  return !error;
 }
 
 export async function getOffer(id: string): Promise<Offer | null> {
-  const row = await queryOne<DbOffer>('SELECT * FROM offers WHERE id = $1', [id]);
-  return row ? toOffer(row) : null;
+  const { data, error } = await supabase
+    .from('offers')
+    .select('*')
+    .eq('id', id)
+    .single();
+
+  if (error || !data) return null;
+  return toOffer(data as DbOffer);
 }
 
 export async function updateOffer(id: string, updates: Partial<Offer>): Promise<Offer | null> {
-  const setClauses: string[] = [];
-  const params: unknown[] = [];
-  let idx = 1;
+  const dbUpdates: Record<string, unknown> = {};
 
-  if (updates.sellerUsername !== undefined) { setClauses.push(`seller_username = $${idx++}`); params.push(updates.sellerUsername); }
-  if (updates.nftContract !== undefined) { setClauses.push(`nft_contract = $${idx++}`); params.push(updates.nftContract); }
-  if (updates.nftName !== undefined) { setClauses.push(`nft_name = $${idx++}`); params.push(updates.nftName); }
-  if (updates.nftImage !== undefined) { setClauses.push(`nft_image = $${idx++}`); params.push(updates.nftImage); }
-  if (updates.buyerWallet !== undefined) { setClauses.push(`buyer_wallet = $${idx++}`); params.push(updates.buyerWallet); }
-  if (updates.price !== undefined) { setClauses.push(`price = $${idx++}`); params.push(updates.price); }
-  if (updates.status !== undefined) { setClauses.push(`status = $${idx++}`); params.push(updates.status); }
+  if (updates.sellerUsername !== undefined) dbUpdates.seller_username = updates.sellerUsername;
+  if (updates.nftContract !== undefined) dbUpdates.nft_contract = updates.nftContract;
+  if (updates.nftName !== undefined) dbUpdates.nft_name = updates.nftName;
+  if (updates.nftImage !== undefined) dbUpdates.nft_image = updates.nftImage;
+  if (updates.buyerWallet !== undefined) dbUpdates.buyer_wallet = updates.buyerWallet;
+  if (updates.price !== undefined) dbUpdates.price = updates.price;
+  if (updates.status !== undefined) dbUpdates.status = updates.status;
 
-  if (setClauses.length === 0) return getOffer(id);
+  if (Object.keys(dbUpdates).length === 0) return getOffer(id);
 
-  params.push(id);
-  const row = await queryOne<DbOffer>(
-    `UPDATE offers SET ${setClauses.join(', ')} WHERE id = $${idx} RETURNING *`,
-    params
-  );
-  return row ? toOffer(row) : null;
+  const { data, error } = await supabase
+    .from('offers')
+    .update(dbUpdates)
+    .eq('id', id)
+    .select()
+    .single();
+
+  if (error || !data) return null;
+  return toOffer(data as DbOffer);
 }
 
 export async function getAllOffers(): Promise<Offer[]> {
-  const rows = await query<DbOffer>('SELECT * FROM offers ORDER BY created_at DESC');
-  return rows.map(toOffer);
+  const { data, error } = await supabase
+    .from('offers')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) return [];
+  return (data as DbOffer[]).map(toOffer);
 }

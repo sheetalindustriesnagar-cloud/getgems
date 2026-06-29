@@ -1,5 +1,5 @@
 import { Seller } from '@/types';
-import { query, queryOne } from '@/lib/db';
+import { supabase } from './supabase';
 import crypto from 'crypto';
 
 interface DbSeller {
@@ -40,51 +40,74 @@ export async function createSeller(seller: {
     .map(b => b.toString(16).padStart(2, '0'))
     .join('');
 
-  const row = await queryOne<DbSeller>(
-    `INSERT INTO sellers (id, username, wallet_address, wallet_auth_token, offers)
-     VALUES ($1, $2, $3, $4, $5)
-     RETURNING *`,
-    [slug, seller.username, seller.walletAddress, token, []]
-  );
+  const { data, error } = await supabase
+    .from('sellers')
+    .insert({
+      id: slug,
+      username: seller.username,
+      wallet_address: seller.walletAddress,
+      wallet_auth_token: token,
+      offers: [],
+    })
+    .select()
+    .single();
 
-  if (!row) throw new Error('Failed to create seller');
-  return toSeller(row);
+  if (error) throw new Error(`Failed to create seller: ${error.message}`);
+  return toSeller(data as DbSeller);
 }
 
 export async function getSeller(id: string): Promise<Seller | null> {
-  const row = await queryOne<DbSeller>('SELECT * FROM sellers WHERE id = $1', [id]);
-  return row ? toSeller(row) : null;
+  const { data, error } = await supabase
+    .from('sellers')
+    .select('*')
+    .eq('id', id)
+    .single();
+
+  if (error || !data) return null;
+  return toSeller(data as DbSeller);
 }
 
 export async function updateSeller(id: string, updates: Partial<Seller>): Promise<Seller | null> {
-  const setClauses: string[] = [];
-  const params: unknown[] = [];
-  let idx = 1;
+  const dbUpdates: Record<string, unknown> = {};
 
-  if (updates.username !== undefined) { setClauses.push(`username = $${idx++}`); params.push(updates.username); }
-  if (updates.walletAddress !== undefined) { setClauses.push(`wallet_address = $${idx++}`); params.push(updates.walletAddress); }
-  if (updates.walletAuthToken !== undefined) { setClauses.push(`wallet_auth_token = $${idx++}`); params.push(updates.walletAuthToken); }
-  if (updates.offers !== undefined) { setClauses.push(`offers = $${idx++}`); params.push(updates.offers); }
-  if (updates.metadata !== undefined) { setClauses.push(`metadata = $${idx++}`); params.push(updates.metadata); }
+  if (updates.username !== undefined) dbUpdates.username = updates.username;
+  if (updates.walletAddress !== undefined) dbUpdates.wallet_address = updates.walletAddress;
+  if (updates.walletAuthToken !== undefined) dbUpdates.wallet_auth_token = updates.walletAuthToken;
+  if (updates.offers !== undefined) dbUpdates.offers = updates.offers;
+  if (updates.metadata !== undefined) dbUpdates.metadata = updates.metadata;
 
-  if (setClauses.length === 0) return getSeller(id);
+  if (Object.keys(dbUpdates).length === 0) return getSeller(id);
 
-  params.push(id);
-  const row = await queryOne<DbSeller>(
-    `UPDATE sellers SET ${setClauses.join(', ')} WHERE id = $${idx} RETURNING *`,
-    params
-  );
-  return row ? toSeller(row) : null;
+  const { data, error } = await supabase
+    .from('sellers')
+    .update(dbUpdates)
+    .eq('id', id)
+    .select()
+    .single();
+
+  if (error || !data) return null;
+  return toSeller(data as DbSeller);
 }
 
 export async function getAllSellers(): Promise<Seller[]> {
-  const rows = await query<DbSeller>('SELECT * FROM sellers ORDER BY created_at DESC');
-  return rows.map(toSeller);
+  const { data, error } = await supabase
+    .from('sellers')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) return [];
+  return (data as DbSeller[]).map(toSeller);
 }
 
 export async function findSellerByWallet(walletAddress: string): Promise<Seller | null> {
-  const row = await queryOne<DbSeller>('SELECT * FROM sellers WHERE wallet_address = $1', [walletAddress]);
-  return row ? toSeller(row) : null;
+  const { data, error } = await supabase
+    .from('sellers')
+    .select('*')
+    .eq('wallet_address', walletAddress)
+    .single();
+
+  if (error || !data) return null;
+  return toSeller(data as DbSeller);
 }
 
 export async function addOfferToSeller(sellerId: string, offerId: string): Promise<Seller | null> {

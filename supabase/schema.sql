@@ -1,7 +1,7 @@
 -- ────────────────────────────────────────────────────────────────
 -- Getgems Clone — Database Schema
--- This file is auto-run by PostgreSQL on first container start
--- (mounted at /docker-entrypoint-initdb.d/)
+-- RUN THIS in Supabase SQL Editor (https://supabase.com/dashboard → SQL Editor)
+-- Then create a public bucket named "offers" in Supabase Storage
 -- ────────────────────────────────────────────────────────────────
 
 create extension if not exists pgcrypto;
@@ -62,3 +62,18 @@ create trigger trg_offers_updated_at
 create trigger trg_sellers_updated_at
   before update on sellers
   for each row execute function update_updated_at();
+
+-- ── 5. ROW LEVEL SECURITY (Supabase) ────────────────────────────
+-- Service role key bypasses these; policies exist for anon-key usage
+alter table offers enable row level security;
+alter table sellers enable row level security;
+alter table access enable row level security;
+
+create policy "Offers are publicly readable"
+  on offers for select using (true);
+
+create policy "Sellers are publicly readable"
+  on sellers for select using (true);
+
+create policy "Access is publicly readable"
+  on access for select using (true);
