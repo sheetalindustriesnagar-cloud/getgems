@@ -6,13 +6,6 @@
   padding-bottom: 80px;
 }
 
-/* ── Content Container ── */
-.container {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
 /* ── Hero ── */
 .hero {
   position: relative;
@@ -77,7 +70,7 @@
 .controls {
   display: flex;
   gap: 12px;
-  padding: 0 0 24px;
+  padding: 0 24px 24px;
   flex-wrap: wrap;
   align-items: center;
 }
@@ -145,7 +138,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 32px 0 16px;
+  padding: 32px 24px 16px;
 }
 
 .sectionTitle {
@@ -176,7 +169,7 @@
 .trendingRow {
   display: flex;
   gap: 12px;
-  padding: 0 0 8px;
+  padding: 0 24px 8px;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -218,7 +211,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  padding: 0 0 32px;
+  padding: 0 24px 32px;
 }
 
 @media (min-width: 640px) {
@@ -234,13 +227,21 @@
 }
 
 @media (min-width: 900px) {
-  .statsBar { gap: 16px; }
-  .statCard { padding: 28px; }
-  .statValue { font-size: 34px; }
-  .spotlightInner { padding: 40px; }
+  .hero { padding: 120px 48px; }
+  .heroTitle { font-size: 52px; }
+  .heroSubtitle { max-width: 560px; font-size: 18px; }
+  .controls { padding: 0 48px 24px; gap: 14px; }
+  .trendingRow { padding: 0 48px 12px; }
+  .spotlight { margin: 0 48px 40px; }
+  .spotlightInner { padding: 44px 48px; }
   .spotlightImage { width: 140px; height: 140px; }
   .spotlightTitle { font-size: 30px; }
-  .controls { gap: 14px; }
+  .statsBar { padding: 0 48px 40px; gap: 16px; }
+  .statCard { padding: 28px; }
+  .statValue { font-size: 34px; }
+  .sectionHead { padding: 40px 48px 20px; }
+  .sectionTitle { font-size: 26px; }
+  .grid { padding: 0 48px 48px; gap: 20px; }
 }
 
 /* ── Card ── */
@@ -346,7 +347,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  padding: 0 0 32px;
+  padding: 0 24px 32px;
 }
 
 .statCard {
@@ -406,7 +407,7 @@
 
 /* ── Featured Pack Spotlight ── */
 .spotlight {
-  margin: 0 0 32px;
+  margin: 0 24px 32px;
   border-radius: 24px;
   overflow: hidden;
   position: relative;
