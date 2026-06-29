@@ -1,6 +1,4 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import fs from 'fs/promises';
-import path from 'path';
 import crypto from 'crypto';
 
 const BOT_TOKEN = () => process.env.TELEGRAM_BOT_TOKEN || '';
@@ -8,8 +6,6 @@ const ADMIN_IDS = () => (process.env.TELEGRAM_ADMIN_IDS || '').split(',').map(s 
 const APP_URL = () => process.env.NEXT_PUBLIC_MANIFEST_URL
   ? new URL(process.env.NEXT_PUBLIC_MANIFEST_URL).origin
   : 'https://bitvora.in';
-
-const UPLOADS_DIR = path.join(process.cwd(), 'data', 'uploads');
 
 const BTN_NUMBERS = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFBT1Fkd2R3OGtHZnRKQ1NGZ09Fck0xbUJqWVBlNERCUHE4LUFoRjZ2cjlzaTVOP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
 const BTN_USERNAMES = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFDQTE0bzEtVldoUzJlZnFvaF85TTFiX0E5RHRLVHVvcWZta244M0FiSnp3blBpP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
@@ -91,17 +87,28 @@ async function downloadTelegramPhoto(fileId: string): Promise<string | null> {
   const fileData = await fileRes.json();
   if (!fileData.ok) return null;
 
-  const filePath = fileData.result.file_path;
-  const ext = path.extname(filePath) || '.jpg';
+  const telegramPath: string = fileData.result.file_path;
+  const dot = telegramPath.lastIndexOf('.');
+  const ext = dot >= 0 ? telegramPath.slice(dot) : '.jpg';
   const filename = `${crypto.randomUUID()}${ext}`;
 
-  const dl = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`);
+  const dl = await fetch(`https://api.telegram.org/file/bot${token}/${telegramPath}`);
   const buf = Buffer.from(await dl.arrayBuffer());
 
-  await fs.mkdir(UPLOADS_DIR, { recursive: true });
-  await fs.writeFile(path.join(UPLOADS_DIR, filename), buf);
+  // Upload to Supabase Storage
+  const { supabase } = await import('@/lib/supabase');
+  const storagePath = `offers/${filename}`;
+  const { error } = await supabase.storage
+    .from('uploads')
+    .upload(storagePath, buf, { contentType: `image/${ext}`, upsert: false });
 
-  return `/api/uploads/${filename}`;
+  if (error) {
+    console.error('[webhook] Failed to upload photo to Supabase:', error.message);
+    return null;
+  }
+
+  const { data: urlData } = supabase.storage.from('uploads').getPublicUrl(storagePath);
+  return urlData.publicUrl;
 }
 
 async function createOfferInStore(data: {
@@ -317,34 +324,42 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.json({ ok: true });
     }
 
-    // ── /commands — admin only ──
+    // ── /commands — anyone with access ──
     if (command === '/commands') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
-      const cmdText = [
+      if (!isAdmin(userId)) {
+        const { hasAccess } = await import('@/lib/access-store');
+        if (!(await hasAccess(userId))) return res.json({ ok: true });
+      }
+      const isAdminUser = isAdmin(userId);
+      const lines = [
         '<b>📋 Bot Commands</b>',
         '',
-        '<b>General:</b>',
-        '/start — Welcome screen with buttons',
-        '/ping — Health check (pong)',
+        '<b>Everyone:</b>',
+        '/start \u2014 Welcome screen with trade buttons',
+        '/ping \u2014 Health check (pong)',
         '',
-        '<b>Offers:</b>',
-        '/createoffer — Start offer creation flow',
-        '/cancel — Cancel current offer creation',
+        '<b>Offer Creation:</b>',
+        '/createoffer \u2014 Start offer creation flow',
+        '/cancel \u2014 Cancel current offer creation',
         '',
-        '<b>Admin — Access:</b>',
-        '/giveaccess &lt;tg_id&gt; — Grant /createoffer to a user',
-        '/revokeaccess &lt;tg_id&gt; — Revoke /createoffer access',
-        '/listaccess — Show all granted users',
-        '',
-        '<b>Admin — Stats:</b>',
-        '/stats — Full system statistics',
-        '/statoffers — Offer-specific statistics',
-        '/statsellers — Seller statistics',
-        '/statsrevenue — Revenue/volume stats',
-        '',
-        '/commands — Show this list',
-      ].join('\n');
-      await sendMessage(chatId, cmdText);
+      ];
+      if (isAdminUser) {
+        lines.push(
+          '<b>Admin \u2014 Access:</b>',
+          '/giveaccess &lt;tg_id&gt; \u2014 Grant /createoffer to a user',
+          '/revokeaccess &lt;tg_id&gt; \u2014 Revoke /createoffer access',
+          '/listaccess \u2014 Show all granted users',
+          '',
+          '<b>Admin \u2014 Stats:</b>',
+          '/stats \u2014 Full system statistics',
+          '/statoffers \u2014 Offer-specific statistics',
+          '/statsellers \u2014 Seller statistics',
+          '/statsrevenue \u2014 Revenue/volume stats',
+          '',
+        );
+      }
+      lines.push('/commands \u2014 Show this list');
+      await sendMessage(chatId, lines.join('\n'));
       return res.json({ ok: true });
     }
 

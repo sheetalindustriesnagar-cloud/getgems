@@ -1,46 +1,39 @@
-import fs from 'fs/promises';
-import path from 'path';
+import { supabase } from '@/lib/supabase';
 
-const DATA_FILE = process.env.ACCESS_STORE_FILE || path.join(process.cwd(), 'data', 'access.json');
+export async function grantAccess(tgId: string, grantedBy?: string): Promise<void> {
+  const { error } = await supabase
+    .from('access')
+    .upsert({ tg_id: tgId, granted_by: grantedBy || null }, { onConflict: 'tg_id' });
 
-let loaded = false;
-let granted = new Set<string>();
-
-async function load() {
-  if (loaded) return;
-  loaded = true;
-  try {
-    const raw = await fs.readFile(DATA_FILE, 'utf-8');
-    const arr: string[] = JSON.parse(raw);
-    granted = new Set(arr);
-  } catch {
-    granted = new Set();
-  }
-}
-
-async function save() {
-  await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
-  await fs.writeFile(DATA_FILE, JSON.stringify(Array.from(granted), null, 2), 'utf-8');
-}
-
-export async function grantAccess(tgId: string): Promise<void> {
-  await load();
-  granted.add(tgId);
-  await save();
+  if (error) throw new Error(error.message);
 }
 
 export async function revokeAccess(tgId: string): Promise<void> {
-  await load();
-  granted.delete(tgId);
-  await save();
+  const { error } = await supabase
+    .from('access')
+    .delete()
+    .eq('tg_id', tgId);
+
+  if (error) throw new Error(error.message);
 }
 
 export async function hasAccess(tgId: string | number): Promise<boolean> {
-  await load();
-  return granted.has(String(tgId));
+  const { data, error } = await supabase
+    .from('access')
+    .select('tg_id')
+    .eq('tg_id', String(tgId))
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return data !== null;
 }
 
 export async function getAllAccess(): Promise<string[]> {
-  await load();
-  return Array.from(granted);
+  const { data, error } = await supabase
+    .from('access')
+    .select('tg_id')
+    .order('created_at', { ascending: false });
+
+  if (error) throw new Error(error.message);
+  return (data || []).map(row => (row as { tg_id: string }).tg_id);
 }
