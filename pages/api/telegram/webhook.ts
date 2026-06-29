@@ -54,8 +54,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.status(500).json({ ok: false, error: 'BOT_TOKEN not configured' });
     }
 
-    const host = req.headers.host || 'localhost:3000';
-    const webhookUrl = `https://${host}/api/telegram/webhook`;
+    const base = APP_URL();
+    const webhookUrl = `${base}/api/telegram/webhook`;
 
     const result = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
       method: 'POST',
