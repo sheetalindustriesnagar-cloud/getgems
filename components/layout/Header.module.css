@@ -80,18 +80,7 @@
 }
 
 @media (max-width: 768px) {
-  .inner {
-    padding: 0 12px;
-    height: 60px;
-  }
-
-  .iconBtn,
-  .burger {
-    width: 36px;
-    height: 36px;
-  }
-
-  .right {
-    gap: 6px;
+  .header {
+    display: none;
   }
 }

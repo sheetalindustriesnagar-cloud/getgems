@@ -68,12 +68,7 @@
 }
 
 @media (max-width: 768px) {
-  .subnav {
-    padding: 8px var(--spacing_16px);
-    gap: 4px;
-  }
-  .subnavLink, .subnavStar {
-    padding: 7px 14px;
-    font-size: 13px;
+  .subnavWrapper {
+    display: none;
   }
 }

@@ -1,0 +1,563 @@
+.page {
+  background: var(--background_page);
+  min-height: 100vh;
+  color: var(--foreground_primary);
+  font-family: var(--font-inter);
+  padding-bottom: 80px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--background_content_alpha);
+  backdrop-filter: var(--blur_m);
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--foreground_primary);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--background_snackbar);
+  border-radius: 20px;
+  padding: 6px 14px 6px 10px;
+}
+
+.topLogo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.topActions {
+  display: flex;
+  gap: 6px;
+}
+
+.iconBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius_full);
+  background: var(--background_snackbar);
+  border: none;
+  color: var(--foreground_primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nftBanner {
+  background: var(--background_tint_card);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.bannerActions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.likeBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--background_snackbar);
+  border: none;
+  color: var(--foreground_primary);
+  font-size: 14px;
+  border-radius: 20px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.bannerRight {
+  display: flex;
+  gap: 6px;
+}
+
+.iconBtnSm {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius_full);
+  background: var(--background_snackbar);
+  border: none;
+  color: var(--foreground_primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nftImageWrap {
+  width: 120px;
+  height: 120px;
+  background: var(--background_card);
+  border-radius: var(--radius_l);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nftImage {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.nftImageUploaded {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius_l);
+}
+
+.nftBadge {
+  width: 85%;
+  border-radius: var(--radius_badges_large);
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.nftBadgeText {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--foreground_primary);
+  letter-spacing: -0.5px;
+}
+
+.nftDomain {
+  font-size: 14px;
+  color: var(--foreground_tertiary);
+  margin: 0;
+}
+
+.nftInfo {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--stroke_separator);
+}
+
+.nftTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.nftTitle {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.notForSale {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground_secondary);
+  background: var(--background_snackbar);
+  border-radius: var(--radius_badges_medium);
+  padding: 4px 10px;
+}
+
+.collectionRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.collectionAvatar {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius_full);
+  overflow: hidden;
+  background: var(--foreground_primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collectionAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collectionName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground_primary);
+}
+
+.actionBtns {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.primaryBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--accents_accent);
+  color: var(--foreground_primary);
+  border: none;
+  border-radius: var(--radius_buttons_medium);
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition_duration) var(--transition_timing_function);
+}
+.primaryBtn:hover {
+  background: var(--accents_accent_hover);
+}
+
+.secondaryBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--background_snackbar);
+  color: var(--foreground_primary);
+  border: none;
+  border-radius: var(--radius_buttons_medium);
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.changeBgBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--foreground_tertiary);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tabsOuter {
+  border-bottom: 1px solid var(--stroke_separator);
+}
+
+.tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 16px;
+  gap: 24px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--foreground_tertiary);
+  white-space: nowrap;
+  padding: 16px 0 18px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color var(--transition_duration) var(--transition_timing_function);
+}
+
+.tabActive {
+  color: var(--foreground_primary);
+  font-weight: 700;
+  border-bottom: 2px solid var(--foreground_primary);
+}
+
+.offersList {
+  padding: 8px 0;
+}
+
+.offerRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--stroke_separator);
+}
+
+.offerAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius_full);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--background_skeleton);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offerMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.offerAmount {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground_primary);
+}
+
+.offerUsd {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground_tertiary);
+}
+
+.offerSub {
+  font-size: 12px;
+  color: var(--foreground_tertiary);
+  margin-top: 2px;
+}
+
+.showOfferBtn {
+  background: var(--background_snackbar);
+  border: none;
+  color: var(--foreground_primary);
+  border-radius: var(--radius_badges_medium);
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition_duration) var(--transition_timing_function);
+  white-space: nowrap;
+}
+.showOfferBtn:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.emptyTab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+}
+.emptyTabText {
+  color: var(--foreground_tertiary);
+  font-size: 15px;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color_basic_black_alpha_60);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modalSheet {
+  width: 100%;
+  background: var(--background_modal);
+  border-radius: var(--radius_cards_modal) var(--radius_cards_modal) 0 0;
+  padding: 24px 20px 36px;
+  animation: slideUp var(--transition_duration_standart) var(--transition_timing_function);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+.modalHandle {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius_full);
+  background: var(--background_skeleton);
+  margin: 0 auto 16px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.modalClose {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius_full);
+  background: var(--background_snackbar);
+  border: none;
+  color: var(--foreground_primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modalNftCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--background_tint_card_modal);
+  border-radius: var(--radius_cards_small);
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.modalNftImg {
+  width: 48px;
+  height: 48px;
+  background: var(--background_tint_card);
+  border-radius: var(--radius_s);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalNftImg img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+}
+
+.modalNftName {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.modalNftCollection {
+  font-size: 13px;
+  color: var(--foreground_tertiary);
+  margin-top: 2px;
+}
+
+.feeTable {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--stroke_separator);
+}
+
+.feeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.feeLabel {
+  font-size: 14px;
+  color: var(--foreground_tertiary);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.feeAddr {
+  color: var(--accents_accent);
+  font-size: 13px;
+}
+
+.infoBtn {
+  background: none;
+  border: none;
+  color: var(--foreground_tertiary);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.feeValue {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground_primary);
+  white-space: nowrap;
+}
+
+.receiveRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.receiveLabel {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.receiveValue {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.modalActions {
+  display: flex;
+  gap: 10px;
+}
+
+.acceptBtn {
+  flex: 1;
+  background: var(--accents_accent);
+  color: var(--foreground_primary);
+  border: none;
+  border-radius: var(--radius_buttons_medium);
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition_duration) var(--transition_timing_function);
+}
+.acceptBtn:hover {
+  background: var(--accents_accent_hover);
+}
+
+.cartBtn {
+  width: 52px;
+  height: 52px;
+  background: var(--background_snackbar);
+  border: none;
+  border-radius: var(--radius_buttons_medium);
+  color: var(--foreground_primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}

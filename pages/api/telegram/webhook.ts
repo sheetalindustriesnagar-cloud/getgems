@@ -281,14 +281,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (req.method === 'POST') {
-    const update = req.body;
-    const msg = update?.message;
-    const text = msg?.text || '';
-    const chatId = msg?.chat?.id;
-    const userId = msg?.from?.id;
-    const photo = msg?.photo;
+    try {
+      const update = req.body;
+      const msg = update?.message;
+      const text = msg?.text || '';
+      const chatId = msg?.chat?.id;
+      const userId = msg?.from?.id;
+      const photo = msg?.photo;
 
-    if (!chatId || !userId) return res.json({ ok: true });
+      if (!chatId || !userId) return res.json({ ok: true });
 
     const { command, args } = parseCommand(text);
     const k = key(chatId, userId);
@@ -444,6 +445,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     }
 
     return res.json({ ok: true });
+  } catch (e) {
+    console.error('[webhook] Error processing update:', e);
+    return res.json({ ok: true });
+  }
   }
 
   return res.status(405).json({ error: 'Method not allowed' });

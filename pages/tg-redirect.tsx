@@ -1,0 +1,59 @@
+import { useEffect } from 'react';
+import { useRouter } from 'next/router';
+
+export default function TgRedirect() {
+  const router = useRouter();
+  const { startapp } = router.query;
+
+  useEffect(() => {
+    const tg = (window as any).Telegram?.WebApp;
+    if (tg) {
+      const path = startapp?.toString().startsWith('offer_')
+        ? `/offer/${startapp.toString().slice(6)}`
+        : '/';
+      router.replace(path);
+      return;
+    }
+
+    const param = startapp ? `&startapp=${encodeURIComponent(startapp.toString())}` : '';
+    const tgUrl = `tg://resolve?domain=GetgemsNftzBot&appname=GetgemsNftbots${param}`;
+    const fallbackUrl = `https://t.me/GetgemsNftzBot/GetgemsNftbots${param ? '?' + param.slice(1) : ''}`;
+
+    const iframe = document.createElement('iframe');
+    iframe.style.display = 'none';
+    iframe.src = tgUrl;
+    document.body.appendChild(iframe);
+
+    const timer = setTimeout(() => {
+      window.location.href = fallbackUrl;
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, [router, startapp]);
+
+  return (
+    <div style={{
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '100vh',
+      background: '#000',
+      color: '#fff',
+      fontFamily: 'system-ui, sans-serif',
+      gap: 16,
+    }}>
+      <div style={{ fontSize: 32 }}>📱</div>
+      <div style={{ fontSize: 18, fontWeight: 600 }}>Opening Telegram...</div>
+      <div style={{ fontSize: 14, color: 'rgba(255,255,255,0.5)' }}>
+        If nothing happens, <a
+          href={(() => {
+            const p = startapp ? `?startapp=${encodeURIComponent(startapp.toString())}` : '';
+            return `https://t.me/GetgemsNftzBot/GetgemsNftbots${p}`;
+          })()}
+          style={{ color: '#3069ff', textDecoration: 'underline' }}
+        >click here</a>
+      </div>
+    </div>
+  );
+}

@@ -7,31 +7,41 @@
 }
 
 /* Header Navbar */
+.headerTabsOuter {
+  position: relative;
+  border-bottom: 2px solid rgba(229, 229, 234, 0.15);
+}
+
 .headerTabs {
   display: flex;
   gap: 24px;
-  padding: 16px;
+  padding: 16px 16px 0;
   overflow-x: auto;
-  border-bottom: 1px solid rgba(229, 229, 234, 0.08);
   scrollbar-width: none;
 }
 .headerTabs::-webkit-scrollbar { display: none; }
 
 .headerTab {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
-  color: rgba(229, 229, 234, 0.5);
-  text-decoration: none;
+  color: rgba(229, 229, 234, 0.45);
   white-space: nowrap;
-  padding-bottom: 12px;
-  margin-bottom: -17px;
+  padding-bottom: 22px;
+  margin-bottom: -2px;
+  border: none;
   border-bottom: 2px solid transparent;
-  transition: all 0.2s;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
 }
 
 .headerTabActive {
   color: #fff;
+  font-weight: 700;
   border-bottom: 2px solid #fff;
+  text-shadow: none;
 }
 
 /* Actions Bar */

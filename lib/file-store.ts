@@ -1,69 +1,46 @@
 import crypto from 'crypto';
-import { supabase } from './supabase';
+import fs from 'fs';
+import path from 'path';
 
-const BUCKET_NAME = 'offers';
+const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
 
-async function ensureBucket(): Promise<void> {
-  const { data: buckets } = await supabase.storage.listBuckets();
-  if (!buckets?.find(b => b.name === BUCKET_NAME)) {
-    await supabase.storage.createBucket(BUCKET_NAME, {
-      public: true,
-    });
-  }
+function getExt(base64OrExt: string): string {
+  const m = base64OrExt.match(/^data:image\/(\w+);base64,/);
+  if (m) return m[1] === 'jpeg' ? 'jpg' : m[1];
+  return base64OrExt.startsWith('.') ? base64OrExt.slice(1) : base64OrExt;
+}
+
+function ensureDir(): void {
+  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 }
 
 export async function saveBase64Image(base64: string): Promise<string> {
   const matches = base64.match(/^data:image\/(\w+);base64,(.+)$/);
   if (!matches) throw new Error('Invalid base64 image data');
 
-  const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1];
+  const ext = getExt(base64);
   const data = Buffer.from(matches[2], 'base64');
   const filename = `${crypto.randomUUID()}.${ext}`;
 
-  await ensureBucket();
+  ensureDir();
+  fs.writeFileSync(path.join(UPLOADS_DIR, filename), data);
 
-  const { error } = await supabase.storage
-    .from(BUCKET_NAME)
-    .upload(filename, data, {
-      contentType: `image/${ext}`,
-      cacheControl: '31536000',
-      upsert: false,
-    });
-
-  if (error) throw new Error(`Upload failed: ${error.message}`);
-
-  const { data: urlData } = supabase.storage
-    .from(BUCKET_NAME)
-    .getPublicUrl(filename);
-
-  return urlData.publicUrl;
+  return `/uploads/${filename}`;
 }
 
 export async function saveImageBuffer(buf: Buffer, ext: string): Promise<string> {
-  const filename = `${crypto.randomUUID()}.${ext}`;
+  const filename = `${crypto.randomUUID()}.${ext.startsWith('.') ? ext.slice(1) : ext}`;
 
-  await ensureBucket();
+  ensureDir();
+  fs.writeFileSync(path.join(UPLOADS_DIR, filename), buf);
 
-  const { error } = await supabase.storage
-    .from(BUCKET_NAME)
-    .upload(filename, buf, {
-      contentType: `image/${ext}`,
-      cacheControl: '31536000',
-      upsert: false,
-    });
-
-  if (error) throw new Error(`Upload failed: ${error.message}`);
-
-  const { data: urlData } = supabase.storage
-    .from(BUCKET_NAME)
-    .getPublicUrl(filename);
-
-  return urlData.publicUrl;
+  return `/uploads/${filename}`;
 }
 
 export async function deleteUpload(url: string): Promise<void> {
   const filename = url.split('/').pop();
   if (!filename) return;
 
-  await supabase.storage.from(BUCKET_NAME).remove([filename]);
+  const filepath = path.join(UPLOADS_DIR, filename);
+  if (fs.existsSync(filepath)) fs.unlinkSync(filepath);
 }
