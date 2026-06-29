@@ -219,29 +219,37 @@
 }
 
 @media (min-width: 900px) {
-  .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
 }
 
 @media (min-width: 1100px) {
-  .grid { grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .grid { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+}
+
+@media (min-width: 1400px) {
+  .grid { grid-template-columns: repeat(6, 1fr); gap: 14px; }
+}
+
+@media (min-width: 1700px) {
+  .grid { grid-template-columns: repeat(7, 1fr); gap: 14px; }
 }
 
 @media (min-width: 900px) {
-  .hero { padding: 120px 48px; }
+  .hero { padding: 120px 16px; }
   .heroTitle { font-size: 52px; }
   .heroSubtitle { max-width: 560px; font-size: 18px; }
-  .controls { padding: 0 48px 24px; gap: 14px; }
-  .trendingRow { padding: 0 48px 12px; }
-  .spotlight { margin: 0 48px 40px; }
-  .spotlightInner { padding: 44px 48px; }
+  .controls { padding: 0 16px 24px; gap: 14px; }
+  .trendingRow { padding: 0 16px 12px; gap: 12px; }
+  .spotlight { margin: 0 16px 40px; }
+  .spotlightInner { padding: 44px 32px; }
   .spotlightImage { width: 140px; height: 140px; }
   .spotlightTitle { font-size: 30px; }
-  .statsBar { padding: 0 48px 40px; gap: 16px; }
+  .statsBar { padding: 0 16px 40px; gap: 14px; }
   .statCard { padding: 28px; }
   .statValue { font-size: 34px; }
-  .sectionHead { padding: 40px 48px 20px; }
+  .sectionHead { padding: 40px 16px 20px; }
   .sectionTitle { font-size: 26px; }
-  .grid { padding: 0 48px 48px; gap: 20px; }
+  .grid { padding: 0 16px 48px; gap: 14px; }
 }
 
 /* ── Card ── */
