@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { motion, AnimatePresence } from 'framer-motion';
 import '@/styles/globals.css';
-import '@/styles/themes.css';
+
 import { Layout } from '@/components/layout/Layout';
 import { WalletProvider } from '@/components/shared/WalletProvider';
 

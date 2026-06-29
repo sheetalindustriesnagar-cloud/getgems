@@ -1,0 +1,82 @@
+/* Wallet prompt — disconnected state */
+.walletPrompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 130px);
+  text-align: center;
+  padding: 24px;
+}
+
+.walletImg {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin-bottom: 28px;
+}
+
+.walletTitle {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 24px;
+  color: var(--foreground_primary, #fff);
+}
+
+.connectBtn {
+  background: #0088cc;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.connectBtn:hover {
+  background: #0077bb;
+}
+
+.connectBtn:active {
+  transform: scale(0.97);
+}
+
+/* Connected page */
+.page {
+  padding: 20px 16px;
+  max-width: var(--max_content_width, 1400px);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 32px;
+  color: var(--foreground_primary, #fff);
+}
+
+/* Empty cart state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.ghostImg {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.emptyText {
+  font-size: 16px;
+  color: var(--foreground_secondary, #8e8e93);
+}
