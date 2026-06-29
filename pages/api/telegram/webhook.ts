@@ -25,7 +25,7 @@ const START_TEXT = `This is the <b>Getgems</b> bot \u2013 it lets you trade NFTs
 const PING_TEXT = 'pong';
 
 // ── Conversation state ──
-type ConvState = 'idle' | 'awaiting_username' | 'awaiting_image' | 'awaiting_contract' | 'awaiting_price' | 'awaiting_recipient';
+type ConvState = 'idle' | 'awaiting_username' | 'awaiting_image' | 'awaiting_contract' | 'awaiting_price' | 'awaiting_recipient' | 'awaiting_wallet';
 
 interface ConvData {
   sellerUsername?: string;
@@ -33,6 +33,7 @@ interface ConvData {
   nftContract?: string;
   price?: number;
   recipientTgId?: string;
+  recipientWallet?: string;
 }
 
 const conversations = new Map<number, { state: ConvState; data: ConvData }>();
@@ -103,14 +104,14 @@ async function createOfferInStore(data: {
   nftContract?: string;
   nftImage?: string;
   price?: number;
-  recipientTgId?: string;
+  recipientWallet?: string;
 }) {
   const { createOffer } = await import('@/lib/offer-store');
   return createOffer({
     sellerUsername: data.sellerUsername,
     nftContract: data.nftContract || '',
     nftImage: data.nftImage,
-    buyerWallet: data.recipientTgId || '',
+    buyerWallet: data.recipientWallet || '',
     price: data.price || 0,
     nftName: '',
   });
@@ -163,6 +164,12 @@ async function handleTextInput(chatId: number, text: string, userId: string | nu
 
     case 'awaiting_recipient':
       conv.data.recipientTgId = text.trim();
+      conv.state = 'awaiting_wallet';
+      await sendMessage(chatId, 'Enter the <b>wallet address</b> to receive the NFT:');
+      break;
+
+    case 'awaiting_wallet':
+      conv.data.recipientWallet = text.trim();
       await finalizeOffer(chatId);
       break;
 
@@ -200,7 +207,7 @@ async function finalizeOffer(chatId: number) {
       nftContract: conv.data.nftContract,
       nftImage: conv.data.nftImageUrl,
       price: conv.data.price,
-      recipientTgId: conv.data.recipientTgId,
+      recipientWallet: conv.data.recipientWallet,
     });
 
     const lines = [
@@ -210,7 +217,8 @@ async function finalizeOffer(chatId: number) {
       `<b>Seller:</b> @${escapeHtml(offer.sellerUsername)}`,
       `<b>Price:</b> ${offer.price} TON`,
       `<b>Contract:</b> <code>${escapeHtml(offer.nftContract)}</code>`,
-      `<b>Recipient TG ID:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
+      `<b>Recipient TG ID:</b> <code>${escapeHtml(conv.data.recipientTgId || '')}</code>`,
+      `<b>Recipient Wallet:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
       `<b>Status:</b> ${offer.status}`,
       ``,
       `<a href="${APP_URL()}/offer/${escapeHtml(offer.id)}">View offer \u2192</a>`,
@@ -218,11 +226,15 @@ async function finalizeOffer(chatId: number) {
 
     await sendMessage(chatId, lines.join('\n'));
 
-    // DM the recipient
+    // DM the recipient with button
     const recipientTgId = Number(conv.data.recipientTgId);
     if (recipientTgId && !isNaN(recipientTgId)) {
-      const dmText = `You have received an offer of <b>${offer.price} TON</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>\n\n<a href="${APP_URL()}/offer/${escapeHtml(offer.id)}">View offer \u2192</a>`;
-      await sendMessage(recipientTgId, dmText);
+      const dmText = `You have received an offer of <b>${offer.price} TON</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
+      await sendMessage(recipientTgId, dmText, {
+        inline_keyboard: [
+          [{ text: 'Check Offer!', url: `${APP_URL()}/offer/${escapeHtml(offer.id)}` }],
+        ],
+      });
     }
 
     // Also send a Telegram log to admin channel
