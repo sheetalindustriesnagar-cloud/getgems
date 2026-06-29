@@ -304,7 +304,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.json({ ok: true });
     }
 
-    if (text === '/offer') {
+    if (text === '/create offer') {
       await handleStartOffer(chatId, userId);
       return res.json({ ok: true });
     }
