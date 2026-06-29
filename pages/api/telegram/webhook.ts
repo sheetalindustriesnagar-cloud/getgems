@@ -317,6 +317,91 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.json({ ok: true });
     }
 
+    // ── /commands — admin only ──
+    if (command === '/commands') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      const cmdText = [
+        '<b>📋 Bot Commands</b>',
+        '',
+        '<b>General:</b>',
+        '/start — Welcome screen with buttons',
+        '/ping — Health check (pong)',
+        '',
+        '<b>Offers:</b>',
+        '/createoffer — Start offer creation flow',
+        '/cancel — Cancel current offer creation',
+        '',
+        '<b>Admin — Access:</b>',
+        '/giveaccess &lt;tg_id&gt; — Grant /createoffer to a user',
+        '/revokeaccess &lt;tg_id&gt; — Revoke /createoffer access',
+        '/listaccess — Show all granted users',
+        '',
+        '<b>Admin — Stats:</b>',
+        '/stats — Full system statistics',
+        '/statoffers — Offer-specific statistics',
+        '/statsellers — Seller statistics',
+        '/statsrevenue — Revenue/volume stats',
+        '',
+        '/commands — Show this list',
+      ].join('\n');
+      await sendMessage(chatId, cmdText);
+      return res.json({ ok: true });
+    }
+
+    // ── /listaccess — admin only ──
+    if (command === '/listaccess') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      const { getAllAccess } = await import('@/lib/access-store');
+      const ids = await getAllAccess();
+      const lines = [
+        '<b>🔑 Granted Users</b>',
+        '',
+        ids.length === 0
+          ? 'No users have access yet.'
+          : ids.map(id => `  \u2022 <code>${escapeHtml(id)}</code>`).join('\n'),
+        '',
+        `<b>Total:</b> ${ids.length}`,
+      ];
+      await sendMessage(chatId, lines.join('\n'));
+      return res.json({ ok: true });
+    }
+
+    // ── /stats — admin only ──
+    if (command === '/stats') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      const { getFullStatsText } = await import('@/lib/stats');
+      const text = await getFullStatsText();
+      await sendMessage(chatId, text);
+      return res.json({ ok: true });
+    }
+
+    // ── /statoffers — admin only ──
+    if (command === '/statoffers') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      const { getOfferStatsText } = await import('@/lib/stats');
+      const text = await getOfferStatsText();
+      await sendMessage(chatId, text);
+      return res.json({ ok: true });
+    }
+
+    // ── /statsellers — admin only ──
+    if (command === '/statsellers') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      const { getSellerStatsText } = await import('@/lib/stats');
+      const text = await getSellerStatsText();
+      await sendMessage(chatId, text);
+      return res.json({ ok: true });
+    }
+
+    // ── /statsrevenue — admin only ──
+    if (command === '/statsrevenue') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      const { getRevenueStatsText } = await import('@/lib/stats');
+      const text = await getRevenueStatsText();
+      await sendMessage(chatId, text);
+      return res.json({ ok: true });
+    }
+
     // ── /giveaccess <tg_id> — admin only ──
     if (command === '/giveaccess') {
       if (!isAdmin(userId)) return res.json({ ok: true });
