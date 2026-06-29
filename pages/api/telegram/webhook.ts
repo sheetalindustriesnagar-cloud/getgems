@@ -12,22 +12,21 @@ const START_TEXT = `This is the <b>Getgems</b> bot \u{2013} it lets you trade NF
 
 \u{1F4A1} Instantly share NFTs in chats: first send your wallet address here, then type @GetgemsNftBot in the chat to send the NFT.`;
 
+const BTN_NUMBERS = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFBT1Fkd2R3OGtHZnRKQ1NGZ09Fck0xbUJqWVBlNERCUHE4LUFoRjZ2cjlzaTVOP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
+const BTN_USERNAMES = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFDQTE0bzEtVldoUzJlZnFvaF85TTFiX0E5RHRLVHVvcWZta244M0FiSnp3blBpP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
+const BTN_GIFTS = 'https://t.me/GetgemsNftBot/gems?startapp=L2dpZnRzLWNvbGxlY3Rpb24_dXRtX2NhbXBhaWduPWdldGdlbXNfdGVsZWdyYW1fYm90JnV0bV9zb3VyY2U9dGdib3RidXR0b24mdXRtX21lZGl1bT1zdGFydGNvbW1hbmQ';
+
 function buildKeyboard() {
   return {
     inline_keyboard: [
-      [
-        { text: 'Trade Telegram Numbers', url: `${APP_URL()}/top-gifts` },
-        { text: 'Trade Telegram Usernames', url: `${APP_URL()}/top-collections` },
-      ],
-      [
-        { text: 'Trade Telegram Gifts', url: `${APP_URL()}/gifts-collection` },
-      ],
-      [
-        { text: '\u{1F7E3} Open App', url: APP_URL() },
-      ],
+      [{ text: 'Trade Telegram Numbers', url: BTN_NUMBERS }],
+      [{ text: 'Trade Telegram Usernames', url: BTN_USERNAMES }],
+      [{ text: 'Trade Telegram Gifts', url: BTN_GIFTS }],
     ],
   };
 }
+
+const PING_TEXT = 'pong';
 
 async function sendMessage(chatId: number, text: string, keyboard: object) {
   const token = BOT_TOKEN();
@@ -79,6 +78,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (text === '/start') {
       await sendMessage(chatId, START_TEXT, buildKeyboard());
+    } else if (text === '/ping') {
+      await sendMessage(chatId, PING_TEXT, { inline_keyboard: [] });
     }
 
     return res.json({ ok: true });
