@@ -72,6 +72,29 @@ export const localGifts: LocalGift[] = all.map((f) => ({
   image: `/${f.folder}/${f.name.replace(/#/g, '').replace(/\u2019/g, "'").trim()}.jpg`,
 }));
 
+export interface StickerPack {
+  id: string;
+  name: string;
+  image: string;
+  count: number;
+  gradient: string;
+}
+
+export const stickerPacks: StickerPack[] = [
+  { id: 'sp0', name: 'Toy Bears', image: '/gits/Toy Bear 27625.jpg', count: 2, gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
+  { id: 'sp1', name: 'Swiss Watches', image: '/gits/Swiss Watch 15092.jpg', count: 3, gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
+  { id: 'sp2', name: 'Vintage Cigars', image: '/gits/Vintage Cigar 15264.jpg', count: 8, gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' },
+  { id: 'sp3', name: 'Diamond Rings', image: '/gits/Diamond Ring 15246.jpg', count: 1, gradient: 'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)' },
+  { id: 'sp4', name: 'Khabib Style', image: '/gits/Khabib\'s Papakha 8872.jpg', count: 1, gradient: 'linear-gradient(135deg, #fccb90 0%, #d57eeb 100%)' },
+  { id: 'sp5', name: 'Scared Cats', image: '/gits/Scared Cat 3021.jpg', count: 1, gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
+  { id: 'sp6', name: 'Victory Medals', image: '/gits/Victory Medal 24327.jpg', count: 1, gradient: 'linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)' },
+  { id: 'sp7', name: 'Input Keys', image: '/gits/Input Key 75896.jpg', count: 1, gradient: 'linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)' },
+  { id: 'sp8', name: 'Harvest Gods', image: '/gits/Small Harvest God 174.jpg', count: 1, gradient: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)' },
+  { id: 'sp9', name: 'Snoop Dogs', image: '/gits/Snoop Cigar 89941.jpg', count: 1, gradient: 'linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)' },
+  { id: 'sp10', name: 'TON Mail', image: '/gits/unicorn@tmail.ton.jpg', count: 1, gradient: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)' },
+  { id: 'sp11', name: 'Exclusive Cigars', image: '/gits/Vintage Cigar 20978.jpg', count: 4, gradient: 'linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%)' },
+];
+
 /** Fisher-Yates shuffle that avoids consecutive same-type items. */
 export function shuffleGifts(items: LocalGift[]): LocalGift[] {
   const arr = [...items];
