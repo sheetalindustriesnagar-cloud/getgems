@@ -1,0 +1,255 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 600;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--background_content, #1C1C1E);
+  border-radius: 20px 20px 0 0;
+  padding: 12px 24px 32px;
+  position: relative;
+  animation: slideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--stroke_separator, #3A3A3C);
+  margin: 0 auto 16px;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: var(--segment_background, #2C2C2E);
+  color: var(--foreground_secondary, #8E8E93);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.closeBtn:hover:not(:disabled) {
+  background: var(--background_hover, #3A3A3C);
+  color: var(--foreground_primary, #FFF);
+}
+
+.closeBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 20px;
+  text-align: left;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--background_tint_card, #2C2C2E);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.previewImage {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.previewInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.previewName {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.previewCollection {
+  font-size: 13px;
+  color: var(--foreground_secondary, #8E8E93);
+}
+
+.divider {
+  border: none;
+  height: 1px;
+  background: var(--stroke_separator, #3A3A3C);
+  margin: 16px 0;
+}
+
+.offerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.offerHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.buyerAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.amount {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.usd {
+  font-size: 14px;
+  color: var(--foreground_tertiary, #636366);
+  font-weight: 500;
+}
+
+.detailsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--background_tint_card, #2C2C2E);
+  border-radius: 12px;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.detailLabel {
+  color: var(--foreground_tertiary, #636366);
+}
+
+.detailValue {
+  font-weight: 600;
+}
+
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.breakdownTitle {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.breakdownRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--foreground_secondary, #8E8E93);
+}
+
+.totalRow {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground_primary);
+}
+
+.totalValue {
+  color: var(--dynamic_green, #34C759);
+}
+
+.acceptBtn {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 14px;
+  background: var(--accents_accent, #007AFF);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.acceptBtn:hover:not(:disabled) {
+  background: var(--accents_accent_hover, #0056CC);
+}
+
+.acceptBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.acceptBtn.success {
+  background: var(--dynamic_green, #34C759);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.checkmark {
+  width: 20px;
+  height: 20px;
+}

@@ -70,7 +70,7 @@ export function formatOfferCreated(offer: {
   if (offer.buyerWallet) {
     lines.push(`<b>Buyer:</b> <code>${escapeHtml(offer.buyerWallet.slice(0, 6))}...${escapeHtml(offer.buyerWallet.slice(-4))}</code>`);
   }
-  lines.push(``, `<a href="${getBaseUrl()}/offer/${escapeHtml(offer.id)}">Open offer →</a>`);
+  lines.push(``, `<a href="${tgOfferUrl(offer.id)}">Open offer \u2192</a>`);
   return lines.join('\n');
 }
 
@@ -93,8 +93,10 @@ export function formatOfferCompleted(offer: {
   return lines.join('\n');
 }
 
-function getBaseUrl(): string {
-  return process.env.NEXT_PUBLIC_MANIFEST_URL
-    ? new URL(process.env.NEXT_PUBLIC_MANIFEST_URL).origin
-    : 'https://bitvora.in';
+function getTgAppUrl(): string {
+  return process.env.TELEGRAM_APP_URL || 'https://t.me/GetgemsNftzBot/GetgemsNftbots';
+}
+
+export function tgOfferUrl(offerId: string): string {
+  return `${getTgAppUrl()}?startapp=offer_${offerId}`;
 }

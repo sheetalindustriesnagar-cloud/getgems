@@ -1,39 +1,23 @@
-import { supabase } from '@/lib/supabase';
+import { query, queryOne } from '@/lib/db';
 
 export async function grantAccess(tgId: string, grantedBy?: string): Promise<void> {
-  const { error } = await supabase
-    .from('access')
-    .upsert({ tg_id: tgId, granted_by: grantedBy || null }, { onConflict: 'tg_id' });
-
-  if (error) throw new Error(error.message);
+  await query(
+    `INSERT INTO access (tg_id, granted_by) VALUES ($1, $2)
+     ON CONFLICT (tg_id) DO UPDATE SET granted_by = EXCLUDED.granted_by`,
+    [tgId, grantedBy || null]
+  );
 }
 
 export async function revokeAccess(tgId: string): Promise<void> {
-  const { error } = await supabase
-    .from('access')
-    .delete()
-    .eq('tg_id', tgId);
-
-  if (error) throw new Error(error.message);
+  await query('DELETE FROM access WHERE tg_id = $1', [tgId]);
 }
 
 export async function hasAccess(tgId: string | number): Promise<boolean> {
-  const { data, error } = await supabase
-    .from('access')
-    .select('tg_id')
-    .eq('tg_id', String(tgId))
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  return data !== null;
+  const row = await queryOne<{ tg_id: string }>('SELECT tg_id FROM access WHERE tg_id = $1', [String(tgId)]);
+  return row !== null;
 }
 
 export async function getAllAccess(): Promise<string[]> {
-  const { data, error } = await supabase
-    .from('access')
-    .select('tg_id')
-    .order('created_at', { ascending: false });
-
-  if (error) throw new Error(error.message);
-  return (data || []).map(row => (row as { tg_id: string }).tg_id);
+  const rows = await query<{ tg_id: string }>('SELECT tg_id FROM access ORDER BY created_at DESC');
+  return rows.map(row => row.tg_id);
 }

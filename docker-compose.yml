@@ -1,28 +1,45 @@
 services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: getgems
+      POSTGRES_USER: getgems
+      POSTGRES_PASSWORD: getgems
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./supabase/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U getgems -d getgems"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   app:
     build:
       context: .
       args:
         - NEXT_PUBLIC_RECIPIENT_WALLET=${NEXT_PUBLIC_RECIPIENT_WALLET}
         - NEXT_PUBLIC_MANIFEST_URL=${NEXT_PUBLIC_MANIFEST_URL}
-        - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
-        - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
     ports:
       - "3000:3000"
     environment:
       - NODE_ENV=production
       - NEXT_PUBLIC_RECIPIENT_WALLET=${NEXT_PUBLIC_RECIPIENT_WALLET}
       - NEXT_PUBLIC_MANIFEST_URL=${NEXT_PUBLIC_MANIFEST_URL}
-      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
-      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+      - DATABASE_URL=postgres://getgems:getgems@postgres:5432/getgems
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
       - TELEGRAM_ADMIN_IDS=${TELEGRAM_ADMIN_IDS}
       - TELEGRAM_LOG_GROUP_IDS=${TELEGRAM_LOG_GROUP_IDS}
-      - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      - TELEGRAM_APP_URL=${TELEGRAM_APP_URL}
     volumes:
-      - app_data:/app/data
+      - upload_data:/app/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:
-  app_data:
+  postgres_data:
+  upload_data:

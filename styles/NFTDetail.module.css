@@ -11,10 +11,13 @@
 .imageSection {
   position: sticky;
   top: calc(var(--navbar_height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .imageWrap {
-  border-radius: var(--radius_cards_large);
+  border-radius: var(--radius_cards_large, 22px);
   overflow: hidden;
   background: var(--background_tint_card);
   aspect-ratio: 1;
@@ -32,7 +35,7 @@
 .infoSection {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .breadcrumb {
@@ -56,6 +59,7 @@
   font-size: 32px;
   font-weight: 800;
   line-height: 1.1;
+  margin: 0;
 }
 
 .collectionRow {
@@ -77,9 +81,32 @@
   color: var(--accents_accent);
 }
 
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  width: fit-content;
+}
+
+.statusForSale {
+  background: rgba(52, 199, 89, 0.15);
+  color: #34C759;
+}
+
+.statusNotForSale {
+  background: rgba(142, 142, 147, 0.15);
+  color: #8E8E93;
+}
+
 .priceCard {
   background: var(--background_tint_card);
-  border-radius: var(--radius_cards_small);
+  border-radius: var(--radius_cards_small, 16px);
   padding: 20px;
   display: flex;
   flex-direction: column;
@@ -99,19 +126,16 @@
   font-weight: 800;
 }
 
-.priceUsd {
-  font-size: 14px;
-  color: var(--foreground_tertiary);
-}
-
 .buyBtn {
   padding: 14px;
   font-size: 16px;
   font-weight: 700;
-  border-radius: var(--radius_buttons_medium);
+  border: none;
+  border-radius: var(--radius_buttons_medium, 12px);
   background: var(--accents_accent);
   color: #fff;
   text-align: center;
+  cursor: pointer;
   transition: background var(--transition_duration_fast);
 }
 
@@ -119,42 +143,45 @@
   background: var(--accents_accent_hover);
 }
 
-.sendBtn {
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.saleBtn {
+  flex: 1;
   padding: 14px;
   font-size: 16px;
   font-weight: 700;
-  border-radius: var(--radius_buttons_medium);
+  border: none;
+  border-radius: var(--radius_buttons_medium, 12px);
+  background: var(--accents_accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--transition_duration_fast);
+  text-align: center;
+}
+
+.saleBtn:hover {
+  background: var(--accents_accent_hover);
+}
+
+.transferBtn {
+  flex: 1;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: var(--radius_buttons_medium, 12px);
   background: transparent;
   color: var(--accents_accent);
   border: 2px solid var(--accents_accent);
   text-align: center;
-  transition: background var(--transition_duration_fast);
   cursor: pointer;
+  transition: background var(--transition_duration_fast);
 }
 
-.sendBtn:hover {
+.transferBtn:hover {
   background: var(--accents_accent_alpha_08);
-}
-
-.auctionInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px;
-  background: var(--background_tint_card);
-  border-radius: var(--radius_cards_small);
-}
-
-.auctionTimer {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--dynamic_orange);
-}
-
-.auctionLabel {
-  font-size: 12px;
-  color: var(--foreground_tertiary);
-  text-transform: uppercase;
 }
 
 .ownerSection {
@@ -163,12 +190,12 @@
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--stroke_separator);
-  border-radius: var(--radius_cards_small);
+  border-radius: var(--radius_cards_small, 16px);
 }
 
 .ownerAvatar {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   object-fit: cover;
 }
@@ -185,19 +212,72 @@
 }
 
 .ownerName {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
+}
+
+/* Tabs */
+.tabBar {
+  display: flex;
+  border-bottom: 1px solid var(--stroke_separator);
+  overflow-x: auto;
+  gap: 0;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabBar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground_tertiary);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.tab:hover {
+  color: var(--foreground_secondary);
+}
+
+.tabActive {
+  color: var(--foreground_primary);
+  border-bottom-color: var(--accents_accent);
+}
+
+.tabPanel {
+  padding: 20px 0;
+  min-height: 200px;
+}
+
+/* Details tab */
+.description {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--foreground_secondary);
+  margin-bottom: 24px;
 }
 
 .attributes {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  margin-bottom: 24px;
 }
 
 .attributesTitle {
   font-size: 16px;
   font-weight: 700;
+  margin: 0;
 }
 
 .attributesGrid {
@@ -207,13 +287,19 @@
 }
 
 .attributeCard {
-  padding: 12px;
+  padding: 14px 12px;
   border: 1px solid var(--stroke_separator);
-  border-radius: var(--radius_buttons_medium);
+  border-radius: 14px;
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.attributeCard:hover {
+  border-color: var(--accents_accent);
+  background: var(--accents_accent_alpha_08);
 }
 
 .attributeType {
@@ -237,7 +323,7 @@
 .detailRow {
   display: flex;
   justify-content: space-between;
-  padding: 8px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--stroke_image_border);
   font-size: 14px;
 }
@@ -250,6 +336,240 @@
   font-weight: 500;
 }
 
+/* Offers tab */
+.offerCard {
+  border: 1px solid var(--stroke_separator);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.15s;
+}
+
+.offerCard:hover {
+  border-color: var(--foreground_tertiary);
+}
+
+.offerCardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.offerBuyerAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.offerPrice {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.offerUsd {
+  font-size: 13px;
+  color: var(--foreground_tertiary);
+}
+
+.offerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.offerMetaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.offerMetaLabel {
+  color: var(--foreground_tertiary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.offerMetaValue {
+  font-weight: 600;
+}
+
+.showOfferBtn {
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  background: var(--accents_accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: center;
+}
+
+.showOfferBtn:hover {
+  background: var(--accents_accent_hover);
+}
+
+.noOffers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: var(--foreground_tertiary);
+  text-align: center;
+}
+
+.noOffersIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--background_tint_card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.noOffersText {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.noOffersSub {
+  font-size: 13px;
+}
+
+/* Stats tab */
+.statsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.statCard {
+  padding: 16px;
+  border: 1px solid var(--stroke_separator);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: var(--foreground_tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.statValue {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* History tab */
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.historyItem {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--stroke_image_border);
+}
+
+.historyDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accents_accent);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.historyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.historyEvent {
+  font-weight: 600;
+}
+
+.historyMeta {
+  font-size: 12px;
+  color: var(--foreground_tertiary);
+}
+
+/* Comments tab */
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.commentItem {
+  display: flex;
+  gap: 12px;
+}
+
+.commentAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.commentBubble {
+  background: var(--background_tint_card);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.commentHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.commentUser {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.commentDate {
+  font-size: 11px;
+  color: var(--foreground_tertiary);
+}
+
+.commentText {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Responsive */
 @media (max-width: 1150px) {
   .page {
     padding: 24px var(--spacing_32px);
@@ -272,6 +592,14 @@
   }
 
   .attributesGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .statsGrid {
     grid-template-columns: 1fr 1fr;
   }
 }

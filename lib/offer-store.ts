@@ -1,5 +1,6 @@
 import { Offer } from '@/types';
-import { supabase } from '@/lib/supabase';
+import { query, queryOne } from '@/lib/db';
+import crypto from 'crypto';
 
 interface DbOffer {
   id: string;
@@ -28,92 +29,62 @@ function toOffer(row: DbOffer): Offer {
   };
 }
 
-function toDb(data: Omit<Offer, 'id' | 'createdAt' | 'status'> & { id?: string; status?: string }): Record<string, unknown> {
-  return {
-    id: data.id,
-    seller_username: data.sellerUsername,
-    nft_contract: data.nftContract || '',
-    nft_name: (data as any).nftName || '',
-    nft_image: (data as any).nftImage || null,
-    buyer_wallet: data.buyerWallet || '',
-    price: data.price || 0,
-    status: data.status || 'pending',
-  };
-}
-
 export async function createOffer(offer: Omit<Offer, 'id' | 'createdAt' | 'status'> & { nftContract?: string }): Promise<Offer> {
-  const slug = offer.sellerUsername.toLowerCase().replace(/[^a-z0-9_-]/g, '');
-  if (!slug) throw new Error('Invalid username');
+  const id = crypto.randomUUID();
 
-  const dbRow = {
-    id: slug,
-    seller_username: offer.sellerUsername,
-    nft_contract: offer.nftContract || '',
-    nft_name: (offer as any).nftName || '',
-    nft_image: (offer as any).nftImage || null,
-    buyer_wallet: offer.buyerWallet || '',
-    price: offer.price || 0,
-    status: 'pending',
-  };
+  const row = await queryOne<DbOffer>(
+    `INSERT INTO offers (id, seller_username, nft_contract, nft_name, nft_image, buyer_wallet, price, status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, 'pending')
+     RETURNING *`,
+    [
+      id,
+      offer.sellerUsername,
+      offer.nftContract || '',
+      (offer as any).nftName || '',
+      (offer as any).nftImage || null,
+      offer.buyerWallet || '',
+      offer.price || 0,
+    ]
+  );
 
-  const { data, error } = await supabase
-    .from('offers')
-    .upsert(dbRow)
-    .select()
-    .single();
-
-  if (error) throw new Error(error.message);
-  return toOffer(data as DbOffer);
+  if (!row) throw new Error('Failed to create offer');
+  return toOffer(row);
 }
 
 export async function deleteOffer(id: string): Promise<boolean> {
-  const { error, count } = await supabase
-    .from('offers')
-    .delete({ count: 'exact' })
-    .eq('id', id);
-
-  if (error) throw new Error(error.message);
-  return (count ?? 0) > 0;
+  const rows = await query<Pick<DbOffer, 'id'>>('DELETE FROM offers WHERE id = $1 RETURNING id', [id]);
+  return rows.length > 0;
 }
 
 export async function getOffer(id: string): Promise<Offer | null> {
-  const { data, error } = await supabase
-    .from('offers')
-    .select()
-    .eq('id', id)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  return data ? toOffer(data as DbOffer) : null;
+  const row = await queryOne<DbOffer>('SELECT * FROM offers WHERE id = $1', [id]);
+  return row ? toOffer(row) : null;
 }
 
 export async function updateOffer(id: string, updates: Partial<Offer>): Promise<Offer | null> {
-  const dbUpdate: Record<string, unknown> = {};
-  if (updates.sellerUsername !== undefined) dbUpdate.seller_username = updates.sellerUsername;
-  if (updates.nftContract !== undefined) dbUpdate.nft_contract = updates.nftContract;
-  if (updates.nftName !== undefined) dbUpdate.nft_name = updates.nftName;
-  if (updates.nftImage !== undefined) dbUpdate.nft_image = updates.nftImage;
-  if (updates.buyerWallet !== undefined) dbUpdate.buyer_wallet = updates.buyerWallet;
-  if (updates.price !== undefined) dbUpdate.price = updates.price;
-  if (updates.status !== undefined) dbUpdate.status = updates.status;
+  const setClauses: string[] = [];
+  const params: unknown[] = [];
+  let idx = 1;
 
-  const { data, error } = await supabase
-    .from('offers')
-    .update(dbUpdate)
-    .eq('id', id)
-    .select()
-    .maybeSingle();
+  if (updates.sellerUsername !== undefined) { setClauses.push(`seller_username = $${idx++}`); params.push(updates.sellerUsername); }
+  if (updates.nftContract !== undefined) { setClauses.push(`nft_contract = $${idx++}`); params.push(updates.nftContract); }
+  if (updates.nftName !== undefined) { setClauses.push(`nft_name = $${idx++}`); params.push(updates.nftName); }
+  if (updates.nftImage !== undefined) { setClauses.push(`nft_image = $${idx++}`); params.push(updates.nftImage); }
+  if (updates.buyerWallet !== undefined) { setClauses.push(`buyer_wallet = $${idx++}`); params.push(updates.buyerWallet); }
+  if (updates.price !== undefined) { setClauses.push(`price = $${idx++}`); params.push(updates.price); }
+  if (updates.status !== undefined) { setClauses.push(`status = $${idx++}`); params.push(updates.status); }
 
-  if (error) throw new Error(error.message);
-  return data ? toOffer(data as DbOffer) : null;
+  if (setClauses.length === 0) return getOffer(id);
+
+  params.push(id);
+  const row = await queryOne<DbOffer>(
+    `UPDATE offers SET ${setClauses.join(', ')} WHERE id = $${idx} RETURNING *`,
+    params
+  );
+  return row ? toOffer(row) : null;
 }
 
 export async function getAllOffers(): Promise<Offer[]> {
-  const { data, error } = await supabase
-    .from('offers')
-    .select()
-    .order('created_at', { ascending: false });
-
-  if (error) throw new Error(error.message);
-  return (data as DbOffer[] || []).map(toOffer);
+  const rows = await query<DbOffer>('SELECT * FROM offers ORDER BY created_at DESC');
+  return rows.map(toOffer);
 }

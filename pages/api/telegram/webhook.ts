@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import crypto from 'crypto';
+import { tgOfferUrl } from '@/lib/telegram-bot';
 
 const BOT_TOKEN = () => process.env.TELEGRAM_BOT_TOKEN || '';
 const ADMIN_IDS = () => (process.env.TELEGRAM_ADMIN_IDS || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -95,20 +96,9 @@ async function downloadTelegramPhoto(fileId: string): Promise<string | null> {
   const dl = await fetch(`https://api.telegram.org/file/bot${token}/${telegramPath}`);
   const buf = Buffer.from(await dl.arrayBuffer());
 
-  // Upload to Supabase Storage
-  const { supabase } = await import('@/lib/supabase');
-  const storagePath = `offers/${filename}`;
-  const { error } = await supabase.storage
-    .from('uploads')
-    .upload(storagePath, buf, { contentType: `image/${ext}`, upsert: false });
-
-  if (error) {
-    console.error('[webhook] Failed to upload photo to Supabase:', error.message);
-    return null;
-  }
-
-  const { data: urlData } = supabase.storage.from('uploads').getPublicUrl(storagePath);
-  return urlData.publicUrl;
+  // Save locally via file-store
+  const { saveImageBuffer } = await import('@/lib/file-store');
+  return saveImageBuffer(buf, ext);
 }
 
 async function createOfferInStore(data: {
@@ -241,7 +231,7 @@ async function finalizeOffer(chatId: number, userId: number) {
       `<b>Recipient Wallet:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
       `<b>Status:</b> ${offer.status}`,
       ``,
-      `<a href="${APP_URL()}/offer/${escapeHtml(offer.id)}">View offer \u2192</a>`,
+      `<a href="${tgOfferUrl(offer.id)}">View offer \u2192</a>`,
     ];
 
     await sendMessage(chatId, lines.join('\n'));
@@ -252,7 +242,7 @@ async function finalizeOffer(chatId: number, userId: number) {
       const dmText = `You have received an offer of <b>${offer.price} TON</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
       await sendMessage(recipientTgId, dmText, {
         inline_keyboard: [
-          [{ text: 'Check Offer!', url: `${APP_URL()}/offer/${escapeHtml(offer.id)}` }],
+          [{ text: 'Check Offer!', url: tgOfferUrl(offer.id) }],
         ],
       });
     }

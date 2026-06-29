@@ -43,6 +43,9 @@ ngrok_*.txt
 # temp
 temp_*
 
+# uploads (Docker volume)
+uploads/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

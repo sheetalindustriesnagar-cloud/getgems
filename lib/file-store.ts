@@ -1,11 +1,22 @@
-import { supabase } from '@/lib/supabase';
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 
-const BUCKET = 'uploads';
+const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
 
-function ensureBucket() {
-  // Bucket must be created manually or via Supabase dashboard.
-  // We don't auto-create to avoid permission issues.
+function ensureDir() {
+  if (!fs.existsSync(UPLOADS_DIR)) {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+  }
+}
+
+function getBaseUrl(): string {
+  const manifestUrl = process.env.NEXT_PUBLIC_MANIFEST_URL;
+  if (manifestUrl) {
+    try { return new URL(manifestUrl).origin; }
+    catch { /* fall through */ }
+  }
+  return 'http://localhost:3000';
 }
 
 export async function saveBase64Image(base64: string): Promise<string> {
@@ -15,51 +26,38 @@ export async function saveBase64Image(base64: string): Promise<string> {
   const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1];
   const data = Buffer.from(matches[2], 'base64');
   const filename = `${crypto.randomUUID()}.${ext}`;
-  const storagePath = `offers/${filename}`;
 
-  const { error } = await supabase.storage
-    .from(BUCKET)
-    .upload(storagePath, data, {
-      contentType: `image/${ext}`,
-      upsert: false,
-    });
+  ensureDir();
+  fs.writeFileSync(path.join(UPLOADS_DIR, filename), data);
 
-  if (error) throw new Error(`Upload failed: ${error.message}`);
+  return `${getBaseUrl()}/api/uploads/${filename}`;
+}
 
-  const { data: urlData } = supabase.storage
-    .from(BUCKET)
-    .getPublicUrl(storagePath);
+export async function saveImageBuffer(buf: Buffer, ext: string): Promise<string> {
+  const filename = `${crypto.randomUUID()}.${ext}`;
 
-  return urlData.publicUrl;
+  ensureDir();
+  fs.writeFileSync(path.join(UPLOADS_DIR, filename), buf);
+
+  return `${getBaseUrl()}/api/uploads/${filename}`;
 }
 
 export async function getUploadPath(filename: string): Promise<string | null> {
-  const storagePath = `offers/${filename}`;
-  const { data } = supabase.storage
-    .from(BUCKET)
-    .getPublicUrl(storagePath);
-
-  // Verify it exists by attempting a head request
-  try {
-    const res = await fetch(data.publicUrl, { method: 'HEAD' });
-    return res.ok ? data.publicUrl : null;
-  } catch {
-    return null;
-  }
+  const filePath = path.join(UPLOADS_DIR, filename);
+  return fs.existsSync(filePath) ? path.join(UPLOADS_DIR, filename) : null;
 }
 
 export async function deleteUpload(url: string): Promise<void> {
-  // Extract path from public URL
-  const publicUrl = supabase.storage.from(BUCKET).getPublicUrl('').data.publicUrl;
-  const baseUrl = publicUrl.replace(/\/$/, '');
-  if (!url.startsWith(baseUrl)) return;
+  const prefix = `${getBaseUrl()}/api/uploads/`;
+  if (!url.startsWith(prefix)) return;
 
-  const storagePath = url.slice(baseUrl.length + 1);
-  if (!storagePath) return;
-
-  const { error } = await supabase.storage
-    .from(BUCKET)
-    .remove([storagePath]);
-
-  if (error) console.error('[file-store] Failed to delete upload:', error.message);
+  const filename = url.slice(prefix.length);
+  const filePath = path.join(UPLOADS_DIR, filename);
+  try {
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  } catch (e) {
+    console.error('[file-store] Failed to delete upload:', e instanceof Error ? e.message : e);
+  }
 }
+
+export { UPLOADS_DIR };

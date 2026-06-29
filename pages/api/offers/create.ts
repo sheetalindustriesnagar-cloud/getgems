@@ -1,7 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import { createOffer, getOffer } from '@/lib/offer-store';
-import { saveBase64Image, deleteUpload } from '@/lib/file-store';
-import { removeOfferFromSeller } from '@/lib/seller-store';
+import { createOffer } from '@/lib/offer-store';
+import { saveBase64Image } from '@/lib/file-store';
 import { sendTelegramLog, formatOfferCreated } from '@/lib/telegram-bot';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
@@ -21,14 +20,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   try {
-    const slug = sellerUsername.toLowerCase().replace(/[^a-z0-9_-]/g, '');
-    const existing = await getOffer(slug);
-
-    if (existing) {
-      if (existing.nftImage) await deleteUpload(existing.nftImage);
-      await removeOfferFromSeller(slug, slug);
-    }
-
     let nftImage = '';
 
     if (nftImageBase64) {
