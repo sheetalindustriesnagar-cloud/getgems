@@ -11,6 +11,7 @@ export default function Document() {
         <link rel="apple-touch-icon" href="/logo.jpg" />
       </Head>
       <body>
+        <script src="https://telegram.org/js/telegram-web-app.js" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

@@ -21,6 +21,17 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
   const router = useRouter();
 
   useEffect(() => {
+    const tg = (window as any).Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      const startParam: string | undefined = tg.initDataUnsafe?.start_param;
+      if (startParam?.startsWith('offer_')) {
+        router.replace(`/offer/${startParam.slice(6)}`);
+      }
+    }
+  }, [router]);
+
+  useEffect(() => {
     function handleUnhandled(e: PromiseRejectionEvent) {
       const msg = e.reason?.message ?? '';
       if (
