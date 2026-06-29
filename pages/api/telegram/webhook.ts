@@ -1,21 +1,50 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
+import fs from 'fs/promises';
+import path from 'path';
+import crypto from 'crypto';
 
 const BOT_TOKEN = () => process.env.TELEGRAM_BOT_TOKEN || '';
+const ADMIN_IDS = () => (process.env.TELEGRAM_ADMIN_IDS || '').split(',').map(s => s.trim()).filter(Boolean);
 const APP_URL = () => process.env.NEXT_PUBLIC_MANIFEST_URL
   ? new URL(process.env.NEXT_PUBLIC_MANIFEST_URL).origin
   : 'https://bitvora.in';
 
-const START_TEXT = `This is the <b>Getgems</b> bot \u{2013} it lets you trade NFTs directly in the Telegram mini app. It\u2019s the most convenient way to buy and sell Telegram Gifts, Usernames, Anonymous Numbers, and thousands of NFTs from collections on TON. \u{1F3AF}
+const UPLOADS_DIR = path.join(process.cwd(), 'data', 'uploads');
+
+const BTN_NUMBERS = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFBT1Fkd2R3OGtHZnRKQ1NGZ09Fck0xbUJqWVBlNERCUHE4LUFoRjZ2cjlzaTVOP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
+const BTN_USERNAMES = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFDQTE0bzEtVldoUzJlZnFvaF85TTFiX0E5RHRLVHVvcWZta244M0FiSnp3blBpP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
+const BTN_GIFTS = 'https://t.me/GetgemsNftBot/gems?startapp=L2dpZnRzLWNvbGxlY3Rpb24_dXRtX2NhbXBhaWduPWdldGdlbXNfdGVsZWdyYW1fYm90JnV0bV9zb3VyY2U9dGdib3RidXR0b24mdXRtX21lZGl1bT1zdGFydGNvbW1hbmQ';
+
+const START_TEXT = `This is the <b>Getgems</b> bot \u2013 it lets you trade NFTs directly in the Telegram mini app. It\u2019s the most convenient way to buy and sell Telegram Gifts, Usernames, Anonymous Numbers, and thousands of NFTs from collections on TON. \u{1F3AF}
 
 \u{1F48E} 0% fees on trading offchain Telegram Gifts
 \u{1F48E} Buy Telegram Stars 30% cheaper than on Telegram
 
 \u{1F4A1} Instantly share NFTs in chats: first send your wallet address here, then type @GetgemsNftBot in the chat to send the NFT.`;
 
-const BTN_NUMBERS = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFBT1Fkd2R3OGtHZnRKQ1NGZ09Fck0xbUJqWVBlNERCUHE4LUFoRjZ2cjlzaTVOP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
-const BTN_USERNAMES = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFDQTE0bzEtVldoUzJlZnFvaF85TTFiX0E5RHRLVHVvcWZta244M0FiSnp3blBpP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
-const BTN_GIFTS = 'https://t.me/GetgemsNftBot/gems?startapp=L2dpZnRzLWNvbGxlY3Rpb24_dXRtX2NhbXBhaWduPWdldGdlbXNfdGVsZWdyYW1fYm90JnV0bV9zb3VyY2U9dGdib3RidXR0b24mdXRtX21lZGl1bT1zdGFydGNvbW1hbmQ';
+const PING_TEXT = 'pong';
 
+// ── Conversation state ──
+type ConvState = 'idle' | 'awaiting_username' | 'awaiting_image' | 'awaiting_contract' | 'awaiting_recipient';
+
+interface ConvData {
+  sellerUsername?: string;
+  nftImageUrl?: string;
+  nftContract?: string;
+  buyerWallet?: string;
+}
+
+const conversations = new Map<number, { state: ConvState; data: ConvData }>();
+
+function getAdminIds(): string[] {
+  return ADMIN_IDS();
+}
+
+function isAdmin(userId: string | number): boolean {
+  return getAdminIds().includes(String(userId));
+}
+
+// ── Helpers ──
 function buildKeyboard() {
   return {
     inline_keyboard: [
@@ -26,9 +55,11 @@ function buildKeyboard() {
   };
 }
 
-const PING_TEXT = 'pong';
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 
-async function sendMessage(chatId: number, text: string, keyboard: object) {
+async function sendMessage(chatId: number, text: string, keyboard?: object) {
   const token = BOT_TOKEN();
   if (!token) return;
 
@@ -40,46 +71,207 @@ async function sendMessage(chatId: number, text: string, keyboard: object) {
       text,
       parse_mode: 'HTML',
       disable_web_page_preview: true,
-      reply_markup: keyboard,
+      ...(keyboard ? { reply_markup: keyboard } : {}),
     }),
   });
 }
 
+async function downloadTelegramPhoto(fileId: string): Promise<string | null> {
+  const token = BOT_TOKEN();
+  if (!token) return null;
+
+  const fileRes = await fetch(`https://api.telegram.org/bot${token}/getFile?file_id=${fileId}`);
+  const fileData = await fileRes.json();
+  if (!fileData.ok) return null;
+
+  const filePath = fileData.result.file_path;
+  const ext = path.extname(filePath) || '.jpg';
+  const filename = `${crypto.randomUUID()}${ext}`;
+
+  const dl = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`);
+  const buf = Buffer.from(await dl.arrayBuffer());
+
+  await fs.mkdir(UPLOADS_DIR, { recursive: true });
+  await fs.writeFile(path.join(UPLOADS_DIR, filename), buf);
+
+  return `/api/uploads/${filename}`;
+}
+
+async function createOfferInStore(data: {
+  sellerUsername: string;
+  nftContract?: string;
+  nftImage?: string;
+  buyerWallet?: string;
+}) {
+  const { createOffer } = await import('@/lib/offer-store');
+  return createOffer({
+    sellerUsername: data.sellerUsername,
+    nftContract: data.nftContract || '',
+    nftImage: data.nftImage,
+    buyerWallet: data.buyerWallet || '',
+    price: 0,
+    nftName: '',
+  });
+}
+
+// ── Conversation handlers ──
+async function handleStartOffer(chatId: number, userId: string | number) {
+  if (!isAdmin(userId)) return;
+
+  conversations.set(chatId, { state: 'awaiting_username', data: {} });
+  await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
+}
+
+async function handleCancel(chatId: number) {
+  conversations.delete(chatId);
+  await sendMessage(chatId, 'Offer creation cancelled.');
+}
+
+async function handleTextInput(chatId: number, text: string, userId: string | number) {
+  const conv = conversations.get(chatId);
+  if (!conv) return;
+
+  if (text === '/cancel') {
+    return handleCancel(chatId);
+  }
+
+  switch (conv.state) {
+    case 'awaiting_username':
+      conv.data.sellerUsername = text.trim();
+      conv.state = 'awaiting_image';
+      await sendMessage(chatId, 'Now send me the <b>NFT image</b> (as a photo).');
+      break;
+
+    case 'awaiting_contract':
+      conv.data.nftContract = text.trim();
+      conv.state = 'awaiting_recipient';
+      await sendMessage(chatId, 'Enter the <b>user ID or wallet address</b> of the person this offer is for:');
+      break;
+
+    case 'awaiting_recipient':
+      conv.data.buyerWallet = text.trim();
+      await finalizeOffer(chatId);
+      break;
+
+    default:
+      break;
+  }
+}
+
+async function handlePhoto(chatId: number, fileId: string, userId: string | number) {
+  const conv = conversations.get(chatId);
+  if (!conv) return;
+
+  if (conv.state !== 'awaiting_image') return;
+
+  await sendMessage(chatId, 'Downloading image...');
+
+  const url = await downloadTelegramPhoto(fileId);
+  if (!url) {
+    await sendMessage(chatId, 'Failed to download the image. Please try again.');
+    return;
+  }
+
+  conv.data.nftImageUrl = url;
+  conv.state = 'awaiting_contract';
+  await sendMessage(chatId, 'Image saved. Now enter the <b>NFT contract address</b>:');
+}
+
+async function finalizeOffer(chatId: number) {
+  const conv = conversations.get(chatId);
+  if (!conv) return;
+
+  try {
+    const offer = await createOfferInStore({
+      sellerUsername: conv.data.sellerUsername!,
+      nftContract: conv.data.nftContract,
+      nftImage: conv.data.nftImageUrl,
+      buyerWallet: conv.data.buyerWallet,
+    });
+
+    const lines = [
+      `<b>\u2705 Offer Created!</b>`,
+      ``,
+      `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
+      `<b>Seller:</b> ${escapeHtml(offer.sellerUsername)}`,
+      `<b>Contract:</b> <code>${escapeHtml(offer.nftContract)}</code>`,
+      `<b>Recipient:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
+      `<b>Status:</b> ${offer.status}`,
+      ``,
+      `<a href="${APP_URL()}/offer/${escapeHtml(offer.id)}">View offer \u2192</a>`,
+    ];
+
+    await sendMessage(chatId, lines.join('\n'));
+
+    // Also send a Telegram log
+    const { sendTelegramLog, formatOfferCreated } = await import('@/lib/telegram-bot');
+    sendTelegramLog(formatOfferCreated({
+      id: offer.id,
+      sellerUsername: offer.sellerUsername,
+      nftContract: offer.nftContract,
+      nftImage: offer.nftImage,
+      price: offer.price,
+      buyerWallet: offer.buyerWallet,
+    }));
+  } catch (e) {
+    await sendMessage(chatId, `Failed to create offer: ${e instanceof Error ? e.message : 'unknown error'}`);
+  }
+
+  conversations.delete(chatId);
+}
+
+// ── Main handler ──
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  // GET — set webhook
   if (req.method === 'GET') {
     const token = BOT_TOKEN();
-    if (!token) {
-      return res.status(500).json({ ok: false, error: 'BOT_TOKEN not configured' });
-    }
+    if (!token) return res.status(500).json({ ok: false, error: 'BOT_TOKEN not configured' });
 
-    const base = APP_URL();
-    const webhookUrl = `${base}/api/telegram/webhook`;
-
+    const webhookUrl = `${APP_URL()}/api/telegram/webhook`;
     const result = await fetch(`https://api.telegram.org/bot${token}/setWebhook`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: webhookUrl }),
     });
-
     const data = await result.json();
     return res.status(result.ok ? 200 : 500).json(data);
   }
 
-  // POST — receive update
   if (req.method === 'POST') {
     const update = req.body;
-
     const msg = update?.message;
     const text = msg?.text || '';
     const chatId = msg?.chat?.id;
+    const userId = msg?.from?.id;
+    const photo = msg?.photo;
 
     if (!chatId) return res.json({ ok: true });
 
-    if (text === '/start') {
+    // Commands (only if not in an active conversation)
+    const conv = conversations.get(chatId);
+
+    if (text === '/start' && !conv) {
       await sendMessage(chatId, START_TEXT, buildKeyboard());
-    } else if (text === '/ping') {
-      await sendMessage(chatId, PING_TEXT, { inline_keyboard: [] });
+      return res.json({ ok: true });
+    }
+
+    if (text === '/ping') {
+      await sendMessage(chatId, PING_TEXT);
+      return res.json({ ok: true });
+    }
+
+    if (text === '/offer') {
+      await handleStartOffer(chatId, userId);
+      return res.json({ ok: true });
+    }
+
+    // Handle active conversation
+    if (conv) {
+      if (photo && photo.length > 0) {
+        const largest = photo[photo.length - 1];
+        await handlePhoto(chatId, largest.file_id, userId);
+      } else if (text) {
+        await handleTextInput(chatId, text, userId);
+      }
     }
 
     return res.json({ ok: true });
