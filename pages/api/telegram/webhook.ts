@@ -46,6 +46,11 @@ function isAdmin(userId: string | number): boolean {
   return getAdminIds().includes(String(userId));
 }
 
+function parseCommand(text: string): { command: string; args: string } {
+  const parts = text.trim().split(/\s+/);
+  return { command: parts[0]?.toLowerCase() || '', args: parts.slice(1).join(' ') };
+}
+
 // ── Helpers ──
 function buildKeyboard() {
   return {
@@ -123,7 +128,8 @@ function key(chatId: number, userId: number): string {
 }
 
 async function handleStartOffer(chatId: number, userId: number) {
-  if (!isAdmin(userId)) return;
+  const { hasAccess } = await import('@/lib/access-store');
+  if (!isAdmin(userId) && !(await hasAccess(userId))) return;
 
   conversations.set(key(chatId, userId), { state: 'awaiting_username', data: {} });
   await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
@@ -287,29 +293,57 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (!chatId || !userId) return res.json({ ok: true });
 
-    // Commands (only if not in an active conversation for this user)
+    const { command, args } = parseCommand(text);
     const k = key(chatId, userId);
     const conv = conversations.get(k);
 
-    if (text === '/start' && !conv) {
-      // Only reply in private chats
+    // ── /start ──
+    if (command === '/start' && !conv) {
       if (msg.chat.type === 'private') {
         await sendMessage(chatId, START_TEXT, buildKeyboard());
       }
       return res.json({ ok: true });
     }
 
-    if (text === '/ping') {
+    // ── /ping ──
+    if (command === '/ping') {
       await sendMessage(chatId, PING_TEXT);
       return res.json({ ok: true });
     }
 
-    if (text === '/create offer') {
+    // ── /createoffer ──
+    if (command === '/createoffer') {
       await handleStartOffer(chatId, userId);
       return res.json({ ok: true });
     }
 
-    // Handle active conversation (user-scoped — works in any chat)
+    // ── /giveaccess <tg_id> — admin only ──
+    if (command === '/giveaccess') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!args) {
+        await sendMessage(chatId, 'Usage: /giveaccess &lt;telegram_user_id&gt;');
+        return res.json({ ok: true });
+      }
+      const { grantAccess } = await import('@/lib/access-store');
+      await grantAccess(args);
+      await sendMessage(chatId, `Access granted to user <code>${escapeHtml(args)}</code>. They can now use /createoffer.`);
+      return res.json({ ok: true });
+    }
+
+    // ── /revokeaccess <tg_id> — admin only ──
+    if (command === '/revokeaccess') {
+      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!args) {
+        await sendMessage(chatId, 'Usage: /revokeaccess &lt;telegram_user_id&gt;');
+        return res.json({ ok: true });
+      }
+      const { revokeAccess } = await import('@/lib/access-store');
+      await revokeAccess(args);
+      await sendMessage(chatId, `Access revoked for user <code>${escapeHtml(args)}</code>.`);
+      return res.json({ ok: true });
+    }
+
+    // ── Active conversation ──
     if (conv) {
       if (photo && photo.length > 0) {
         const largest = photo[photo.length - 1];
