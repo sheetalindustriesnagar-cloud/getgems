@@ -18,6 +18,7 @@ services:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
       - TELEGRAM_ADMIN_IDS=${TELEGRAM_ADMIN_IDS}
+      - TELEGRAM_LOG_GROUP_IDS=${TELEGRAM_LOG_GROUP_IDS}
     volumes:
       - app_data:/app/data
     restart: unless-stopped

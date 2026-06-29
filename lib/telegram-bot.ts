@@ -1,9 +1,4 @@
 const BOT_TOKEN = () => process.env.TELEGRAM_BOT_TOKEN;
-const CHAT_ID = () => process.env.TELEGRAM_CHAT_ID;
-
-function isConfigured(): boolean {
-  return !!(BOT_TOKEN() && CHAT_ID());
-}
 
 function escapeHtml(text: string): string {
   return text
@@ -12,28 +7,46 @@ function escapeHtml(text: string): string {
     .replace(/>/g, '&gt;');
 }
 
-export async function sendTelegramLog(message: string): Promise<boolean> {
-  if (!isConfigured()) return false;
-
-  try {
-    const res = await fetch(
-      `https://api.telegram.org/bot${BOT_TOKEN()}/sendMessage`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: CHAT_ID(),
-          text: message,
-          parse_mode: 'HTML',
-          disable_web_page_preview: true,
-        }),
-      }
-    );
-    return res.ok;
-  } catch {
-    console.error('[telegram] Failed to send message');
-    return false;
+function getTargetChatIds(): string[] {
+  const ids: string[] = [];
+  const groups = process.env.TELEGRAM_LOG_GROUP_IDS || '';
+  for (const id of groups.split(',')) {
+    const trimmed = id.trim();
+    if (trimmed) ids.push(trimmed);
   }
+  if (ids.length === 0 && process.env.TELEGRAM_CHAT_ID) {
+    ids.push(process.env.TELEGRAM_CHAT_ID);
+  }
+  return ids;
+}
+
+export async function sendTelegramLog(message: string): Promise<boolean> {
+  const token = BOT_TOKEN();
+  const chatIds = getTargetChatIds();
+  if (!token || chatIds.length === 0) return false;
+
+  let ok = false;
+  for (const chatId of chatIds) {
+    try {
+      const res = await fetch(
+        `https://api.telegram.org/bot${token}/sendMessage`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: message,
+            parse_mode: 'HTML',
+            disable_web_page_preview: true,
+          }),
+        }
+      );
+      if (res.ok) ok = true;
+    } catch {
+      console.error(`[telegram] Failed to send message to ${chatId}`);
+    }
+  }
+  return ok;
 }
 
 export function formatOfferCreated(offer: {

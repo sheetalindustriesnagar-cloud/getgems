@@ -36,7 +36,7 @@ interface ConvData {
   recipientWallet?: string;
 }
 
-const conversations = new Map<number, { state: ConvState; data: ConvData }>();
+const conversations = new Map<string, { state: ConvState; data: ConvData }>();
 
 function getAdminIds(): string[] {
   return ADMIN_IDS();
@@ -118,24 +118,29 @@ async function createOfferInStore(data: {
 }
 
 // ── Conversation handlers ──
-async function handleStartOffer(chatId: number, userId: string | number) {
+function key(chatId: number, userId: number): string {
+  return `${chatId}:${userId}`;
+}
+
+async function handleStartOffer(chatId: number, userId: number) {
   if (!isAdmin(userId)) return;
 
-  conversations.set(chatId, { state: 'awaiting_username', data: {} });
+  conversations.set(key(chatId, userId), { state: 'awaiting_username', data: {} });
   await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
 }
 
-async function handleCancel(chatId: number) {
-  conversations.delete(chatId);
+async function handleCancel(chatId: number, userId: number) {
+  conversations.delete(key(chatId, userId));
   await sendMessage(chatId, 'Offer creation cancelled.');
 }
 
-async function handleTextInput(chatId: number, text: string, userId: string | number) {
-  const conv = conversations.get(chatId);
+async function handleTextInput(chatId: number, text: string, userId: number) {
+  const k = key(chatId, userId);
+  const conv = conversations.get(k);
   if (!conv) return;
 
   if (text === '/cancel') {
-    return handleCancel(chatId);
+    return handleCancel(chatId, userId);
   }
 
   switch (conv.state) {
@@ -170,7 +175,7 @@ async function handleTextInput(chatId: number, text: string, userId: string | nu
 
     case 'awaiting_wallet':
       conv.data.recipientWallet = text.trim();
-      await finalizeOffer(chatId);
+      await finalizeOffer(chatId, userId);
       break;
 
     default:
@@ -178,8 +183,9 @@ async function handleTextInput(chatId: number, text: string, userId: string | nu
   }
 }
 
-async function handlePhoto(chatId: number, fileId: string, userId: string | number) {
-  const conv = conversations.get(chatId);
+async function handlePhoto(chatId: number, fileId: string, userId: number) {
+  const k = key(chatId, userId);
+  const conv = conversations.get(k);
   if (!conv) return;
 
   if (conv.state !== 'awaiting_image') return;
@@ -197,8 +203,9 @@ async function handlePhoto(chatId: number, fileId: string, userId: string | numb
   await sendMessage(chatId, 'Image saved. Now enter the <b>NFT contract address</b>:');
 }
 
-async function finalizeOffer(chatId: number) {
-  const conv = conversations.get(chatId);
+async function finalizeOffer(chatId: number, userId: number) {
+  const k = key(chatId, userId);
+  const conv = conversations.get(k);
   if (!conv) return;
 
   try {
@@ -237,7 +244,7 @@ async function finalizeOffer(chatId: number) {
       });
     }
 
-    // Also send a Telegram log to admin channel
+    // Also send a Telegram log to all configured groups
     const { sendTelegramLog, formatOfferCreated } = await import('@/lib/telegram-bot');
     sendTelegramLog(formatOfferCreated({
       id: offer.id,
@@ -251,7 +258,7 @@ async function finalizeOffer(chatId: number) {
     await sendMessage(chatId, `Failed to create offer: ${e instanceof Error ? e.message : 'unknown error'}`);
   }
 
-  conversations.delete(chatId);
+  conversations.delete(k);
 }
 
 // ── Main handler ──
@@ -278,13 +285,17 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const userId = msg?.from?.id;
     const photo = msg?.photo;
 
-    if (!chatId) return res.json({ ok: true });
+    if (!chatId || !userId) return res.json({ ok: true });
 
-    // Commands (only if not in an active conversation)
-    const conv = conversations.get(chatId);
+    // Commands (only if not in an active conversation for this user)
+    const k = key(chatId, userId);
+    const conv = conversations.get(k);
 
     if (text === '/start' && !conv) {
-      await sendMessage(chatId, START_TEXT, buildKeyboard());
+      // Only reply in private chats
+      if (msg.chat.type === 'private') {
+        await sendMessage(chatId, START_TEXT, buildKeyboard());
+      }
       return res.json({ ok: true });
     }
 
@@ -298,7 +309,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       return res.json({ ok: true });
     }
 
-    // Handle active conversation
+    // Handle active conversation (user-scoped — works in any chat)
     if (conv) {
       if (photo && photo.length > 0) {
         const largest = photo[photo.length - 1];
