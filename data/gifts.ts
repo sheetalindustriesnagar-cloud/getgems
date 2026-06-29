@@ -38,38 +38,38 @@ const numbers: { name: string; type: string }[] = [
 ];
 
 const all = [
-  ...gifts.map((f, i) => ({ ...f, id: `g${i}` })),
-  ...numbers.map((f, i) => ({ ...f, id: `n${i}` })),
+  ...gifts.map((f, i) => ({ ...f, id: `g${i}`, folder: 'gits' })),
+  ...numbers.map((f, i) => ({ ...f, id: `n${i}`, folder: 'numbers' })),
 ];
 
 export const featuredImages: LocalGift[] = [
-  { id: 'f0', name: 'Featured #6656', type: 'Featured', image: '/api/gits/f0' },
-  { id: 'f1', name: 'Featured #6657', type: 'Featured', image: '/api/gits/f1' },
-  { id: 'f2', name: 'Featured #6658', type: 'Featured', image: '/api/gits/f2' },
+  { id: 'f0', name: 'Featured #6656', type: 'Featured', image: '/featured/5041858763454876656.jpg' },
+  { id: 'f1', name: 'Featured #6657', type: 'Featured', image: '/featured/5041858763454876657.jpg' },
+  { id: 'f2', name: 'Featured #6658', type: 'Featured', image: '/featured/5041858763454876658.jpg' },
 ];
 
 export const aboutImages: LocalGift[] = [
-  { id: 'a0', name: 'About #6659', type: 'About TON NFT', image: '/api/gits/a0' },
-  { id: 'a1', name: 'About #6660', type: 'About TON NFT', image: '/api/gits/a1' },
-  { id: 'a2', name: 'About #6661', type: 'About TON NFT', image: '/api/gits/a2' },
-  { id: 'a3', name: 'About #6662', type: 'About TON NFT', image: '/api/gits/a3' },
-  { id: 'a4', name: 'About #6663', type: 'About TON NFT', image: '/api/gits/a4' },
-  { id: 'a5', name: 'About #6664', type: 'About TON NFT', image: '/api/gits/a5' },
+  { id: 'a0', name: 'About #6659', type: 'About TON NFT', image: '/about-ton-nft/5041858763454876659.jpg' },
+  { id: 'a1', name: 'About #6660', type: 'About TON NFT', image: '/about-ton-nft/5041858763454876660.jpg' },
+  { id: 'a2', name: 'About #6661', type: 'About TON NFT', image: '/about-ton-nft/5041858763454876661.jpg' },
+  { id: 'a3', name: 'About #6662', type: 'About TON NFT', image: '/about-ton-nft/5041858763454876662.jpg' },
+  { id: 'a4', name: 'About #6663', type: 'About TON NFT', image: '/about-ton-nft/5041858763454876663.jpg' },
+  { id: 'a5', name: 'About #6664', type: 'About TON NFT', image: '/about-ton-nft/5041858763454876664.jpg' },
 ];
 
 export const explorerImages: LocalGift[] = [
-  { id: 'e0', name: 'Gemmy', type: 'Explorer', image: '/api/gits/e0' },
-  { id: 'e1', name: 'Explorer #4876666', type: 'Explorer', image: '/api/gits/e1' },
-  { id: 'e2', name: 'Explorer #4876667', type: 'Explorer', image: '/api/gits/e2' },
-  { id: 'e3', name: 'Explorer #4876668', type: 'Explorer', image: '/api/gits/e3' },
-  { id: 'e4', name: 'Explorer #4876669', type: 'Explorer', image: '/api/gits/e4' },
+  { id: 'e0', name: 'Gemmy', type: 'Explorer', image: '/explorer/232.jpg' },
+  { id: 'e1', name: 'Explorer #4876666', type: 'Explorer', image: '/explorer/5041858763454876666.jpg' },
+  { id: 'e2', name: 'Explorer #4876667', type: 'Explorer', image: '/explorer/5041858763454876667.jpg' },
+  { id: 'e3', name: 'Explorer #4876668', type: 'Explorer', image: '/explorer/5041858763454876668.jpg' },
+  { id: 'e4', name: 'Explorer #4876669', type: 'Explorer', image: '/explorer/5041858763454876669.jpg' },
 ];
 
 export const localGifts: LocalGift[] = all.map((f) => ({
   id: f.id,
   name: f.name,
   type: f.type,
-  image: `/api/gits/${f.id}`,
+  image: `/${f.folder}/${f.name.replace(/#/g, '').replace(/\u2019/g, "'").trim()}.jpg`,
 }));
 
 /** Fisher-Yates shuffle that avoids consecutive same-type items. */

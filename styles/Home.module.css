@@ -790,15 +790,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.galleryImgWrap::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-image: radial-gradient(rgba(0,0,0,0.15) 2px, transparent 2px);
-  background-size: 24px 24px;
-  z-index: 0;
+  background: #222;
 }
 
 .galleryClover {
@@ -831,9 +823,9 @@
 }
 
 .galleryMainImg {
-  width: 70%;
-  height: 70%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   z-index: 1;
   transition: transform 0.3s;
 }
@@ -970,10 +962,6 @@
 .verifiedIcon {
   flex-shrink: 0;
   color: var(--dynamic_sky_blue);
-}
-
-.diamondIcon {
-  color: var(--accents_accent);
 }
 
 .green { color: var(--dynamic_green); }

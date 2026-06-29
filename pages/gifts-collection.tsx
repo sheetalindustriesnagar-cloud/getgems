@@ -4,9 +4,10 @@ import Link from 'next/link';
 import { giftItems } from '@/data/mock';
 import styles from '@/styles/Gifts.module.css';
 
-const DiamondIcon = ({ size = 14 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" style={{ color: '#3069ff' }}>
-    <path d="M12 2L2 12l10 10 10-10L12 2z"/>
+const TonIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 56 56" fill="none" style={{ verticalAlign: 'middle', marginTop: 2 }}>
+    <circle cx="28" cy="28" r="28" fill="#0098EA"/>
+    <path d="M37.6 15.6H18.4c-3.5 0-5.7 3.8-4 6.9l11.8 20.5c.8 1.3 2.7 1.3 3.5 0l11.8-20.5c1.7-3.1-.5-6.9-4-6.9zM26.3 36.8l-2.6-5-6.2-11.1c-.4-.7.1-1.6 1-1.6h7.8v17.7zM38.5 20.7l-6.2 11.1-2.6 5V19.1h7.8c.9 0 1.4.9 1 1.6z" fill="#fff"/>
   </svg>
 );
 
@@ -52,8 +53,25 @@ const DownChevron = () => (
   </svg>
 );
 
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const SHUFFLED_BATCHES = (() => {
+  const batches: typeof giftItems = [];
+  for (let i = 0; i < 100; i++) {
+    batches.push(...shuffle(giftItems));
+  }
+  return batches;
+})();
+
 export default function GiftsCollectionPage() {
-  const [visibleCount, setVisibleCount] = useState(20);
+  const [visibleCount, setVisibleCount] = useState(40);
   const [activeTab, setActiveTab] = useState('Collection');
   const observerTarget = useRef(null);
 
@@ -61,7 +79,7 @@ export default function GiftsCollectionPage() {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && activeTab === 'Collection') {
-          setVisibleCount((prev) => Math.min(prev + 10, giftItems.length));
+          setVisibleCount((prev) => prev + 20);
         }
       },
       { threshold: 0.1 }
@@ -78,7 +96,7 @@ export default function GiftsCollectionPage() {
     };
   }, [activeTab]);
 
-  const visibleItems = giftItems.slice(0, visibleCount);
+  const visibleItems = SHUFFLED_BATCHES.slice(0, visibleCount);
 
   return (
     <>
@@ -159,7 +177,7 @@ export default function GiftsCollectionPage() {
             <div className={styles.grid}>
               {visibleItems.map((item, i) => (
                 <Link key={item.id} href={`/nft/${item.id}`} className={styles.card}>
-                  <div className={`${styles.cardImageWrap} ${i % 2 !== 0 ? styles.altBg : ''}`}>
+                  <div className={styles.cardImageWrap}>
                     <div className={styles.cloverIcon}><CloverIcon /></div>
                     <div className={styles.offchainPill}>
                       <OffchainIcon /> {item.collection}
@@ -175,7 +193,7 @@ export default function GiftsCollectionPage() {
                     </div>
                     <div className={styles.cardName}>{item.name}</div>
                     <div className={styles.cardPriceRow}>
-                      <DiamondIcon /> {item.price}
+                      <TonIcon /> {item.price}
                     </div>
                   </div>
                 </Link>
@@ -183,11 +201,9 @@ export default function GiftsCollectionPage() {
             </div>
 
             {/* Intersection Observer Target */}
-            {visibleCount < giftItems.length && (
-              <div ref={observerTarget} className={styles.loadingSpinner}>
-                Loading more...
-              </div>
-            )}
+            <div ref={observerTarget} className={styles.loadingSpinner}>
+              Loading more...
+            </div>
           </>
         ) : (
           <div className={styles.emptyState}>

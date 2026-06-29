@@ -24,9 +24,10 @@ const ChevronRightIcon = () => (
     <polyline points="9 18 15 12 9 6"/>
   </svg>
 );
-const DiamondIcon = ({ size = 14 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={styles.diamondIcon}>
-    <path d="M12 2L2 12l10 10 10-10L12 2z"/>
+const TonIcon = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 56 56" fill="none" style={{ verticalAlign: 'middle', marginTop: 2 }}>
+    <circle cx="28" cy="28" r="28" fill="#0098EA"/>
+    <path d="M37.6 15.6H18.4c-3.5 0-5.7 3.8-4 6.9l11.8 20.5c.8 1.3 2.7 1.3 3.5 0l11.8-20.5c1.7-3.1-.5-6.9-4-6.9zM26.3 36.8l-2.6-5-6.2-11.1c-.4-.7.1-1.6 1-1.6h7.8v17.7zM38.5 20.7l-6.2 11.1-2.6 5V19.1h7.8c.9 0 1.4.9 1 1.6z" fill="#fff"/>
   </svg>
 );
 const CloverIcon = () => (
@@ -69,14 +70,14 @@ const RankingList = ({ items }: { items: RankingItem[] }) => (
           <div className={styles.rankSubtitle}>
             {item.subtitle ? item.subtitle : (
               <span className={styles.rankFloor}>
-                Floor: <DiamondIcon /> {item.floor}
+                Floor: <TonIcon /> {item.floor}
               </span>
             )}
           </div>
         </div>
         <div className={styles.rankStats}>
           <div className={styles.rankVol}>
-            <DiamondIcon size={14} /> {item.volume}
+            <TonIcon size={14} /> {item.volume}
           </div>
           <div className={`${styles.rankChange} ${item.change?.startsWith('+') ? styles.green : styles.red}`}>
             {item.change}
@@ -110,6 +111,8 @@ export default function Home() {
   const [collectionsShowAll, setCollectionsShowAll] = useState(false);
   const [giftsShowAll, setGiftsShowAll] = useState(false);
   const [stickersShowAll, setStickersShowAll] = useState(false);
+  const [galleryShowAll, setGalleryShowAll] = useState(false);
+  const [auctionsShowAll, setAuctionsShowAll] = useState(false);
 
   const handleDotClick = (i: number) => {
     const el = document.querySelector('[data-banner-scroll]');
@@ -230,26 +233,32 @@ export default function Home() {
                 <span className={styles.adBadge}>Ad promo</span>
               </div>
             </div>
-            <div className={styles.promoCard}>
-              <div className={styles.promoContent}>
-                <h3 className={styles.promoTitle}>Save 30% on Stars</h3>
-                <button className={styles.promoBtn}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <line x1="7" y1="17" x2="17" y2="7"/>
-                    <polyline points="7 7 17 7 17 17"/>
-                  </svg>
-                  Get Stars
-                </button>
-              </div>
-              <div className={styles.promoImgWrap}>
-                <img src="/stars-promo.png" alt="Stars" className={styles.promoImg} />
-                <div className={styles.promoDiscount}>-30%</div>
-              </div>
+
+            {/* Carousel track */}
+            <div
+              className={styles.featuredScroll}
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                const idx = Math.round(el.scrollLeft / (el.clientWidth + 12));
+                setFeaturedIdx(idx);
+              }}
+            >
+              {[
+                { src: '/featured1.jpg', alt: 'Save 30% on Stars' },
+                { src: '/featured2.jpg', alt: 'Add GRAM to your balance' },
+                { src: '/featured3.jpg', alt: "Pay only 1% of Gift's price" },
+              ].map((item, i) => (
+                <div key={i} className={styles.promoCard}>
+                  <img src={item.src} alt={item.alt} className={styles.promoImg} />
+                </div>
+              ))}
             </div>
-            <div className={styles.dots} style={{ marginTop: '16px' }}>
-              <button className={`${styles.dot} ${styles.dotActive}`} />
-              <button className={styles.dot} />
-              <button className={styles.dot} />
+
+            {/* Dots */}
+            <div className={styles.dots} style={{ marginTop: '12px' }}>
+              {[0, 1, 2].map(i => (
+                <button key={i} className={`${styles.dot} ${i === featuredIdx ? styles.dotActive : ''}`} />
+              ))}
             </div>
           </motion.section>
 
@@ -305,7 +314,7 @@ export default function Home() {
               <h2 className={styles.sectionTitle}>Top Auctions</h2>
             </div>
             <div className={styles.giftGrid}>
-              {shuffleGifts(localGifts).map(item => {
+              {shuffleGifts(localGifts).slice(0, auctionsShowAll ? undefined : 6).map(item => {
                 const badge = ['HOT', 'RARE', 'NEW', 'SALE'][Math.floor(Math.random() * 4)];
                 const colors = ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#ff6bcb', '#a66cff'];
                 const gradient = `linear-gradient(135deg, ${colors[Math.floor(Math.random() * colors.length)]}, ${colors[Math.floor(Math.random() * colors.length)]})`;
@@ -322,8 +331,8 @@ export default function Home() {
               })}
             </div>
             <div className={`${styles.centered} ${styles.mt24}`}>
-              <button className={styles.seeAllBtn}>
-                Show items
+              <button className={styles.seeAllBtn} onClick={() => setAuctionsShowAll(!auctionsShowAll)}>
+                {auctionsShowAll ? 'Show Less' : 'Show items'} <ChevronRightIcon />
               </button>
             </div>
           </motion.section>
@@ -337,13 +346,12 @@ export default function Home() {
               <h2 className={styles.sectionTitle}>Gift Gallery</h2>
             </div>
             <div className={styles.galleryGrid}>
-              {shuffleGifts(localGifts).map((item, i) => {
+              {shuffleGifts(localGifts).slice(0, galleryShowAll ? undefined : 6).map((item, i) => {
                 const seed = item.id.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
                 const prices = ['125', '230', '100', '340', '75', '510', '45', '890'];
-                const bgColors = ['#398888', '#3b3b40'];
                 return (
                   <div key={item.id} className={styles.galleryCard}>
-                    <div className={styles.galleryImgWrap} style={{ background: bgColors[i % 2] }}>
+                    <div className={styles.galleryImgWrap}>
                       <div className={styles.galleryClover}><CloverIcon /></div>
                       <div className={styles.galleryOffchain}>
                         <OffchainIcon /> offchain
@@ -359,12 +367,17 @@ export default function Home() {
                       </div>
                       <div className={styles.galleryName}>{item.name}</div>
                       <div className={styles.galleryPrice}>
-                        <DiamondIcon size={12} /> {prices[seed % prices.length]}
+                        <TonIcon size={12} /> {prices[seed % prices.length]}
                       </div>
                     </div>
                   </div>
                 );
               })}
+            </div>
+            <div className={`${styles.centered} ${styles.mt24}`}>
+              <button className={styles.seeAllBtn} onClick={() => setGalleryShowAll(!galleryShowAll)}>
+                {galleryShowAll ? 'Show Less' : 'Show items'} <ChevronRightIcon />
+              </button>
             </div>
           </motion.section>
 
