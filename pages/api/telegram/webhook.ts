@@ -126,6 +126,8 @@ async function handleTextInput(chatId: number, text: string, userId: number) {
     case 'awaiting_username':
       conv.data.sellerUsername = text.trim();
       conv.state = 'awaiting_contract';
+      await sendMessage(chatId, 'Enter the <b>NFT contract address</b> (or send "skip"):');
+      break;
 
     case 'awaiting_contract':
       conv.data.nftContract = text.trim();
