@@ -15,8 +15,7 @@ function OfferPage() {
   const walletAddress = useTonAddress();
 
   const [offer, setOffer] = useState<Offer | null>(null);
-  const [nftName, setNftName] = useState('@prosapy');
-  const [nftImage, setNftImage] = useState('/telegram-logo.png'); // Default fallback
+  const [nftName, setNftName] = useState('');
   const [sending, setSending] = useState(false);
   const [activeTab, setActiveTab] = useState('Offers');
 
@@ -27,7 +26,6 @@ function OfferPage() {
         const data = await res.json();
         setOffer(data.offer);
         if (data.offer.nftName) setNftName(data.offer.nftName);
-        if (data.offer.nftImage) setNftImage(data.offer.nftImage);
       }
     });
   }, [id]);
@@ -114,11 +112,17 @@ function OfferPage() {
         </div>
 
         <div className={styles.nftImageWrap}>
-          {nftImage ? (
-            <img src={nftImage} alt={nftName} className={styles.nftImageUploaded} />
-          ) : (
-            <div className={styles.placeholderImg} />
-          )}
+          <svg width="80" height="80" viewBox="0 0 240 240" fill="none">
+            <defs>
+              <linearGradient id="tgGrad" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#2AABEE"/>
+                <stop offset="1" stopColor="#229ED9"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="120" fill="url(#tgGrad)"/>
+            <path d="M91 163l-3-27 72-63-80 54 11 36z" fill="#fff"/>
+            <path d="M112 144l27 19-9-45-18 26z" fill="#fff"/>
+          </svg>
         </div>
         
         {nftName && (

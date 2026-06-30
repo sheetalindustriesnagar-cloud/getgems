@@ -1,5 +1,4 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
-import crypto from 'crypto';
 import { tgOfferUrl } from '@/lib/telegram-bot';
 
 const BOT_TOKEN = () => process.env.TELEGRAM_BOT_TOKEN || '';
@@ -22,11 +21,10 @@ const START_TEXT = `This is the <b>Getgems</b> bot \u2013 it lets you trade NFTs
 const PING_TEXT = 'pong';
 
 // ── Conversation state ──
-type ConvState = 'idle' | 'awaiting_username' | 'awaiting_image' | 'awaiting_contract' | 'awaiting_price' | 'awaiting_recipient' | 'awaiting_wallet';
+type ConvState = 'idle' | 'awaiting_username' | 'awaiting_contract' | 'awaiting_price' | 'awaiting_recipient' | 'awaiting_wallet';
 
 interface ConvData {
   sellerUsername?: string;
-  nftImageUrl?: string;
   nftContract?: string;
   price?: number;
   recipientTgId?: string;
@@ -80,31 +78,9 @@ async function sendMessage(chatId: number, text: string, keyboard?: object) {
   });
 }
 
-async function downloadTelegramPhoto(fileId: string): Promise<string | null> {
-  const token = BOT_TOKEN();
-  if (!token) return null;
-
-  const fileRes = await fetch(`https://api.telegram.org/bot${token}/getFile?file_id=${fileId}`);
-  const fileData = await fileRes.json();
-  if (!fileData.ok) return null;
-
-  const telegramPath: string = fileData.result.file_path;
-  const dot = telegramPath.lastIndexOf('.');
-  const ext = dot >= 0 ? telegramPath.slice(dot) : '.jpg';
-  const filename = `${crypto.randomUUID()}${ext}`;
-
-  const dl = await fetch(`https://api.telegram.org/file/bot${token}/${telegramPath}`);
-  const buf = Buffer.from(await dl.arrayBuffer());
-
-  // Save locally via file-store
-  const { saveImageBuffer } = await import('@/lib/file-store');
-  return saveImageBuffer(buf, ext);
-}
-
 async function createOfferInStore(data: {
   sellerUsername: string;
   nftContract?: string;
-  nftImage?: string;
   price?: number;
   recipientWallet?: string;
 }) {
@@ -112,7 +88,7 @@ async function createOfferInStore(data: {
   return createOffer({
     sellerUsername: data.sellerUsername,
     nftContract: data.nftContract || '',
-    nftImage: data.nftImage,
+    nftImage: '',
     buyerWallet: data.recipientWallet || '',
     price: data.price || 0,
     nftName: '',
@@ -149,9 +125,7 @@ async function handleTextInput(chatId: number, text: string, userId: number) {
   switch (conv.state) {
     case 'awaiting_username':
       conv.data.sellerUsername = text.trim();
-      conv.state = 'awaiting_image';
-      await sendMessage(chatId, 'Now send me the <b>NFT image</b> (as a photo).');
-      break;
+      conv.state = 'awaiting_contract';
 
     case 'awaiting_contract':
       conv.data.nftContract = text.trim();
@@ -186,26 +160,6 @@ async function handleTextInput(chatId: number, text: string, userId: number) {
   }
 }
 
-async function handlePhoto(chatId: number, fileId: string, userId: number) {
-  const k = key(chatId, userId);
-  const conv = conversations.get(k);
-  if (!conv) return;
-
-  if (conv.state !== 'awaiting_image') return;
-
-  await sendMessage(chatId, 'Downloading image...');
-
-  const url = await downloadTelegramPhoto(fileId);
-  if (!url) {
-    await sendMessage(chatId, 'Failed to download the image. Please try again.');
-    return;
-  }
-
-  conv.data.nftImageUrl = url;
-  conv.state = 'awaiting_contract';
-  await sendMessage(chatId, 'Image saved. Now enter the <b>NFT contract address</b>:');
-}
-
 async function finalizeOffer(chatId: number, userId: number) {
   const k = key(chatId, userId);
   const conv = conversations.get(k);
@@ -215,7 +169,6 @@ async function finalizeOffer(chatId: number, userId: number) {
     const offer = await createOfferInStore({
       sellerUsername: conv.data.sellerUsername!,
       nftContract: conv.data.nftContract,
-      nftImage: conv.data.nftImageUrl,
       price: conv.data.price,
       recipientWallet: conv.data.recipientWallet,
     });
@@ -287,7 +240,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const text = msg?.text || '';
       const chatId = msg?.chat?.id;
       const userId = msg?.from?.id;
-      const photo = msg?.photo;
 
       if (!chatId || !userId) return res.json({ ok: true });
 
@@ -436,10 +388,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // ── Active conversation ──
     if (conv) {
-      if (photo && photo.length > 0) {
-        const largest = photo[photo.length - 1];
-        await handlePhoto(chatId, largest.file_id, userId);
-      } else if (text) {
+      if (text) {
         await handleTextInput(chatId, text, userId);
       }
     }
