@@ -190,4 +190,3 @@ function OfferPage() {
 }
 
 export default OfferPage;
-OfferPage.noLayout = true;
