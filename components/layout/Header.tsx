@@ -15,9 +15,10 @@ export function Header() {
           <Image
             src="/logo.jpg"
             alt="GetGems Logo"
-            width={48}
-            height={48}
+            width={120}
+            height={32}
             className={styles.logoImg}
+            style={{ objectFit: 'contain' }}
             priority
           />
         </Link>

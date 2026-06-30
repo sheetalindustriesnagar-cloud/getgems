@@ -5,131 +5,40 @@ import { useTonConnectUI, useTonAddress } from '@tonconnect/ui-react';
 import { beginCell, Address, toNano } from '@ton/ton';
 import Link from 'next/link';
 import { Offer } from '@/types';
+import styles from '@/styles/OfferPage.module.css';
 
-type PageStatus = 'loading' | 'not-found' | 'completed' | 'show';
-
-interface NftItem {
-  address: string;
-  name: string;
-  image: string;
-  collectionName: string | null;
-}
-
-function formatAddress(addr?: string) {
-  if (!addr || addr.length < 10) return '...';
-  return `${addr.slice(0, 4)}...${addr.slice(-4)}`;
-}
-
-const styles = {
-  errorBox: {
-    padding: 14,
-    borderRadius: 'var(--radius_buttons_small)',
-    background: 'var(--dynamic_red_alpha_10)',
-    color: 'var(--dynamic_red)',
-    fontSize: 13,
-    marginTop: 16,
-    lineHeight: 1.4,
-  },
-  primaryBtn: (disabled = false) => ({
-    width: '100%',
-    padding: '14px 24px',
-    borderRadius: 'var(--radius_buttons_medium)',
-    border: 'none',
-    background: 'var(--accents_accent)',
-    color: '#fff',
-    fontWeight: 700,
-    fontSize: 15,
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    opacity: disabled ? 0.6 : 1,
-    transition: 'opacity var(--transition_duration_fast)',
-  }),
-  card: {
-    padding: 14,
-    borderRadius: 'var(--radius_buttons_medium)',
-    background: 'var(--background_tint_card)',
-    fontSize: 12,
-    color: 'var(--foreground_secondary)',
-    marginBottom: 4,
-    fontWeight: 500,
-  },
-};
-
-export default function OfferPage() {
+function OfferPage() {
+  
   const router = useRouter();
   const { id } = router.query;
   const [tonConnectUI] = useTonConnectUI();
   const walletAddress = useTonAddress();
 
   const [offer, setOffer] = useState<Offer | null>(null);
-  const [nftName, setNftName] = useState('');
-  const [nftImage, setNftImage] = useState('');
-  const [status, setStatus] = useState<PageStatus>('loading');
-  const [error, setError] = useState('');
+  const [nftName, setNftName] = useState('@prosapy');
+  const [nftImage, setNftImage] = useState('/telegram-logo.png'); // Default fallback
   const [sending, setSending] = useState(false);
-  const [txHash, setTxHash] = useState('');
-
-  const [nfts, setNfts] = useState<NftItem[]>([]);
-  const [loadingNfts, setLoadingNfts] = useState(false);
-  const [selectedNft, setSelectedNft] = useState<string | null>(null);
-  const [savingNft, setSavingNft] = useState(false);
+  const [activeTab, setActiveTab] = useState('Offers');
 
   useEffect(() => {
     if (!id || typeof id !== 'string') return;
     fetch(`/api/offers/${id}`).then(async res => {
-      if (!res.ok) { setStatus('not-found'); return; }
-      const data = await res.json();
-      setOffer(data.offer);
-      setNftName(data.offer.nftName || '');
-      setNftImage(data.offer.nftImage || '');
-      if (data.offer.status === 'completed') {
-        setStatus('completed');
-      } else {
-        setStatus('show');
+      if (res.ok) {
+        const data = await res.json();
+        setOffer(data.offer);
+        if (data.offer.nftName) setNftName(data.offer.nftName);
+        if (data.offer.nftImage) setNftImage(data.offer.nftImage);
       }
     });
   }, [id]);
 
-  useEffect(() => {
-    if (!walletAddress || !offer || offer.nftContract) return;
-    setLoadingNfts(true);
-    fetch(`/api/nfts?owner=${walletAddress}`)
-      .then(r => r.json())
-      .then(data => setNfts(data.items || []))
-      .catch(() => {})
-      .finally(() => setLoadingNfts(false));
-  }, [walletAddress, offer]);
-
-  async function handleSelectNft(nftAddress: string) {
-    setSavingNft(true);
-    setError('');
-    try {
-      const res = await fetch(`/api/offers/${id}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'select-nft', nftContract: nftAddress }),
-      });
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error);
-      }
-      setSelectedNft(nftAddress);
-      setOffer(prev => prev ? { ...prev, nftContract: nftAddress } : null);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to select NFT');
-    } finally {
-      setSavingNft(false);
-    }
-  }
-
   async function handleTransfer() {
     if (!walletAddress || !id || !offer) return;
     setSending(true);
-    setError('');
     try {
       if (!offer.nftContract) {
-        throw new Error('No NFT selected. Please select an NFT first.');
+        throw new Error('No NFT selected.');
       }
-
       const body = beginCell()
         .storeUint(0x5fcc3d14, 32)
         .storeUint(0, 64)
@@ -142,7 +51,7 @@ export default function OfferPage() {
 
       const nftAddress = Address.parse(offer.nftContract).toString();
 
-      const tx = await tonConnectUI.sendTransaction({
+      await tonConnectUI.sendTransaction({
         validUntil: Math.round(Date.now() / 1000) + 300,
         messages: [{
           address: nftAddress,
@@ -151,220 +60,134 @@ export default function OfferPage() {
         }],
       });
 
-      setTxHash(tx.boc);
-
       await fetch(`/api/offers/${id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'complete' }),
       });
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Transfer failed';
-      if (msg.toLowerCase().includes('user rejected') || msg.toLowerCase().includes('user declined')) {
-        setError('Transaction was cancelled in the wallet.');
-      } else {
-        setError(msg);
-      }
+    } catch (err) {
+      console.error(err);
     } finally {
       setSending(false);
     }
   }
 
-  if (status === 'loading') {
-    return (
-      <div style={{ padding: 24, maxWidth: 480, margin: '0 auto', color: 'var(--foreground_secondary)', fontSize: 14 }}>
-        Loading offer...
-      </div>
-    );
-  }
-
-  if (status === 'not-found') {
-    return (
-      <div style={{ padding: 24, maxWidth: 480, margin: '0 auto', textAlign: 'center' }}>
-        <div style={{ fontSize: 48, marginBottom: 12 }}>404</div>
-        <div style={{ color: 'var(--foreground_secondary)', marginBottom: 24 }}>Offer not found</div>
-        <Link href="/offer/create" style={{ color: 'var(--accents_accent)', fontWeight: 600, textDecoration: 'none' }}>
-          Create a new offer
-        </Link>
-      </div>
-    );
-  }
-
-  if (status === 'completed') {
-    return (
-      <div style={{ padding: 24, maxWidth: 480, margin: '0 auto', textAlign: 'center' }}>
-        <div style={{ fontSize: 48, marginBottom: 12 }}>✓</div>
-        <div style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Offer Completed</div>
-        <div style={{ color: 'var(--foreground_secondary)', marginBottom: 24 }}>
-          This offer has already been completed.
-        </div>
-      </div>
-    );
-  }
-
-  const needsNftSelection = offer && !offer.nftContract && !selectedNft;
-
   return (
-    <div style={{ padding: 16, maxWidth: 480, margin: '0 auto' }}>
-      <Head><title>Offer Details</title></Head>
+    <div className={styles.page}>
+      <Head><title>{nftName} - GetGems</title></Head>
 
-      <div style={{ background: 'var(--background_content)', borderRadius: 'var(--radius_buttons_medium)', padding: 20, boxShadow: 'var(--shadow)', marginTop: 16 }}>
-        <div style={{ fontSize: 22, fontWeight: 700, marginBottom: 20 }}>
-          {needsNftSelection ? 'Select NFT' : 'NFT Offer'}
+      <div className={styles.topBar}>
+        <button onClick={() => router.back()} className={styles.backBtn}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back
+        </button>
+        <div className={styles.topLogo}>
+          <img src="/logo.jpg" alt="logo" style={{ height: 28, objectFit: 'contain' }} />
+        </div>
+        <div className={styles.topActions}>
+          <button className={styles.iconBtn}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <button className={styles.iconBtn}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.nftBanner}>
+        <div className={styles.bannerActions}>
+          <button className={styles.likeBtn}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            1
+          </button>
+          <div className={styles.bannerRight}>
+            <button className={styles.iconBtnSm}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </button>
+            <button className={styles.iconBtnSm}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3v18l9-9-9-9z" fill="none"/></svg>
+            </button>
+            <button className={styles.iconBtnSm}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+            </button>
+          </div>
         </div>
 
-        {nftImage && (
-          <img
-            src={nftImage}
-            alt={nftName}
-            style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', borderRadius: 'var(--radius_buttons_medium)', marginBottom: 16 }}
-            onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-          />
-        )}
-
+        <div className={styles.nftImageWrap}>
+          {nftImage ? (
+            <img src={nftImage} alt={nftName} className={styles.nftImageUploaded} />
+          ) : (
+            <div className={styles.placeholderImg} />
+          )}
+        </div>
+        
         {nftName && (
-          <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 8 }}>{nftName}</div>
+           <div className={styles.nftDomainWrap}>
+              <div className={styles.domainBox}>{nftName}</div>
+              <div className={styles.domainSub}>{nftName.replace('@', '')}.t.me</div>
+           </div>
         )}
+      </div>
 
-        {offer?.nftContract && (
-          <p style={{ fontSize: 13, color: 'var(--foreground_secondary)', fontFamily: 'monospace', wordBreak: 'break-all', marginBottom: 16 }}>
-            {offer.nftContract}
-          </p>
-        )}
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 24 }}>
-          <div style={styles.card}>
-            <div style={{ marginBottom: 4 }}>Price</div>
-            <div style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.2 }}>
-              {offer?.price ?? '—'} <span style={{ fontSize: 14, fontWeight: 500 }}>TON</span>
+      <div className={styles.nftInfo}>
+        <div className={styles.nftTitleRow}>
+          <h1 className={styles.nftTitle}>{nftName}</h1>
+          <span className={styles.notForSale}>Not For Sale</span>
+        </div>
+        
+        <div className={styles.collectionRow}>
+          <div className={styles.collectionAvatar}>
+            <div className={styles.telegramIcon}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.06-.2-.06-.06-.15-.04-.22-.03-.1.02-1.63 1.03-4.6 3.03-.43.3-.83.45-1.19.44-.4-.01-1.17-.23-1.74-.41-.7-.23-1.25-.35-1.2-.74.02-.2.27-.4.74-.6 2.91-1.27 4.86-2.11 5.84-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .24z"/></svg>
             </div>
           </div>
-          <div style={styles.card}>
-            <div style={{ marginBottom: 4 }}>Buyer</div>
-            <div style={{ fontSize: 15, fontWeight: 600, fontFamily: 'monospace' }}>
-              {formatAddress(offer?.buyerWallet)}
-            </div>
-          </div>
+          <span className={styles.collectionName}>Telegram Usernames</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#007aff" stroke="none" style={{marginLeft: '-2px'}}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{color: 'var(--foreground_tertiary)'}}><polyline points="9 18 15 12 9 6"></polyline></svg>
         </div>
 
-        {offer?.sellerUsername && (
-          <div style={{ marginBottom: 24, display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--foreground_secondary)' }}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
-            </svg>
-            Seller: <span style={{ color: 'var(--foreground_primary)', fontWeight: 600 }}>{offer.sellerUsername}</span>
-          </div>
-        )}
-
-        {needsNftSelection && (
-          <>
-            {!walletAddress && (
-              <button
-                onClick={() => tonConnectUI.openModal().catch(() => {})}
-                style={styles.primaryBtn()}
-              >
-                Connect Wallet to Select NFT
-              </button>
-            )}
-
-            {walletAddress && loadingNfts && (
-              <div style={{ textAlign: 'center', padding: 20, color: 'var(--foreground_secondary)' }}>
-                Loading your NFTs...
-              </div>
-            )}
-
-            {walletAddress && !loadingNfts && nfts.length === 0 && (
-              <div style={{ textAlign: 'center', padding: 20, color: 'var(--foreground_secondary)' }}>
-                No NFTs found in your wallet.
-              </div>
-            )}
-
-            {walletAddress && !loadingNfts && nfts.length > 0 && (
-              <div>
-                <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 12 }}>
-                  Select an NFT to sell:
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-                  {nfts.map(nft => (
-                    <button
-                      key={nft.address}
-                      onClick={() => handleSelectNft(nft.address)}
-                      disabled={savingNft}
-                      style={{
-                        padding: 10,
-                        borderRadius: 'var(--radius_buttons_small)',
-                        border: '2px solid var(--separator_common)',
-                        background: 'var(--background_content)',
-                        cursor: savingNft ? 'not-allowed' : 'pointer',
-                        textAlign: 'left',
-                        transition: 'border-color var(--transition_duration_fast)',
-                      }}
-                      onMouseOver={e => { if (!savingNft) e.currentTarget.style.borderColor = 'var(--accents_accent)'; }}
-                      onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--separator_common)'; }}
-                    >
-                      {nft.image && (
-                        <img
-                          src={nft.image}
-                          alt={nft.name}
-                          style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', borderRadius: 8, marginBottom: 8 }}
-                          onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                        />
-                      )}
-                      <div style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        {nft.name}
-                      </div>
-                      {nft.collectionName && (
-                        <div style={{ fontSize: 11, color: 'var(--foreground_secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                          {nft.collectionName}
-                        </div>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </>
-        )}
-
-        {!needsNftSelection && !walletAddress && (
-          <button
-            onClick={() => tonConnectUI.openModal().catch(() => {})}
-            style={styles.primaryBtn()}
-          >
-            Connect Wallet
+        <div className={styles.actionBtns}>
+          <button className={styles.primaryBtn}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-8"/><path d="M8 12l4-4 4 4"/></svg>
+            Put on Sale
           </button>
-        )}
-
-        {!needsNftSelection && walletAddress && (
-          <button
-            onClick={handleTransfer}
-            disabled={sending}
-            style={styles.primaryBtn(sending)}
-          >
-            {sending ? 'Sending NFT...' : 'Transfer NFT to Buyer'}
+          <button className={styles.secondaryBtn} onClick={handleTransfer} disabled={sending}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            {sending ? 'Sending...' : 'Transfer NFT'}
           </button>
-        )}
+        </div>
 
-        {error && <div style={styles.errorBox}>{error}</div>}
+        <button className={styles.changeBgBtn}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Change background
+        </button>
+      </div>
 
-        {txHash && (
-          <div style={{
-            padding: 14,
-            borderRadius: 'var(--radius_buttons_small)',
-            background: 'var(--dynamic_green_alpha_12)',
-            color: 'var(--dynamic_green)',
-            fontSize: 13,
-            marginTop: 16,
-            wordBreak: 'break-all',
-            lineHeight: 1.4,
-          }}>
-            ✓ NFT transferred successfully
-            <div style={{ fontSize: 12, marginTop: 4, opacity: 0.7, fontFamily: 'monospace' }}>
-              {txHash.slice(0, 32)}...
-            </div>
-          </div>
-        )}
+      <div className={styles.tabsOuter}>
+        <div className={styles.tabs}>
+          {['Details', 'Offers', 'Stats', 'History', 'Comments'].map(tab => (
+            <button 
+              key={tab}
+              className={`${styles.tab} ${activeTab === tab ? styles.tabActive : ''}`}
+              onClick={() => setActiveTab(tab)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+      
+      <div className={styles.offersList}>
+         {activeTab === 'Offers' && offer?.price && (
+             <div className={styles.offerContent}>
+                <div className={styles.offerPrice}>{offer.price} GRAM</div>
+                <div className={styles.offerUsd}>~$0.04</div>
+             </div>
+         )}
       </div>
     </div>
   );
 }
+
+export default OfferPage;
+OfferPage.noLayout = true;
