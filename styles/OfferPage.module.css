@@ -1,319 +1,439 @@
 .page {
-  background: #111111;
   min-height: 100vh;
-  color: #ffffff;
-  font-family: var(--font-inter), sans-serif;
-  padding-bottom: 80px;
+  background: var(--background_page);
+  font-family: var(--font-inter);
+  color: var(--foreground_primary);
 }
 
-.topBar {
+.loading {
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
+  min-height: 400px;
+  color: var(--foreground_tertiary);
+  font-size: 15px;
+}
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 16px;
+  color: var(--foreground_tertiary);
+  font-size: 15px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.backHomeBtn {
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius_buttons_medium, 12px);
+  background: var(--accents_accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.backHomeBtn:hover {
+  background: var(--accents_accent_hover);
+}
+
+.grid {
+  max-width: var(--max_content_width);
+  margin: 0 auto;
+  padding: 24px var(--spacing_40px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Left column */
+.imageSection {
   position: sticky;
-  top: 0;
-  z-index: 20;
-  background: #111111;
-}
-
-.backBtn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  background: #1c1c1e;
-  border-radius: 20px;
-  padding: 8px 16px 8px 12px;
-  border: none;
-  cursor: pointer;
-}
-
-.topLogo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.topActions {
-  display: flex;
-  gap: 8px;
-}
-
-.iconBtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #1c1c1e;
-  border: none;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.nftBanner {
-  background: linear-gradient(180deg, #182531 0%, #1c2631 100%);
-  border-radius: 24px;
-  margin: 8px 16px;
-  padding: 16px;
+  top: calc(var(--navbar_height) + 24px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  position: relative;
+  gap: 16px;
 }
 
-.bannerActions {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-}
-
-.likeBtn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: 20px;
-  padding: 6px 14px;
-  cursor: pointer;
-}
-
-.bannerRight {
-  display: flex;
-  gap: 8px;
-}
-
-.iconBtnSm {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.nftImageWrap {
-  width: 160px;
-  height: 160px;
-  background: #ffffff;
-  border-radius: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.imageWrap {
+  border-radius: var(--radius_cards_large, 22px);
   overflow: hidden;
-  margin-bottom: 16px;
-}
-
-.nftImageUploaded {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.placeholderImg {
-  width: 100%;
-  height: 100%;
-  background: #f0f0f0;
-}
-
-.nftDomainWrap {
+  background: var(--background_tint_card);
+  aspect-ratio: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  margin-top: 16px;
-  margin-bottom: 12px;
+  justify-content: center;
+  padding: 32px;
 }
 
-.domainBox {
-  background: #b25858;
-  color: #ffffff;
-  padding: 14px 24px;
-  border-radius: 12px;
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
+.imageWrap svg {
+  width: 100%;
+  height: 100%;
+  max-width: 240px;
+  max-height: 240px;
 }
 
-.domainSub {
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 16px;
-  margin-top: 12px;
-  font-weight: 500;
-}
-
-.nftInfo {
-  padding: 12px 20px;
-}
-
-.nftTitleRow {
+.ownerSection {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 8px;
+  padding: 16px;
+  border: 1px solid var(--stroke_separator);
+  border-radius: var(--radius_cards_small, 16px);
 }
 
-.nftTitle {
-  font-size: 28px;
-  font-weight: 800;
-  margin: 0;
-  color: #ffffff;
+.ownerAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  flex-shrink: 0;
 }
 
-.notForSale {
-  font-size: 13px;
+.ownerAvatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ownerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ownerLabel {
+  font-size: 12px;
+  color: var(--foreground_tertiary);
+  line-height: 1;
+}
+
+.ownerName {
+  font-size: 16px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 6px;
-  padding: 4px 8px;
+  line-height: 1.2;
+}
+
+/* Right column */
+.infoSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.nftName {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0;
 }
 
 .collectionRow {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 24px;
+  gap: 8px;
 }
 
 .collectionAvatar {
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #1c1c1e 0%, #2c2c2e 100%);
-}
-
-.telegramIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-shrink: 0;
 }
 
 .collectionName {
   font-size: 15px;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--accents_accent);
 }
 
-.actionBtns {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
+/* Status badge */
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  width: fit-content;
 }
 
-.primaryBtn {
-  flex: 1;
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+.statusPending {
+  background: rgba(255, 168, 0, 0.15);
+  color: var(--dynamic_orange);
+}
+
+.statusCompleted {
+  background: rgba(75, 179, 51, 0.15);
+  color: var(--dynamic_green);
+}
+
+/* Price card */
+.priceCard {
+  background: var(--background_tint_card);
+  border-radius: var(--radius_cards_small, 16px);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #3377ff;
-  color: #ffffff;
-  border: none;
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.secondaryBtn {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #1c1c1e;
-  color: #ffffff;
-  border: none;
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.changeBgBtn {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  background: none;
-  border: none;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0;
-  margin-bottom: 24px;
 }
 
+.priceLabel {
+  font-size: 12px;
+  color: var(--foreground_tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.priceValue {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.offerUsd {
+  font-size: 13px;
+  color: var(--foreground_tertiary);
+  margin-bottom: 4px;
+}
+
+.acceptBtn {
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius_buttons_medium, 12px);
+  background: var(--accents_accent);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 8px;
+}
+
+.acceptBtn:hover {
+  background: var(--accents_accent_hover);
+}
+
+.acceptBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.errorMsg {
+  color: var(--accents_destructive);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px;
+  background: rgba(255, 92, 92, 0.1);
+  border-radius: var(--radius_buttons_small, 12px);
+}
+
+/* Tabs */
 .tabsOuter {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 16px;
+  border-bottom: 1px solid var(--stroke_separator);
+  margin-top: 4px;
 }
 
 .tabs {
   display: flex;
   overflow-x: auto;
+  gap: 0;
   scrollbar-width: none;
-  padding: 0 20px;
-  gap: 24px;
+  -ms-overflow-style: none;
 }
-.tabs::-webkit-scrollbar { display: none; }
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
 
 .tab {
-  font-size: 16px;
+  padding: 12px 16px;
+  font-size: 14px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--foreground_tertiary);
   white-space: nowrap;
-  padding: 12px 0 16px;
-  border: none;
-  border-bottom: 2px solid transparent;
-  background: transparent;
   cursor: pointer;
-  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+}
+
+.tab:hover {
+  color: var(--foreground_secondary);
 }
 
 .tabActive {
-  color: #ffffff;
-  border-bottom: 2px solid #ffffff;
+  color: var(--foreground_primary);
+  border-bottom-color: var(--accents_accent);
 }
 
-.offersList {
-  padding: 0 20px;
+.tabPanel {
+  padding: 20px 0;
+  min-height: 200px;
 }
 
+/* Details */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--stroke_image_border);
+  font-size: 14px;
+}
+
+.detailLabel {
+  color: var(--foreground_tertiary);
+}
+
+.detailValue {
+  font-weight: 500;
+}
+
+/* Offer card (offers tab) */
 .offerContent {
-  padding: 16px 0;
+  padding: 0;
+}
+
+.offerCard {
+  border: 1px solid var(--stroke_separator);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.15s;
+}
+
+.offerCard:hover {
+  border-color: var(--foreground_tertiary);
+}
+
+.offerCardTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.offerBuyerAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
 }
 
 .offerPrice {
-  font-size: 16px;
-  font-weight: 600;
-  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-.offerUsd {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 4px;
+.offerUsdSmall {
+  font-size: 13px;
+  color: var(--foreground_tertiary);
+}
+
+.offerMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.offerMetaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.offerMetaLabel {
+  color: var(--foreground_tertiary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.offerMetaValue {
+  font-weight: 600;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+  }
+
+  .imageSection {
+    position: static;
+  }
+
+  .imageWrap {
+    border-radius: var(--radius_cards_medium, 22px);
+    padding: 24px;
+  }
+
+  .nftName {
+    font-size: 26px;
+  }
+
+  .priceValue {
+    font-size: 24px;
+  }
+
+  .breadcrumb {
+    font-size: 13px;
+  }
+
+  .tab {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
 }

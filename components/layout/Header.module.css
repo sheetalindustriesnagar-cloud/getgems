@@ -81,6 +81,17 @@
 
 @media (max-width: 768px) {
   .header {
-    display: none;
+    border-bottom: 1px solid var(--stroke_separator);
+  }
+  .inner {
+    height: 52px;
+  }
+  .logoImg {
+    width: 36px;
+    height: 36px;
+  }
+  .iconBtn, .burger {
+    width: 34px;
+    height: 34px;
   }
 }
