@@ -13,7 +13,7 @@ export function Header() {
         {/* Logo */}
         <Link href="/" className={styles.logo}>
           <Image
-            src="/logo.jpg"
+            src="/toplogo.jpg"
             alt="GetGems Logo"
             width={120}
             height={32}
