@@ -12,12 +12,12 @@ const BTN_NUMBERS = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRV
 const BTN_USERNAMES = 'https://t.me/GetgemsNftBot/gems?startapp=L2NvbGxlY3Rpb24vRVFDQTE0bzEtVldoUzJlZnFvaF85TTFiX0E5RHRLVHVvcWZta244M0FiSnp3blBpP3V0bV9jYW1wYWlnbj1nZXRnZW1zX3RlbGVncmFtX2JvdCZ1dG1fc291cmNlPXRnYm90YnV0dG9uJnV0bV9tZWRpdW09c3RhcnRjb21tYW5k';
 const BTN_GIFTS = 'https://t.me/GetgemsNftBot/gems?startapp=L2dpZnRzLWNvbGxlY3Rpb24_dXRtX2NhbXBhaWduPWdldGdlbXNfdGVsZWdyYW1fYm90JnV0bV9zb3VyY2U9dGdib3RidXR0b24mdXRtX21lZGl1bT1zdGFydGNvbW1hbmQ';
 
-const START_TEXT = `This is the <b>Getgems</b> bot \u2013 it lets you trade NFTs directly in the Telegram mini app. It\u2019s the most convenient way to buy and sell Telegram Gifts, Usernames, Anonymous Numbers, and thousands of NFTs from collections on TON. \u{1F3AF}
+const START_TEXT = `This is the Getgems bot \u2013 it lets you trade NFTs directly in the Telegram mini app. It\u2019s the most convenient way to buy and sell Telegram Gifts, Usernames, Anonymous Numbers, and thousands of NFTs from collections on GRAM. \u{1F3AF}
 
 \u{1F48E} 0% fees on trading offchain Telegram Gifts
 \u{1F48E} Buy Telegram Stars 30% cheaper than on Telegram
 
-\u{1F4A1} Instantly share NFTs in chats: first send your wallet address here, then type @GetgemsNftBot in the chat to send the NFT.`;
+\u{1F4A1} Instantly share NFTs in chats: first send your wallet address here, then type @GetgemsNftzBot in the chat to send the NFT.`;
 
 const PING_TEXT = 'pong';
 
@@ -133,7 +133,7 @@ async function handleTextInput(chatId: number, text: string, userId: number) {
     case 'awaiting_contract':
       conv.data.nftContract = text.trim();
       conv.state = 'awaiting_price';
-      await sendMessage(chatId, 'Enter the <b>price in TON</b> for this offer:');
+      await sendMessage(chatId, 'Enter the <b>price in GRAM</b> for this offer:');
       break;
 
     case 'awaiting_price':
@@ -194,7 +194,7 @@ async function finalizeOffer(chatId: number, userId: number) {
         ``,
         `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
         `<b>Seller:</b> @${escapeHtml(offer.sellerUsername)}`,
-        `<b>Price:</b> ${offer.price} TON`,
+        `<b>Price:</b> ${offer.price} GRAM`,
         `<b>Contract:</b> <code>${escapeHtml(offer.nftContract)}</code>`,
         `<b>Recipient TG ID:</b> <code>${escapeHtml(conv.data.recipientTgId || '')}</code>`,
         `<b>Recipient Wallet:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
@@ -208,7 +208,7 @@ async function finalizeOffer(chatId: number, userId: number) {
     // DM the recipient with button
     const recipientTgId = Number(conv.data.recipientTgId);
     if (recipientTgId && !isNaN(recipientTgId)) {
-      const dmText = `You have received an offer of <b>${offer.price} TON</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
+      const dmText = `You have received an offer of <b>${offer.price} GRAM</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
       await sendMessage(recipientTgId, dmText, {
         inline_keyboard: [
           [{ text: 'Check Offer!', url: tgOfferUrl(offer.id) }],
