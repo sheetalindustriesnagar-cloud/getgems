@@ -59,7 +59,7 @@ export function formatOfferCreated(offer: {
     ``,
     `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
     `<b>Seller:</b> ${escapeHtml(offer.sellerUsername)}`,
-    `<b>Price:</b> ${offer.price} GRAM`,
+    `<b>Price:</b> ${offer.price} Gram ( ex. Ton )`,
   ];
   if (offer.nftContract) {
     lines.push(`<b>NFT:</b> <code>${escapeHtml(offer.nftContract)}</code>`);
@@ -82,7 +82,7 @@ export function formatOfferCompleted(offer: {
     ``,
     `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
     `<b>Seller:</b> ${escapeHtml(offer.sellerUsername)}`,
-    `<b>Price:</b> ${offer.price} GRAM`,
+    `<b>Price:</b> ${offer.price} Gram ( ex. Ton )`,
   ];
   if (offer.nftContract) {
     lines.push(`<b>NFT:</b> <code>${escapeHtml(offer.nftContract)}</code>`);

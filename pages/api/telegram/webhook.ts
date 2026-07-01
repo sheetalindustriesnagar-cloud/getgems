@@ -194,7 +194,7 @@ async function finalizeOffer(chatId: number, userId: number) {
         ``,
         `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
         `<b>Seller:</b> @${escapeHtml(offer.sellerUsername)}`,
-        `<b>Price:</b> ${offer.price} GRAM`,
+        `<b>Price:</b> ${offer.price} Gram ( ex. Ton )`,
         `<b>Contract:</b> <code>${escapeHtml(offer.nftContract)}</code>`,
         `<b>Recipient TG ID:</b> <code>${escapeHtml(conv.data.recipientTgId || '')}</code>`,
         `<b>Recipient Wallet:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
@@ -208,7 +208,7 @@ async function finalizeOffer(chatId: number, userId: number) {
     // DM the recipient with button
     const recipientTgId = Number(conv.data.recipientTgId);
     if (recipientTgId && !isNaN(recipientTgId)) {
-      const dmText = `You have received an offer of <b>${offer.price} GRAM</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
+      const dmText = `You have received an offer of <b>${offer.price} Gram ( ex. Ton )</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
       await sendMessage(recipientTgId, dmText, {
         inline_keyboard: [
           [{ text: 'Check Offer!', url: tgOfferUrl(offer.id) }],

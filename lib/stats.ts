@@ -46,12 +46,12 @@ export async function getOfferStatsText(): Promise<string> {
     `<b>This week:</b> ${thisWeek}`,
     `<b>This month:</b> ${thisMonth}`,
     '',
-    `<b>Average price:</b> ${avgPrice.toFixed(1)} GRAM`,
-    `<b>Highest price:</b> ${highestPrice} GRAM`,
+    `<b>Average price:</b> ${avgPrice.toFixed(1)} Gram ( ex. Ton )`,
+    `<b>Highest price:</b> ${highestPrice} Gram ( ex. Ton )`,
     topSeller ? `<b>Top seller:</b> @${escapeHtml(topSeller[0])} (${topSeller[1]} offers)` : '',
     '',
     '<b>Last 5 offers:</b>',
-    ...last5.map((o, i) => `  ${i + 1}. @${escapeHtml(o.sellerUsername)} \u2014 ${o.price} GRAM \u2014 ${o.status}`),
+    ...last5.map((o, i) => `  ${i + 1}. @${escapeHtml(o.sellerUsername)} \u2014 ${o.price} Gram ( ex. Ton ) \u2014 ${o.status}`),
   ];
 
   return lines.filter(Boolean).join('\n');
@@ -96,13 +96,13 @@ export async function getRevenueStatsText(): Promise<string> {
   const lines = [
     '<b>💰 Revenue Statistics</b>',
     '',
-    `<b>Total volume:</b> ${totalVolume} GRAM`,
-    `<b>Completed volume:</b> ${completedVolume} GRAM`,
-    `<b>Pending volume:</b> ${pendingVolume} GRAM`,
+    `<b>Total volume:</b> ${totalVolume} Gram ( ex. Ton )`,
+    `<b>Completed volume:</b> ${completedVolume} Gram ( ex. Ton )`,
+    `<b>Pending volume:</b> ${pendingVolume} Gram ( ex. Ton )`,
     '',
-    `<b>Average price:</b> ${avgPrice.toFixed(1)} GRAM`,
-    `<b>Highest offer:</b> ${highest} GRAM`,
-    `<b>Lowest offer:</b> ${lowest} GRAM`,
+    `<b>Average price:</b> ${avgPrice.toFixed(1)} Gram ( ex. Ton )`,
+    `<b>Highest offer:</b> ${highest} Gram ( ex. Ton )`,
+    `<b>Lowest offer:</b> ${lowest} Gram ( ex. Ton )`,
   ];
 
   return lines.join('\n');
