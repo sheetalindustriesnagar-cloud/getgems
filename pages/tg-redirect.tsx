@@ -16,8 +16,8 @@ export default function TgRedirect() {
     }
 
     const param = startapp ? `&startapp=${encodeURIComponent(startapp.toString())}` : '';
-    const tgUrl = `tg://resolve?domain=GetgemsNftzBot&appname=GetgemsNftbots${param}`;
-    const fallbackUrl = `https://t.me/GetgemsNftzBot/GetgemsNftbots${param ? '?' + param.slice(1) : ''}`;
+    const tgUrl = `tg://resolve?domain=getmegemsbot&appname=getgems${param}`;
+    const fallbackUrl = `https://t.me/getmegemsbot/getgems${param ? '?' + param.slice(1) : ''}`;
 
     const iframe = document.createElement('iframe');
     iframe.style.display = 'none';
@@ -49,7 +49,7 @@ export default function TgRedirect() {
         If nothing happens, <a
           href={(() => {
             const p = startapp ? `?startapp=${encodeURIComponent(startapp.toString())}` : '';
-            return `https://t.me/GetgemsNftzBot/GetgemsNftbots${p}`;
+            return `https://t.me/getmegemsbot/getgems${p}`;
           })()}
           style={{ color: '#3069ff', textDecoration: 'underline' }}
         >click here</a>

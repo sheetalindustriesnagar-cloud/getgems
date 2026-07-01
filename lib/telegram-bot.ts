@@ -9,13 +9,10 @@ function escapeHtml(text: string): string {
 
 function getTargetChatIds(): string[] {
   const ids: string[] = [];
-  const groups = process.env.TELEGRAM_LOG_GROUP_IDS || '';
-  for (const id of groups.split(',')) {
+  const raw = process.env.TELEGRAM_CHAT_ID || '';
+  for (const id of raw.split(',')) {
     const trimmed = id.trim();
     if (trimmed) ids.push(trimmed);
-  }
-  if (ids.length === 0 && process.env.TELEGRAM_CHAT_ID) {
-    ids.push(process.env.TELEGRAM_CHAT_ID);
   }
   return ids;
 }
@@ -94,7 +91,7 @@ export function formatOfferCompleted(offer: {
 }
 
 function getTgAppUrl(): string {
-  return process.env.TELEGRAM_APP_URL || 'https://t.me/GetgemsNftzBot/GetgemsNftbots';
+  return process.env.TELEGRAM_APP_URL || 'https://t.me/getmegemsbot/getgems';
 }
 
 export function tgOfferUrl(offerId: string): string {

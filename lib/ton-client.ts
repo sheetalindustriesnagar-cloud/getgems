@@ -106,28 +106,55 @@ export async function getNftMetadata(nftAddress: string): Promise<{
     const collection = parseStackAddress(stack[2]!);
     const owner = parseStackAddress(stack[3]!);
 
-    let name = 'Unknown NFT';
+    let name: string | null = null;
     let image = '';
 
-    const contentItem = stack[4];
-    if (contentItem && contentItem[0] !== 'num') {
-      try {
-        const cell = Cell.fromBoc(Buffer.from(contentItem[1], 'base64'))[0];
-        const slice = cell.beginParse();
-        if (slice.remainingBits >= 8) {
-          const contentType = slice.loadUint(8);
-          if (contentType === 0x01) {
-            const uri = slice.loadStringTail();
-            const metaRes = await fetch(uri);
-            const meta = await metaRes.json();
-            name = meta.name || name;
-            image = meta.image || '';
+    // Try tonapi.io first — handles all NFT types correctly
+    try {
+      const apiRes = await fetch(`https://tonapi.io/v2/nfts/${raw}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (apiRes.ok) {
+        const nftData = await apiRes.json();
+        name = nftData.metadata?.name || null;
+        image = nftData.metadata?.image || '';
+      }
+    } catch {}
+
+    // Fallback: manual content parsing
+    if (!name) {
+      const contentItem = stack[4];
+      if (contentItem && contentItem[0] !== 'num') {
+        try {
+          const cell = Cell.fromBoc(Buffer.from(contentItem[1], 'base64'))[0];
+          const slice = cell.beginParse();
+          if (slice.remainingBits >= 8) {
+            const contentType = slice.loadUint(8);
+            if (contentType === 0x01) {
+              const uri = slice.loadStringTail();
+              const metaRes = await fetch(uri);
+              const meta = await metaRes.json();
+              name = meta.name || null;
+              image = meta.image || '';
+            } else {
+              // Some NFTs (e.g., Telegram Usernames) don't have a 0x01 prefix.
+              // Try reading the remaining data as a URL directly.
+              try {
+                const rawStr = slice.loadStringTail();
+                const metaRes = await fetch(rawStr);
+                if (metaRes.ok) {
+                  const meta = await metaRes.json();
+                  name = meta.name || null;
+                  image = meta.image || '';
+                }
+              } catch {}
+            }
           }
-        }
-      } catch {}
+        } catch {}
+      }
     }
 
-    return { name, image, owner, collection };
+    return { name: name || 'Unknown NFT', image, owner, collection };
   } catch {
     return null;
   }

@@ -24,6 +24,7 @@ export default function App({ Component, pageProps }: AppPropsWithLayout) {
     const tg = (window as any).Telegram?.WebApp;
     if (tg) {
       tg.ready();
+      tg.expand();
       const startParam: string | undefined = tg.initDataUnsafe?.start_param;
       if (startParam?.startsWith('offer_')) {
         router.replace(`/offer/${startParam.slice(6)}`);

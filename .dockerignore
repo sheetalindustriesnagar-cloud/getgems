@@ -1,7 +1,12 @@
 node_modules
 .next
 .git
+.gitignore
 *.md
-.env.local
 .env
+.env.local
+.env*.local
 .DS_Store
+UI
+New folder
+public/uploads

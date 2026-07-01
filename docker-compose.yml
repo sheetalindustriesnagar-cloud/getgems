@@ -9,14 +9,23 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
+      # ── Public vars (also baked in at build time via ARG above) ──
       - NEXT_PUBLIC_RECIPIENT_WALLET=${NEXT_PUBLIC_RECIPIENT_WALLET}
       - NEXT_PUBLIC_MANIFEST_URL=${NEXT_PUBLIC_MANIFEST_URL}
+      # ── Supabase ──
       - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
       - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
       - SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
+      # ── Telegram Bot ──
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
       - TELEGRAM_ADMIN_IDS=${TELEGRAM_ADMIN_IDS}
-      - TELEGRAM_LOG_GROUP_IDS=${TELEGRAM_LOG_GROUP_IDS}
+      # TELEGRAM_CHAT_ID accepts comma-separated IDs — bot sends to all
       - TELEGRAM_APP_URL=${TELEGRAM_APP_URL}
+    volumes:
+      # Persist bot-uploaded images across container restarts/rebuilds
+      - uploads_data:/app/public/uploads
     restart: unless-stopped
+
+volumes:
+  uploads_data:

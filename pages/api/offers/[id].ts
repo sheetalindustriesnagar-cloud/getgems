@@ -24,12 +24,21 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       try {
         const metadata = await getNftMetadata(offer.nftContract);
         if (metadata) {
-          nftName = metadata.name;
-          nftImage = metadata.image;
+          // Only override stored name if on-chain gave us a real name
+          if (metadata.name && metadata.name !== 'Unknown NFT') {
+            nftName = metadata.name;
+          }
+          if (metadata.image) {
+            nftImage = metadata.image;
+          }
           currentOwner = metadata.owner;
         }
       } catch (e) {
         console.error('[verify] GET metadata error:', e);
+      }
+      // Fallback: always try direct owner lookup
+      if (!currentOwner) {
+        try { currentOwner = await getNftOwner(offer.nftContract); } catch {}
       }
     }
 

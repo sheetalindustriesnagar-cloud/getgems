@@ -1,161 +1,209 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Offer Page — exact clone of getgems mobile offer screen
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Page shell ─────────────────────────────────────────────────────────── */
 .page {
-  min-height: 100vh;
-  background: var(--background_page);
-  font-family: var(--font-inter);
-  color: var(--foreground_primary);
+  background: #0f1013;
+  min-height: 100dvh;
+  height: 100dvh;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  padding-bottom: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
-.loading {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 400px;
-  color: var(--foreground_tertiary);
-  font-size: 15px;
-}
-
+/* ── Loading / Error ────────────────────────────────────────────────────── */
+.loadingState,
 .errorState {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 400px;
+  min-height: 100vh;
   gap: 16px;
-  color: var(--foreground_tertiary);
+  color: rgba(255, 255, 255, 0.5);
   font-size: 15px;
-  padding: 40px 20px;
-  text-align: center;
+}
+
+.loadingSpinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #3b6cf8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .backHomeBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  border-radius: 12px;
   padding: 12px 24px;
   font-size: 15px;
-  font-weight: 700;
-  border: none;
-  border-radius: var(--radius_buttons_medium, 12px);
-  background: var(--accents_accent);
-  color: #fff;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s;
 }
 
-.backHomeBtn:hover {
-  background: var(--accents_accent_hover);
+/* ── NFT Banner Container ─────────────────────────────────────────────────── */
+.bannerContainer {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
 }
 
-.grid {
-  max-width: var(--max_content_width);
-  margin: 0 auto;
-  padding: 24px var(--spacing_40px);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-}
-
-/* Left column */
-.imageSection {
-  position: sticky;
-  top: calc(var(--navbar_height) + 24px);
+.nftImageSquare {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 1 / 1.05;
+  background: linear-gradient(180deg, #1f2a3a 0%, #151a24 100%);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 
-.imageWrap {
-  border-radius: var(--radius_cards_large, 22px);
-  overflow: hidden;
-  background: var(--background_tint_card);
-  aspect-ratio: 1;
+.bannerActions {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.likeBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.bannerRightIcons {
+  display: flex;
+  gap: 8px;
+}
+
+.bannerIconBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
+  cursor: pointer;
 }
 
-.imageWrap svg {
+.bannerImgLarge {
   width: 100%;
   height: 100%;
-  max-width: 240px;
-  max-height: 240px;
+  object-fit: cover;
 }
 
-.ownerSection {
+.generatedNftContent {
+  flex: 1;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid var(--stroke_separator);
-  border-radius: var(--radius_cards_small, 16px);
-}
-
-.ownerAvatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  overflow: hidden;
-  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: transparent;
+  gap: 12px;
+}
+
+.tgLogoBig {
+  width: 140px;
+  height: 140px;
   flex-shrink: 0;
 }
 
-.ownerAvatar svg {
-  width: 100%;
-  height: 100%;
+/* Username badge — dark maroon pill */
+.usernameBadge {
+  background: #8a3131;
+  border-radius: 20px;
+  padding: 8px 24px;
+  text-align: center;
+  display: inline-block;
+  min-width: 160px;
 }
 
-.ownerInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.usernameText {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0px;
 }
 
-.ownerLabel {
-  font-size: 12px;
-  color: var(--foreground_tertiary);
-  line-height: 1;
+.domainText {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.4);
+  margin: 0;
+  font-weight: 700;
 }
 
-.ownerName {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.2;
+/* ── NFT Info ───────────────────────────────────────────────────────────── */
+.nftInfo {
+  padding: 18px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-/* Right column */
-.infoSection {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.breadcrumb {
+.nftTitleRow {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
-.nftName {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.1;
+.nftTitle {
+  font-size: 22px;
+  font-weight: 700;
   margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.notForSaleBadge {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 4px 10px;
+  white-space: nowrap;
 }
 
 .collectionRow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
+  margin-bottom: 18px;
+  cursor: pointer;
 }
 
-.collectionAvatar {
-  width: 28px;
-  height: 28px;
+.collectionAvatarWrap {
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   overflow: hidden;
+  background: #229ED9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -163,116 +211,81 @@
 }
 
 .collectionName {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.actionRow {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.putOnSaleBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #3b6cf8;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--accents_accent);
-}
-
-/* Status badge */
-.statusBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  width: fit-content;
-}
-
-.statusDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  display: inline-block;
-}
-
-.statusPending {
-  background: rgba(255, 168, 0, 0.15);
-  color: var(--dynamic_orange);
-}
-
-.statusCompleted {
-  background: rgba(75, 179, 51, 0.15);
-  color: var(--dynamic_green);
-}
-
-/* Price card */
-.priceCard {
-  background: var(--background_tint_card);
-  border-radius: var(--radius_cards_small, 16px);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.priceLabel {
-  font-size: 12px;
-  color: var(--foreground_tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-weight: 600;
-}
-
-.priceValue {
-  font-size: 28px;
-  font-weight: 800;
-}
-
-.offerUsd {
-  font-size: 13px;
-  color: var(--foreground_tertiary);
-  margin-bottom: 4px;
-}
-
-.acceptBtn {
-  padding: 14px;
-  font-size: 16px;
-  font-weight: 700;
-  border: none;
-  border-radius: var(--radius_buttons_medium, 12px);
-  background: var(--accents_accent);
-  color: #fff;
-  text-align: center;
   cursor: pointer;
-  transition: background 0.15s;
-  margin-top: 8px;
 }
 
-.acceptBtn:hover {
-  background: var(--accents_accent_hover);
+.transferBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #2a2d3a;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.acceptBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.changeBgRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
 }
 
-.errorMsg {
-  color: var(--accents_destructive);
-  font-size: 14px;
+.changeBgBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14.5px;
   font-weight: 500;
-  padding: 12px;
-  background: rgba(255, 92, 92, 0.1);
-  border-radius: var(--radius_buttons_small, 12px);
+  cursor: pointer;
+  padding: 0;
 }
 
-/* Tabs */
+/* ── Tabs ───────────────────────────────────────────────────────────────── */
 .tabsOuter {
-  border-bottom: 1px solid var(--stroke_separator);
-  margin-top: 4px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
 }
 
 .tabs {
   display: flex;
   overflow-x: auto;
-  gap: 0;
   scrollbar-width: none;
-  -ms-overflow-style: none;
+  padding: 0 16px;
+  gap: 24px;
 }
 
 .tabs::-webkit-scrollbar {
@@ -280,160 +293,350 @@
 }
 
 .tab {
-  padding: 12px 16px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--foreground_tertiary);
+  color: rgba(255, 255, 255, 0.4);
   white-space: nowrap;
+  padding: 14px 0 16px;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
-  background: none;
-  border-top: none;
-  border-left: none;
-  border-right: none;
-}
-
-.tab:hover {
-  color: var(--foreground_secondary);
+  position: relative;
+  margin-bottom: -2px;
+  z-index: 1;
+  transition: color 0.2s;
 }
 
 .tabActive {
-  color: var(--foreground_primary);
-  border-bottom-color: var(--accents_accent);
+  color: #fff;
+  font-weight: 700;
+  border-bottom: 2px solid #fff;
 }
 
-.tabPanel {
-  padding: 20px 0;
-  min-height: 200px;
-}
-
-/* Details */
-.details {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.detailRow {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--stroke_image_border);
-  font-size: 14px;
-}
-
-.detailLabel {
-  color: var(--foreground_tertiary);
-}
-
-.detailValue {
-  font-weight: 500;
-}
-
-/* Offer card (offers tab) */
-.offerContent {
+/* ── Offers list ────────────────────────────────────────────────────────── */
+.offersList {
   padding: 0;
 }
 
-.offerCard {
-  border: 1px solid var(--stroke_separator);
-  border-radius: 16px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  transition: border-color 0.15s;
+.completedBanner {
+  padding: 12px 16px;
+  background: rgba(0, 200, 100, 0.1);
+  color: #00c864;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
 }
 
-.offerCard:hover {
-  border-color: var(--foreground_tertiary);
-}
-
-.offerCardTop {
+.offerRow {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.offerBuyerAvatar {
+.offerAvatar {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6C5CE7, #A29BFE);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
-.offerPrice {
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.offerUsdSmall {
-  font-size: 13px;
-  color: var(--foreground_tertiary);
-}
-
 .offerMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 13px;
+  flex: 1;
+  min-width: 0;
 }
 
-.offerMetaItem {
+.offerAmountRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.offerAmount {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.offerUsd {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.offerWallet {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.offerType {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  margin-top: 2px;
+}
+
+.showOfferBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.showOfferBtn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.emptyTab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+}
+
+.emptyTabText {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 15px;
+}
+
+/* ── Scroll Spacer ──────────────────────────────────────────────────────── */
+.scrollSpacer {
+  height: 100vh;
+}
+
+/* ── Modal Overlay ──────────────────────────────────────────────────────── */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* ── Modal Sheet ────────────────────────────────────────────────────────── */
+.modalSheet {
+  width: 100%;
+  background: #1c1d24;
+  border-radius: 24px 24px 0 0;
+  padding: 12px 20px 40px;
+  animation: slideUp 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.modalHandle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 0 auto 18px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modalTitle {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.modalCloseBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* NFT card inside modal */
+.modalNftCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 22px;
+}
+
+.modalNftImgWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #7a1f1f;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalNftImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modalNftImgFallback {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+}
+
+.modalNftName {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.modalNftCollection {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 2px;
+}
+
+/* Fee breakdown table */
+.feeTable {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.offerMetaLabel {
-  color: var(--foreground_tertiary);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+.feeRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.offerMetaValue {
+.feeLabel {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.feeAddr {
+  color: #4a9eff;
+  font-size: 13px;
+}
+
+.feeInfo {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 13px;
+  cursor: help;
+}
+
+.feeValue {
+  font-size: 14px;
   font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 16px;
-  }
+/* You Receive row */
+.receiveRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
 
-  .imageSection {
-    position: static;
-  }
+.receiveLabel {
+  font-size: 18px;
+  font-weight: 700;
+}
 
-  .imageWrap {
-    border-radius: var(--radius_cards_medium, 22px);
-    padding: 24px;
-  }
+.receiveValue {
+  font-size: 18px;
+  font-weight: 700;
+}
 
-  .nftName {
-    font-size: 26px;
-  }
+/* Error */
+.errorMsg {
+  background: rgba(255, 80, 80, 0.12);
+  border: 1px solid rgba(255, 80, 80, 0.25);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #ff6b6b;
+  margin-bottom: 16px;
+}
 
-  .priceValue {
-    font-size: 24px;
-  }
+/* Modal action buttons */
+.modalActions {
+  display: flex;
+  gap: 10px;
+}
 
-  .breadcrumb {
-    font-size: 13px;
-  }
+.acceptBtn {
+  flex: 1;
+  background: #3b6cf8;
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
 
-  .tab {
-    padding: 10px 14px;
-    font-size: 13px;
-  }
+.acceptBtn:hover:not(:disabled) {
+  background: #2d58d6;
+}
+
+.acceptBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cartIconBtn {
+  width: 54px;
+  height: 54px;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
 }

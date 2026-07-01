@@ -13,7 +13,7 @@ export default function TGPage() {
         <p>Open Getgems directly in Telegram via our Mini App.</p>
         <p style={{ marginTop: 16 }}>
           <a
-            href="tg://resolve?domain=GetgemsNftzBot&appname=GetgemsNftbots"
+            href="tg://resolve?domain=getmegemsbot&appname=getgems"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -34,7 +34,7 @@ export default function TGPage() {
         </p>
         <p style={{ marginTop: 16, fontSize: 14, color: 'var(--foreground_secondary)' }}>
           If the app doesn&apos;t open automatically,{' '}
-          <a href="https://t.me/GetgemsNftzBot/GetgemsNftbots" style={{ color: '#3069ff' }}>open via browser</a>
+          <a href="https://t.me/getmegemsbot/getgems" style={{ color: '#3069ff' }}>open via browser</a>
           {' '}instead.
         </p>
       </div>

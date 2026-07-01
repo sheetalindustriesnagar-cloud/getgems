@@ -5,7 +5,7 @@ import styles from './Footer.module.css';
 
 export function Footer() {
   const router = useRouter();
-  if (router.pathname === '/cart' || router.pathname === '/offer') return null;
+  if (router.pathname === '/cart' || router.pathname.startsWith('/offer')) return null;
 
   return (
     <footer className={styles.footer}>

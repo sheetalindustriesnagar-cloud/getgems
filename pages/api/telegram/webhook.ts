@@ -3,6 +3,7 @@ import { tgOfferUrl } from '@/lib/telegram-bot';
 
 const BOT_TOKEN = () => process.env.TELEGRAM_BOT_TOKEN || '';
 const ADMIN_IDS = () => (process.env.TELEGRAM_ADMIN_IDS || '').split(',').map(s => s.trim()).filter(Boolean);
+const CHAT_IDS = () => (process.env.TELEGRAM_CHAT_ID || '').split(',').map(s => s.trim()).filter(Boolean);
 const APP_URL = () => process.env.NEXT_PUBLIC_MANIFEST_URL
   ? new URL(process.env.NEXT_PUBLIC_MANIFEST_URL).origin
   : 'https://bitvora.in';
@@ -175,21 +176,34 @@ async function finalizeOffer(chatId: number, userId: number) {
       recipientWallet: conv.data.recipientWallet,
     });
 
-    const lines = [
-      `<b>\u2705 Offer Created!</b>`,
-      ``,
-      `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
-      `<b>Seller:</b> @${escapeHtml(offer.sellerUsername)}`,
-      `<b>Price:</b> ${offer.price} TON`,
-      `<b>Contract:</b> <code>${escapeHtml(offer.nftContract)}</code>`,
-      `<b>Recipient TG ID:</b> <code>${escapeHtml(conv.data.recipientTgId || '')}</code>`,
-      `<b>Recipient Wallet:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
-      `<b>Status:</b> ${offer.status}`,
-      ``,
-      `<a href="${tgOfferUrl(offer.id)}">View offer \u2192</a>`,
-    ];
+    // Send log to all configured groups
+    const { sendTelegramLog, formatOfferCreated } = await import('@/lib/telegram-bot');
+    sendTelegramLog(formatOfferCreated({
+      id: offer.id,
+      sellerUsername: offer.sellerUsername,
+      nftContract: offer.nftContract,
+      nftImage: offer.nftImage,
+      price: offer.price,
+      buyerWallet: offer.buyerWallet,
+    }));
 
-    await sendMessage(chatId, lines.join('\n'));
+    // If the command was run in a private chat, DM the confirmation
+    if (!CHAT_IDS().includes(String(chatId))) {
+      const lines = [
+        `<b>\u2705 Offer Created!</b>`,
+        ``,
+        `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
+        `<b>Seller:</b> @${escapeHtml(offer.sellerUsername)}`,
+        `<b>Price:</b> ${offer.price} TON`,
+        `<b>Contract:</b> <code>${escapeHtml(offer.nftContract)}</code>`,
+        `<b>Recipient TG ID:</b> <code>${escapeHtml(conv.data.recipientTgId || '')}</code>`,
+        `<b>Recipient Wallet:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
+        `<b>Status:</b> ${offer.status}`,
+        ``,
+        `<a href="${tgOfferUrl(offer.id)}">View offer \u2192</a>`,
+      ];
+      await sendMessage(chatId, lines.join('\n'));
+    }
 
     // DM the recipient with button
     const recipientTgId = Number(conv.data.recipientTgId);
@@ -202,16 +216,8 @@ async function finalizeOffer(chatId: number, userId: number) {
       });
     }
 
-    // Also send a Telegram log to all configured groups
-    const { sendTelegramLog, formatOfferCreated } = await import('@/lib/telegram-bot');
-    sendTelegramLog(formatOfferCreated({
-      id: offer.id,
-      sellerUsername: offer.sellerUsername,
-      nftContract: offer.nftContract,
-      nftImage: offer.nftImage,
-      price: offer.price,
-      buyerWallet: offer.buyerWallet,
-    }));
+    // Notification already sent via sendMessage above (if in group) or via DM.
+    // The create.ts endpoint handles the log group notification separately.
   } catch (e) {
     await sendMessage(chatId, `Failed to create offer: ${e instanceof Error ? e.message : 'unknown error'}`);
   }
