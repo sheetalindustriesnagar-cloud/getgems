@@ -21,6 +21,20 @@ const START_TEXT = `This is the Getgems bot \u2013 it lets you trade NFTs direct
 
 const PING_TEXT = 'pong';
 
+// ── Deduplication ──
+const recentUpdates = new Set<number>();
+const DEDUP_MAX = 500;
+
+function isDuplicate(updateId: number): boolean {
+  if (recentUpdates.has(updateId)) return true;
+  recentUpdates.add(updateId);
+  if (recentUpdates.size > DEDUP_MAX) {
+    const first = recentUpdates.values().next().value;
+    if (first !== undefined) recentUpdates.delete(first);
+  }
+  return false;
+}
+
 // ── Conversation state ──
 type ConvState = 'idle' | 'awaiting_type' | 'awaiting_username' | 'awaiting_contract' | 'awaiting_price' | 'awaiting_recipient' | 'awaiting_wallet';
 
@@ -260,6 +274,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     try {
       const update = req.body;
+      // Deduplicate — Telegram sometimes sends the same update twice
+      if (update?.update_id && isDuplicate(update.update_id)) return;
+
       const msg = update?.message;
       const text = msg?.text || '';
       const chatId = msg?.chat?.id;
