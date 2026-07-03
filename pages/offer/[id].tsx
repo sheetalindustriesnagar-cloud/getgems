@@ -11,10 +11,10 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import styles from '@/styles/OfferPage.module.css';
 import type { NextPageWithLayout } from '../_app';
 
-/* ─── Telegram logo PNG (works in Telegram Mini App WebView) ───────── */
+/* ─── Telegram logo (local PNG — works in Telegram Mini App WebView) ── */
 const TgLogo = () => (
   <img
-    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/240px-Telegram_logo.svg.png"
+    src="/tg-logo.png"
     alt="Telegram"
     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
   />
@@ -250,7 +250,7 @@ const OfferPage: NextPageWithLayout = function OfferPage() {
             ) : (
               <div className={styles.generatedNftContent}>
                 <img
-                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/240px-Telegram_logo.svg.png"
+                  src="/tg-logo.png"
                   alt="Telegram"
                   className={styles.tgLogoBig}
                 />
