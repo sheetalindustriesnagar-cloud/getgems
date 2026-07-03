@@ -11,17 +11,13 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import styles from '@/styles/OfferPage.module.css';
 import type { NextPageWithLayout } from '../_app';
 
-/* ─── Telegram logo (exact proportions from screenshot) ──────────────── */
+/* ─── Telegram logo PNG (works in Telegram Mini App WebView) ───────── */
 const TgLogo = () => (
-  <svg width="100%" height="100%" viewBox="0 0 240 240" fill="none" preserveAspectRatio="xMidYMid meet">
-    <defs>
-      <linearGradient id="tgG" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse">
-        <stop stopColor="#2AABEE"/><stop offset="1" stopColor="#229ED9"/>
-      </linearGradient>
-    </defs>
-    <circle cx="120" cy="120" r="120" fill="url(#tgG)"/>
-    <path d="M54 118l46 16 66-43-51 47 3 29 17-21 34 25 21-82-136 53z" fill="#fff"/>
-  </svg>
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/240px-Telegram_logo.svg.png"
+    alt="Telegram"
+    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+  />
 );
 
 const nunito = Nunito({ subsets: ['latin'], weight: ['700'] });
@@ -253,16 +249,11 @@ const OfferPage: NextPageWithLayout = function OfferPage() {
               <img src={offer.nftImage} alt={username} className={styles.bannerImgLarge} />
             ) : (
               <div className={styles.generatedNftContent}>
-                <svg className={styles.tgLogoBig} viewBox="0 0 240 240" fill="none">
-                  <defs>
-                    <linearGradient id="tgG" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#2AABEE"/><stop offset="1" stopColor="#229ED9"/>
-                    </linearGradient>
-                  </defs>
-                  <circle cx="120" cy="120" r="120" fill="url(#tgG)"/>
-                  <path d="M91 163l-3-27 72-63-80 54 11 36z" fill="#fff"/>
-                  <path d="M112 144l27 19-9-45-18 26z" fill="#fff"/>
-                </svg>
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/240px-Telegram_logo.svg.png"
+                  alt="Telegram"
+                  className={styles.tgLogoBig}
+                />
                 {/* Username badge */}
                 <div className={styles.usernameBadge}>
                   <span className={`${styles.usernameText} ${nunito.className}`}>{username}</span>

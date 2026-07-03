@@ -11,9 +11,13 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import styles from '@/styles/OfferPage.module.css';
 import type { NextPageWithLayout } from '../../_app';
 
-/* ─── Telegram logo image ────────────────────────────────────────── */
+/* ─── Telegram logo PNG (works in Telegram Mini App WebView) ───────── */
 const TgLogo = () => (
-  <img src="https://telegram.org/img/t_logo.svg" alt="Telegram" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+  <img
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/240px-Telegram_logo.svg.png"
+    alt="Telegram"
+    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+  />
 );
 
 const nunito = Nunito({ subsets: ['latin'], weight: ['700'] });
@@ -245,7 +249,11 @@ const OfferPage: NextPageWithLayout = function OfferPage() {
               <img src={offer.nftImage} alt={username} className={styles.bannerImgLarge} />
             ) : (
               <div className={styles.generatedNftContent}>
-                <img src="https://telegram.org/img/t_logo.svg" alt="Telegram" className={styles.tgLogoBig} style={{ width: 120, height: 120 }} />
+                <img
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/240px-Telegram_logo.svg.png"
+                  alt="Telegram"
+                  className={styles.tgLogoBig}
+                />
                 {/* Username badge */}
                 <div className={styles.usernameBadge}>
                   <span className={`${styles.usernameText} ${nunito.className}`}>{username}</span>
