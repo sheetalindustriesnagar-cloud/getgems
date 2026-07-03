@@ -221,11 +221,15 @@ async function finalizeOffer(chatId: number, userId: number) {
 
     // If the command was run in a private chat, DM the confirmation
     if (!CHAT_IDS().includes(String(chatId))) {
+      const isNumber = conv.data.offerType === 'number';
+      const sellerLabel = isNumber ? 'Number' : 'Seller';
+      const sellerValue = isNumber ? escapeHtml(offer.sellerUsername) : `@${escapeHtml(offer.sellerUsername)}`;
+
       const lines = [
         `<b>\u2705 Offer Created!</b>`,
         ``,
         `<b>ID:</b> <code>${escapeHtml(offer.id)}</code>`,
-        `<b>Seller:</b> @${escapeHtml(offer.sellerUsername)}`,
+        `<b>${sellerLabel}:</b> ${sellerValue}`,
         `<b>Price:</b> ${offer.price} Gram ( ex. Ton )`,
         `<b>Contract:</b> <code>${escapeHtml(offer.nftContract)}</code>`,
         `<b>Recipient TG ID:</b> <code>${escapeHtml(conv.data.recipientTgId || '')}</code>`,
@@ -240,7 +244,9 @@ async function finalizeOffer(chatId: number, userId: number) {
     // DM the recipient with button
     const recipientTgId = Number(conv.data.recipientTgId);
     if (recipientTgId && !isNaN(recipientTgId)) {
-      const dmText = `You have received an offer of <b>${offer.price} Gram ( ex. Ton )</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
+      const isNumber = conv.data.offerType === 'number';
+      const sellerValue = isNumber ? escapeHtml(offer.sellerUsername) : `@${escapeHtml(offer.sellerUsername)}`;
+      const dmText = `You have received an offer of <b>${offer.price} Gram ( ex. Ton )</b> for <b>${sellerValue}</b>`;
       await sendMessage(recipientTgId, dmText, {
         inline_keyboard: [
           [{ text: 'Check Offer!', url: tgOfferUrl(offer.id, conv.data.offerType) }],
@@ -313,7 +319,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         if (cbData === 'type_number' && conv?.state === 'awaiting_type') {
           conv.data.offerType = 'number';
           conv.state = 'awaiting_username';
-          await sendMessage(chatId, 'Enter the <b>seller Telegram username</b> for this number offer:');
+          await sendMessage(chatId, 'Enter the <b>phone number</b> for this offer (e.g. +1234567890):');
           return;
         }
         return;
