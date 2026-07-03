@@ -307,13 +307,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         if (cbData === 'type_username' && conv?.state === 'awaiting_type') {
           conv.data.offerType = 'username';
           conv.state = 'awaiting_username';
-          await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
+          await sendMessage(chatId, 'Enter the <b>seller Telegram username</b> for this offer:');
           return;
         }
         if (cbData === 'type_number' && conv?.state === 'awaiting_type') {
           conv.data.offerType = 'number';
           conv.state = 'awaiting_username';
-          await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
+          await sendMessage(chatId, 'Enter the <b>seller Telegram username</b> for this number offer:');
           return;
         }
         return;
