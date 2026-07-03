@@ -23,14 +23,26 @@ const PING_TEXT = 'pong';
 
 // ── Deduplication ──
 const recentUpdates = new Set<number>();
+const recentMessages = new Set<string>();
 const DEDUP_MAX = 500;
 
-function isDuplicate(updateId: number): boolean {
+function isDuplicateUpdate(updateId: number): boolean {
   if (recentUpdates.has(updateId)) return true;
   recentUpdates.add(updateId);
   if (recentUpdates.size > DEDUP_MAX) {
     const first = recentUpdates.values().next().value;
     if (first !== undefined) recentUpdates.delete(first);
+  }
+  return false;
+}
+
+function isDuplicateMessage(chatId: number, messageId: number): boolean {
+  const key = `${chatId}:${messageId}`;
+  if (recentMessages.has(key)) return true;
+  recentMessages.add(key);
+  if (recentMessages.size > DEDUP_MAX) {
+    const first = recentMessages.values().next().value;
+    if (first !== undefined) recentMessages.delete(first);
   }
   return false;
 }
@@ -267,8 +279,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     try {
       const update = req.body;
-      // Deduplicate — Telegram sometimes sends the same update twice
-      if (update?.update_id && isDuplicate(update.update_id)) return;
 
       const msg = update?.message;
       const cb = update?.callback_query;
@@ -277,6 +287,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const userId = msg?.from?.id || cb?.from?.id;
 
       if (!chatId || !userId) return;
+
+      // Deduplicate — Telegram sometimes sends the same update twice
+      if (update?.update_id && isDuplicateUpdate(update.update_id)) return;
+      if (msg?.message_id && isDuplicateMessage(chatId, msg.message_id)) return;
 
       // ── Callback query (inline keyboard button) ──
       if (cb) {
@@ -319,6 +333,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     // ── /ping ──
     if (command === '/ping') {
+      console.log('[webhook] /ping update_id=' + update?.update_id + ' from ' + chatId);
       await sendMessage(chatId, PING_TEXT);
       return;
     }
