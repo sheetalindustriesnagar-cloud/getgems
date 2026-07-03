@@ -8,8 +8,11 @@ export default function TgRedirect() {
   useEffect(() => {
     const tg = (window as any).Telegram?.WebApp;
     if (tg) {
-      const path = startapp?.toString().startsWith('offer_')
-        ? `/offer/${startapp.toString().slice(6)}`
+      const sp = startapp?.toString() || '';
+      const path = sp.startsWith('number_offer_')
+        ? `/offer/number/${sp.slice(13)}`
+        : sp.startsWith('offer_')
+        ? `/offer/${sp.slice(6)}`
         : '/';
       router.replace(path);
       return;

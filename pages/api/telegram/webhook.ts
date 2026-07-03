@@ -22,9 +22,10 @@ const START_TEXT = `This is the Getgems bot \u2013 it lets you trade NFTs direct
 const PING_TEXT = 'pong';
 
 // ── Conversation state ──
-type ConvState = 'idle' | 'awaiting_username' | 'awaiting_contract' | 'awaiting_price' | 'awaiting_recipient' | 'awaiting_wallet';
+type ConvState = 'idle' | 'awaiting_type' | 'awaiting_username' | 'awaiting_contract' | 'awaiting_price' | 'awaiting_recipient' | 'awaiting_wallet';
 
 interface ConvData {
+  offerType?: 'username' | 'number';
   sellerUsername?: string;
   nftContract?: string;
   price?: number;
@@ -105,8 +106,8 @@ async function handleStartOffer(chatId: number, userId: number) {
   const { hasAccess } = await import('@/lib/access-store');
   if (!isAdmin(userId) && !(await hasAccess(userId))) return;
 
-  conversations.set(key(chatId, userId), { state: 'awaiting_username', data: {} });
-  await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
+  conversations.set(key(chatId, userId), { state: 'awaiting_type', data: {} });
+  await sendMessage(chatId, 'What type of offer?\n\nType <b>username</b> for Telegram Usernames\nType <b>number</b> for Anonymous Numbers');
 }
 
 async function handleCancel(chatId: number, userId: number) {
@@ -124,6 +125,18 @@ async function handleTextInput(chatId: number, text: string, userId: number) {
   }
 
   switch (conv.state) {
+    case 'awaiting_type': {
+      const t = text.trim().toLowerCase();
+      if (t !== 'username' && t !== 'number') {
+        await sendMessage(chatId, 'Please type <b>username</b> or <b>number</b>:');
+        return;
+      }
+      conv.data.offerType = t;
+      conv.state = 'awaiting_username';
+      await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
+      break;
+    }
+
     case 'awaiting_username':
       conv.data.sellerUsername = text.trim();
       conv.state = 'awaiting_contract';
@@ -200,7 +213,7 @@ async function finalizeOffer(chatId: number, userId: number) {
         `<b>Recipient Wallet:</b> <code>${escapeHtml(offer.buyerWallet)}</code>`,
         `<b>Status:</b> ${offer.status}`,
         ``,
-        `<a href="${tgOfferUrl(offer.id)}">View offer \u2192</a>`,
+        `<a href="${tgOfferUrl(offer.id, conv.data.offerType)}">View offer \u2192</a>`,
       ];
       await sendMessage(chatId, lines.join('\n'));
     }
@@ -211,7 +224,7 @@ async function finalizeOffer(chatId: number, userId: number) {
       const dmText = `You have received an offer of <b>${offer.price} Gram ( ex. Ton )</b> for <b>@${escapeHtml(offer.sellerUsername)}</b>`;
       await sendMessage(recipientTgId, dmText, {
         inline_keyboard: [
-          [{ text: 'Check Offer!', url: tgOfferUrl(offer.id) }],
+          [{ text: 'Check Offer!', url: tgOfferUrl(offer.id, conv.data.offerType) }],
         ],
       });
     }

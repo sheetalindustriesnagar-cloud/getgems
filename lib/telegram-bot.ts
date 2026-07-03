@@ -94,6 +94,7 @@ function getTgAppUrl(): string {
   return process.env.TELEGRAM_APP_URL || 'https://t.me/getmegemsbot/getgems';
 }
 
-export function tgOfferUrl(offerId: string): string {
-  return `${getTgAppUrl()}?startapp=offer_${offerId}`;
+export function tgOfferUrl(offerId: string, type?: string): string {
+  const prefix = type === 'number' ? 'number_offer_' : 'offer_';
+  return `${getTgAppUrl()}?startapp=${prefix}${offerId}`;
 }
