@@ -11,12 +11,16 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import styles from '@/styles/OfferPage.module.css';
 import type { NextPageWithLayout } from '../../_app';
 
-/* ─── Phone icon for Anonymous Numbers ──────────────────────────────── */
+/* ─── Telegram logo (exact proportions from screenshot) ──────────────── */
 const TgLogo = () => (
-  <svg width="100%" height="100%" viewBox="0 0 48 48" fill="none" preserveAspectRatio="xMidYMid meet">
-    <rect width="48" height="48" rx="12" fill="#2AABEE"/>
-    <path d="M32 18c0 2-1.5 4-3 5.5S26 26 24 26s-3.5-1.5-5-3-3-3.5-3-5.5a8 8 0 1116 0z" fill="#fff" opacity="0.9"/>
-    <path d="M16 28h16v2a4 4 0 01-4 4H20a4 4 0 01-4-4v-2z" fill="#fff" opacity="0.7"/>
+  <svg width="100%" height="100%" viewBox="0 0 240 240" fill="none" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <linearGradient id="tgG" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse">
+        <stop stopColor="#2AABEE"/><stop offset="1" stopColor="#229ED9"/>
+      </linearGradient>
+    </defs>
+    <circle cx="120" cy="120" r="120" fill="url(#tgG)"/>
+    <path d="M54 118l46 16 66-43-51 47 3 29 17-21 34 25 21-82-136 53z" fill="#fff"/>
   </svg>
 );
 
@@ -249,12 +253,17 @@ const OfferPage: NextPageWithLayout = function OfferPage() {
               <img src={offer.nftImage} alt={username} className={styles.bannerImgLarge} />
             ) : (
               <div className={styles.generatedNftContent}>
-                <svg className={styles.tgLogoBig} viewBox="0 0 48 48" fill="none">
-                  <rect width="48" height="48" rx="12" fill="#2AABEE"/>
-                  <path d="M32 18c0 2-1.5 4-3 5.5S26 26 24 26s-3.5-1.5-5-3-3-3.5-3-5.5a8 8 0 1116 0z" fill="#fff" opacity="0.9"/>
-                  <path d="M16 28h16v2a4 4 0 01-4 4H20a4 4 0 01-4-4v-2z" fill="#fff" opacity="0.7"/>
+                <svg className={styles.tgLogoBig} viewBox="0 0 240 240" fill="none">
+                  <defs>
+                    <linearGradient id="tgG" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#2AABEE"/><stop offset="1" stopColor="#229ED9"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="120" cy="120" r="120" fill="url(#tgG)"/>
+                  <path d="M91 163l-3-27 72-63-80 54 11 36z" fill="#fff"/>
+                  <path d="M112 144l27 19-9-45-18 26z" fill="#fff"/>
                 </svg>
-                {/* Number badge */}
+                {/* Username badge */}
                 <div className={styles.usernameBadge}>
                   <span className={`${styles.usernameText} ${nunito.className}`}>{username}</span>
                 </div>
