@@ -14,7 +14,7 @@ import type { NextPageWithLayout } from '../../_app';
 /* ─── Telegram logo (local PNG — works in Telegram Mini App WebView) ── */
 const TgLogo = () => (
   <img
-    src="/tg-logo.png"
+    src="/tg-logo.jpg"
     alt="Telegram"
     style={{ width: '100%', height: '100%', objectFit: 'contain' }}
   />
@@ -250,7 +250,7 @@ const OfferPage: NextPageWithLayout = function OfferPage() {
             ) : (
               <div className={styles.generatedNftContent}>
                 <img
-                  src="/tg-logo.png"
+                  src="/tg-logo.jpg"
                   alt="Telegram"
                   className={styles.tgLogoBig}
                 />
