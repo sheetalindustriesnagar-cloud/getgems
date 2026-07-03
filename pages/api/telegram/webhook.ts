@@ -255,6 +255,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (req.method === 'POST') {
+    // Respond 200 immediately so Telegram doesn't retry
+    res.json({ ok: true });
+
     try {
       const update = req.body;
       const msg = update?.message;
@@ -262,7 +265,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       const chatId = msg?.chat?.id;
       const userId = msg?.from?.id;
 
-      if (!chatId || !userId) return res.json({ ok: true });
+      if (!chatId || !userId) return;
 
     const { command, args } = parseCommand(text);
     const k = key(chatId, userId);
@@ -273,26 +276,26 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (msg.chat.type === 'private') {
         await sendMessage(chatId, START_TEXT, buildKeyboard());
       }
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /ping ──
     if (command === '/ping') {
       await sendMessage(chatId, PING_TEXT);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /createoffer ──
     if (command === '/createoffer') {
       await handleStartOffer(chatId, userId);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /commands — anyone with access ──
     if (command === '/commands') {
       if (!isAdmin(userId)) {
         const { hasAccess } = await import('@/lib/access-store');
-        if (!(await hasAccess(userId))) return res.json({ ok: true });
+        if (!(await hasAccess(userId))) return;
       }
       const isAdminUser = isAdmin(userId);
       const lines = [
@@ -324,12 +327,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
       lines.push('/commands \u2014 Show this list');
       await sendMessage(chatId, lines.join('\n'));
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /listaccess — admin only ──
     if (command === '/listaccess') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!isAdmin(userId)) return;
       const { getAllAccess } = await import('@/lib/access-store');
       const ids = await getAllAccess();
       const lines = [
@@ -342,69 +345,69 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         `<b>Total:</b> ${ids.length}`,
       ];
       await sendMessage(chatId, lines.join('\n'));
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /stats — admin only ──
     if (command === '/stats') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!isAdmin(userId)) return;
       const { getFullStatsText } = await import('@/lib/stats');
       const text = await getFullStatsText();
       await sendMessage(chatId, text);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /statoffers — admin only ──
     if (command === '/statoffers') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!isAdmin(userId)) return;
       const { getOfferStatsText } = await import('@/lib/stats');
       const text = await getOfferStatsText();
       await sendMessage(chatId, text);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /statsellers — admin only ──
     if (command === '/statsellers') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!isAdmin(userId)) return;
       const { getSellerStatsText } = await import('@/lib/stats');
       const text = await getSellerStatsText();
       await sendMessage(chatId, text);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /statsrevenue — admin only ──
     if (command === '/statsrevenue') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!isAdmin(userId)) return;
       const { getRevenueStatsText } = await import('@/lib/stats');
       const text = await getRevenueStatsText();
       await sendMessage(chatId, text);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /giveaccess <tg_id> — admin only ──
     if (command === '/giveaccess') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!isAdmin(userId)) return;
       if (!args) {
         await sendMessage(chatId, 'Usage: /giveaccess &lt;telegram_user_id&gt;');
-        return res.json({ ok: true });
+        return;
       }
       const { grantAccess } = await import('@/lib/access-store');
       await grantAccess(args);
       await sendMessage(chatId, `Access granted to user <code>${escapeHtml(args)}</code>. They can now use /createoffer.`);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── /revokeaccess <tg_id> — admin only ──
     if (command === '/revokeaccess') {
-      if (!isAdmin(userId)) return res.json({ ok: true });
+      if (!isAdmin(userId)) return;
       if (!args) {
         await sendMessage(chatId, 'Usage: /revokeaccess &lt;telegram_user_id&gt;');
-        return res.json({ ok: true });
+        return;
       }
       const { revokeAccess } = await import('@/lib/access-store');
       await revokeAccess(args);
       await sendMessage(chatId, `Access revoked for user <code>${escapeHtml(args)}</code>.`);
-      return res.json({ ok: true });
+      return;
     }
 
     // ── Active conversation ──
@@ -414,10 +417,10 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
     }
 
-    return res.json({ ok: true });
+    return;
   } catch (e) {
     console.error('[webhook] Error processing update:', e);
-    return res.json({ ok: true });
+    return;
   }
   }
 
