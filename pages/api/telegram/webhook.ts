@@ -121,7 +121,12 @@ async function handleStartOffer(chatId: number, userId: number) {
   if (!isAdmin(userId) && !(await hasAccess(userId))) return;
 
   conversations.set(key(chatId, userId), { state: 'awaiting_type', data: {} });
-  await sendMessage(chatId, 'What type of offer?\n\nType <b>username</b> for Telegram Usernames\nType <b>number</b> for Anonymous Numbers');
+  await sendMessage(chatId, 'What type of offer?', {
+    inline_keyboard: [
+      [{ text: 'Telegram Username', callback_data: 'type_username' }],
+      [{ text: 'Anonymous Number', callback_data: 'type_number' }],
+    ],
+  });
 }
 
 async function handleCancel(chatId: number, userId: number) {
@@ -139,18 +144,6 @@ async function handleTextInput(chatId: number, text: string, userId: number) {
   }
 
   switch (conv.state) {
-    case 'awaiting_type': {
-      const t = text.trim().toLowerCase();
-      if (t !== 'username' && t !== 'number') {
-        await sendMessage(chatId, 'Please type <b>username</b> or <b>number</b>:');
-        return;
-      }
-      conv.data.offerType = t;
-      conv.state = 'awaiting_username';
-      await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
-      break;
-    }
-
     case 'awaiting_username':
       conv.data.sellerUsername = text.trim();
       conv.state = 'awaiting_contract';
@@ -278,11 +271,39 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       if (update?.update_id && isDuplicate(update.update_id)) return;
 
       const msg = update?.message;
+      const cb = update?.callback_query;
       const text = msg?.text || '';
-      const chatId = msg?.chat?.id;
-      const userId = msg?.from?.id;
+      const chatId = msg?.chat?.id || cb?.message?.chat?.id;
+      const userId = msg?.from?.id || cb?.from?.id;
 
       if (!chatId || !userId) return;
+
+      // ── Callback query (inline keyboard button) ──
+      if (cb) {
+        const cbData = cb.data || '';
+        await fetch(`https://api.telegram.org/bot${BOT_TOKEN()}/answerCallbackQuery`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ callback_query_id: cb.id }),
+        });
+
+        const k = key(chatId, userId);
+        const conv = conversations.get(k);
+
+        if (cbData === 'type_username' && conv?.state === 'awaiting_type') {
+          conv.data.offerType = 'username';
+          conv.state = 'awaiting_username';
+          await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
+          return;
+        }
+        if (cbData === 'type_number' && conv?.state === 'awaiting_type') {
+          conv.data.offerType = 'number';
+          conv.state = 'awaiting_username';
+          await sendMessage(chatId, 'Enter the <b>seller username</b> for this offer:');
+          return;
+        }
+        return;
+      }
 
     const { command, args } = parseCommand(text);
     const k = key(chatId, userId);
