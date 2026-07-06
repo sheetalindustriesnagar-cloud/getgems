@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { useState } from 'react';
+import { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import type { NextPageWithLayout } from './_app';
 import {
@@ -111,8 +111,29 @@ export default function Home() {
   const [collectionsShowAll, setCollectionsShowAll] = useState(false);
   const [giftsShowAll, setGiftsShowAll] = useState(false);
   const [stickersShowAll, setStickersShowAll] = useState(false);
-  const [galleryShowAll, setGalleryShowAll] = useState(false);
   const [auctionsShowAll, setAuctionsShowAll] = useState(false);
+  const [galleryCount, setGalleryCount] = useState(12);
+  const gallerySentinelRef = useRef<HTMLDivElement>(null);
+  const shuffledGallery = useMemo(() => shuffleGifts(localGifts), []);
+
+  const loadMoreGallery = useCallback(() => {
+    setGalleryCount((prev) => Math.min(prev + 12, 200));
+  }, []);
+
+  useEffect(() => {
+    const sentinel = gallerySentinelRef.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          loadMoreGallery();
+        }
+      },
+      { rootMargin: '200px' }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [loadMoreGallery]);
 
   const handleDotClick = (i: number) => {
     const el = document.querySelector('[data-banner-scroll]');
@@ -346,7 +367,7 @@ export default function Home() {
               <h2 className={styles.sectionTitle}>Gift Gallery</h2>
             </div>
             <div className={styles.galleryGrid}>
-              {shuffleGifts(localGifts).slice(0, galleryShowAll ? undefined : 6).map((item, i) => {
+              {shuffledGallery.slice(0, galleryCount).map((item) => {
                 const seed = item.id.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
                 const prices = ['125', '230', '100', '340', '75', '510', '45', '890'];
                 return (
@@ -374,11 +395,9 @@ export default function Home() {
                 );
               })}
             </div>
-            <div className={`${styles.centered} ${styles.mt24}`}>
-              <button className={styles.seeAllBtn} onClick={() => setGalleryShowAll(!galleryShowAll)}>
-                {galleryShowAll ? 'Show Less' : 'Show items'} <ChevronRightIcon />
-              </button>
-            </div>
+            {galleryCount < Math.min(localGifts.length, 200) && (
+              <div ref={gallerySentinelRef} style={{ height: 1 }} />
+            )}
           </motion.section>
 
           {/* ── EXPLORER ── */}
