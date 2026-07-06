@@ -249,11 +249,9 @@ const OfferPage: NextPageWithLayout = function OfferPage() {
               <img src={offer.nftImage} alt={username} className={styles.bannerImgLarge} />
             ) : (
               <div className={styles.generatedNftContent}>
-                <img
-                  src="/tg-logo.jpg"
-                  alt="Telegram"
-                  className={styles.tgLogoBig}
-                />
+                <div className={styles.tgLogoCircle}>
+                  <img src="/tg-logo.jpg" alt="Telegram" />
+                </div>
                 {/* Username badge */}
                 <div className={styles.usernameBadge}>
                   <span className={`${styles.usernameText} ${nunito.className}`}>{username}</span>

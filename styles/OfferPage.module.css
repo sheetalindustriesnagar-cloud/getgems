@@ -9,7 +9,7 @@
   height: 100dvh;
   color: #fff;
   font-family: 'Inter', sans-serif;
-  padding-bottom: 16px;
+  padding-bottom: 80px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -126,14 +126,26 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-bottom: 35px;
 }
 
-.tgLogoBig {
-  width: 140px;
-  height: 140px;
+.tgLogoCircle {
+  width: 160px;
+  height: 160px;
+  border-radius: 32px;
+  overflow: hidden;
   flex-shrink: 0;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tgLogoCircle img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
 }
 
 /* Username badge — dark maroon pill */
@@ -413,7 +425,7 @@
 
 /* ── Scroll Spacer ──────────────────────────────────────────────────────── */
 .scrollSpacer {
-  height: 100vh;
+  height: 180vh;
 }
 
 /* ── Modal Overlay ──────────────────────────────────────────────────────── */
