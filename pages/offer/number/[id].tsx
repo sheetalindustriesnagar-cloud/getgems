@@ -110,6 +110,15 @@ const OfferPage: NextPageWithLayout = function OfferPage() {
   const [showModal, setShowModal] = useState(false);
 
   useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    };
+  }, []);
+
+  useEffect(() => {
     if (!id || typeof id !== 'string') return;
     fetch(`/api/offers/${id}`).then(async res => {
       if (res.ok) {

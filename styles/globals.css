@@ -180,7 +180,6 @@ html {
   background-color: #18181b;
   margin: 0;
   padding: 0;
-  overflow: hidden;
 }
 
 body {
@@ -194,7 +193,6 @@ body {
   white-space: pre-line;
   margin: 0;
   padding: 0;
-  overflow: hidden;
 }
 
 /* Ensure Next.js root div has no accidental top gap */
