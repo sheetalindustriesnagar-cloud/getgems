@@ -16,7 +16,16 @@ export default function Document() {
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                document.body.dataset.colorScheme = 'dark';
+                try {
+                  const savedTheme = localStorage.getItem('theme');
+                  if (savedTheme === 'dark') {
+                    document.body.dataset.colorScheme = 'dark';
+                  } else {
+                    document.body.dataset.colorScheme = 'light';
+                  }
+                } catch (e) {
+                  document.body.dataset.colorScheme = 'light';
+                }
               })();
             `,
           }}

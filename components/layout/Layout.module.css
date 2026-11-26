@@ -7,10 +7,5 @@
 
 .main {
   flex: 1;
-}
-
-@media (max-width: 768px) {
-  .main {
-    padding-bottom: 70px;
-  }
+  width: 100%;
 }

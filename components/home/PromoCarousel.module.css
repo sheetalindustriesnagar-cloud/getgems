@@ -1,0 +1,155 @@
+.sliderContainer {
+  width: 100%;
+  max-width: var(--max_content_width, 1400px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.horizontalScroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  padding: 4px 16px;
+}
+
+.horizontalScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.sliderCol {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+
+.slide {
+  flex-shrink: 0;
+  width: 290px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .slide {
+    width: 320px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .slide {
+    width: 340px;
+  }
+}
+
+.pictureBanner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pictureBanner:hover {
+  transform: translateY(-2px);
+}
+
+.pictureBannerMedia {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius_cards_large, 20px);
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.bannerImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.pictureBanner:hover .bannerImg {
+  transform: scale(1.03);
+}
+
+.pictureBannerBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #0593ff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(5, 147, 255, 0.4);
+}
+
+.pictureBannerInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 0 2px;
+}
+
+.pictureBannerHeadline {
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--foreground_primary, #111827);
+  letter-spacing: 0.01em;
+}
+
+.pictureBannerSubtitle {
+  font-size: 13.5px;
+  color: var(--foreground_subhead, #7b7b85);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.dotsWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d1d5db;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.22s ease;
+}
+
+.dotActive {
+  width: 18px;
+  height: 6px;
+  border-radius: 100px;
+  background: #111827;
+}
+
+:global(body[data-color-scheme="dark"]) .pictureBannerMedia {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:global(body[data-color-scheme="dark"]) .dotActive {
+  background-color: #ffffff;
+}
+
+:global(body[data-color-scheme="dark"]) .dot {
+  background-color: rgba(255, 255, 255, 0.25);
+}

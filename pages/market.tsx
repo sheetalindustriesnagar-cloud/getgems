@@ -1,19 +1,31 @@
 import Head from 'next/head';
-import { useState } from 'react';
+import { useRouter } from 'next/router';
+import { useState, useEffect } from 'react';
 import { mockNFTs } from '@/data/mock';
 import { NFTCard } from '@/components/shared/NFTCard';
-import styles from '@/styles/MyItems.module.css'; // Reusing MyItems styles for grid and tabs
+import styles from '@/styles/MyItems.module.css';
 
 export default function MarketPage() {
-  const [filter, setFilter] = useState<'gifts' | 'stickers' | 'bundles' | 'numbers' | 'usernames'>('gifts');
+  const router = useRouter();
+  const [filter, setFilter] = useState<'deals' | 'gifts' | 'stickers' | 'bundles' | 'numbers' | 'usernames'>('deals');
 
   const tabs = [
+    { key: 'deals' as const, label: 'Deals' },
     { key: 'gifts' as const, label: 'Gifts' },
     { key: 'stickers' as const, label: 'Stickers' },
     { key: 'bundles' as const, label: 'Bundles' },
     { key: 'numbers' as const, label: 'Numbers' },
     { key: 'usernames' as const, label: 'Usernames' },
   ];
+
+  useEffect(() => {
+    if (router.isReady && router.query.tab) {
+      const tab = String(router.query.tab).toLowerCase();
+      if (['deals', 'gifts', 'stickers', 'bundles', 'numbers', 'usernames'].includes(tab)) {
+        setFilter(tab as any);
+      }
+    }
+  }, [router.isReady, router.query.tab]);
 
   return (
     <>
@@ -26,7 +38,10 @@ export default function MarketPage() {
             <button
               key={t.key}
               className={`${styles.tab} ${filter === t.key ? styles.tabActive : ''}`}
-              onClick={() => setFilter(t.key)}
+              onClick={() => {
+                setFilter(t.key);
+                router.push({ pathname: '/market', query: { tab: t.key } }, undefined, { shallow: true });
+              }}
             >
               {t.label}
             </button>

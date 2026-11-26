@@ -2,89 +2,398 @@
   position: relative;
 }
 
-/* Disconnected — "Connect Wallet" pill button */
+/* Disconnected — "Connect Wallet" button (curved rectangle, darker blue) */
 .connectBtn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: var(--button_primary_background);
+  background: #3069ff;
   color: #fff;
   border: none;
-  padding: 8px 16px;
-  border-radius: 1000px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.16s ease, transform 0.16s ease;
 }
 
 .connectBtn:hover {
-  background: var(--button_primary_background_hover);
-  box-shadow: 0 4px 16px rgba(48,105,255,0.3);
+  background: #1e54e4;
 }
 
-/* Mobile — shrink the button text */
 @media (max-width: 480px) {
   .connectBtn {
-    padding: 7px 12px;
+    height: 36px;
+    padding: 0 12px;
     font-size: 13px;
+    border-radius: 10px;
   }
 }
 
-/* Connected — just a round avatar */
-.connected {
+/* Connected Cluster: Cart Button + Profile Avatar Button */
+.connectedCluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Circular Buttons matching Getgems LibraryButton--tp-only-icon */
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--background_tint_card, #f3f5f8);
+  color: var(--foreground_primary, #111827);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: none;
   border: none;
   cursor: pointer;
-  padding: 0;
-  transition: opacity 0.2s ease;
+  text-decoration: none;
+  transition: background 0.16s ease;
+  flex-shrink: 0;
 }
 
-.connected:hover {
-  opacity: 0.85;
+.iconBtn:hover {
+  background: var(--background_hover, #e5e7eb);
 }
 
-.avatar {
-  width: 36px;
-  height: 36px;
+.avatarBtn {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
+  padding: 0;
+  border: none;
+  background: var(--background_tint_card, #f3f5f8);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+.avatarBtn:hover {
+  opacity: 0.9;
+}
+
+.avatarBtnActive {
+  box-shadow: 0 0 0 2px #3069ff;
+}
+
+.avatarImg {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--stroke_image_border, rgba(0, 0, 0, 0.08));
   object-fit: cover;
   display: block;
 }
 
-.dropdown {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  background: var(--background_content);
-  border: 1px solid var(--stroke_separator);
-  border-radius: 16px;
-  overflow: hidden;
-  min-width: 180px;
-  z-index: 200;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+@media (max-width: 480px) {
+  .iconBtn,
+  .avatarBtn,
+  .avatarImg {
+    width: 36px;
+    height: 36px;
+  }
 }
 
-.dropdownItem {
-  display: block;
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--foreground_primary);
+/* Authentic Getgems Profile Menu Popover (PanelHeaderPopup) */
+.profilePopup {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  background: var(--background_modal, #ffffff);
+  border: 1px solid var(--stroke_separator, #e5e7eb);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  z-index: 1000;
+  overflow: hidden;
+  animation: popupSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popupSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User Card (ProfileMenuUser) */
+.userCard {
+  background: var(--background_card, #ffffff);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 12px 12px 6px;
+  border: 1px solid var(--stroke_separator, #e5e7eb);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--stroke_image_border, rgba(0, 0, 0, 0.08));
+  flex-shrink: 0;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.userNameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.userName {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground_primary, #111827);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.verifiedDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.copyAddressBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--foreground_subhead, #7b7b85);
   background: none;
   border: none;
-  text-align: left;
+  padding: 0;
   cursor: pointer;
+  transition: color 0.15s ease;
 }
 
-.dropdownItem:hover {
-  background: var(--background_hover);
+.copyAddressBtn:hover {
+  color: var(--foreground_primary, #111827);
+}
+
+.viewProfileBtn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--background_tint_card, #f3f5f8);
+  color: var(--foreground_primary, #111827);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.viewProfileBtn:hover {
+  background: var(--background_hover, #e5e7eb);
+}
+
+/* Balance Card (ProfileMenuBalance) */
+.balanceCard {
+  background: var(--background_tint_card, #f3f3f5);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 6px 12px 10px;
+  border: 1px solid var(--stroke_separator, rgba(0, 0, 0, 0.05));
+}
+
+.balanceHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground_subhead, #7b7b85);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.buyTonTag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3069ff;
+  text-decoration: none;
+  text-transform: none;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(48, 105, 255, 0.1);
+  transition: background 0.15s ease;
+}
+
+.buyTonTag:hover {
+  background: rgba(48, 105, 255, 0.18);
+}
+
+.balanceValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--foreground_primary, #111827);
+}
+
+.balanceFiat {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground_subhead, #7b7b85);
+  margin-top: 2px;
+}
+
+/* Menu Actions List */
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 12px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground_primary, #111827);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.menuItem:hover {
+  background: var(--background_tint_card, #f3f5f8);
+}
+
+.menuItemLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.newBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 1000px;
+  background: #3069ff;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.divider {
+  height: 1px;
+  background: var(--stroke_separator, #e5e7eb);
+  margin: 6px 12px;
+}
+
+/* Theme Row */
+.themeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  margin: 0 12px;
+}
+
+.themeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.themeLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground_primary, #111827);
+}
+
+.themeSubhead {
+  font-size: 12px;
+  color: var(--foreground_subhead, #7b7b85);
+}
+
+.toggleSwitch {
+  width: 44px;
+  height: 24px;
+  border-radius: 1000px;
+  background: #d1d5db;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  padding: 2px;
+}
+
+.toggleSwitchActive {
+  background: #3069ff;
+}
+
+.toggleKnob {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.toggleSwitchActive .toggleKnob {
+  transform: translateX(20px);
+}
+
+/* Disconnect Button */
+.disconnectBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 24px);
+  margin: 6px 12px 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ff4e4e;
+  background: rgba(255, 78, 78, 0.08);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.disconnectBtn:hover {
+  background: rgba(255, 78, 78, 0.16);
 }

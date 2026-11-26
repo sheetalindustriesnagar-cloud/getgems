@@ -1,0 +1,1654 @@
+/* ==========================================================================
+   Getgems Swap UI Module — Completely Rebuilt from Scratch (Mobile-First)
+   - Dedicated lines for "You Pay", "You Receive", and "Destination Address"
+   - Strict zero-text-break typography across all mobile viewports (down to 320px)
+   - Native Telegram Mini App & Getgems aesthetics with 1:1 Light/Dark theme parity
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page Layout & Viewport Containers
+   -------------------------------------------------------------------------- */
+.pageContainer {
+  min-height: calc(100vh - 60px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 12px 64px;
+  background-color: var(--background_page, #f3f3f5);
+  color: var(--foreground_primary, #000000);
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .pageContainer {
+    padding: 32px 16px 80px;
+  }
+}
+
+.swapContainer {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+   2. Segmented Top Navigation (Swap / History)
+   -------------------------------------------------------------------------- */
+.topNavRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4px;
+}
+
+.segmentedTabs {
+  display: flex;
+  align-items: center;
+  background: var(--segment_background, rgba(24, 24, 26, 0.08));
+  border-radius: 100px;
+  padding: 3px;
+  gap: 2px;
+}
+
+:global(body[data-color-scheme="dark"]) .segmentedTabs {
+  background: rgba(229, 229, 234, 0.08);
+}
+
+.segmentTab {
+  background: transparent;
+  border: none;
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground_subhead, #7b7b85);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.segmentTabActive {
+  background: var(--background_content, #ffffff);
+  color: var(--foreground_primary, #000000);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+:global(body[data-color-scheme="dark"]) .segmentTabActive {
+  background: #2a2a2d;
+  color: #ffffff;
+}
+
+.liveRateBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--foreground_subhead, #7b7b85);
+  background: var(--background_content, #ffffff);
+  border: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.08));
+  border-radius: 100px;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .liveRateBadge {
+  background: #18181a;
+  border-color: rgba(229, 229, 234, 0.08);
+  color: #8c8c93;
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
+  animation: pulseGreen 2s infinite;
+}
+
+@keyframes pulseGreen {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* --------------------------------------------------------------------------
+   3. Main Swap Card
+   -------------------------------------------------------------------------- */
+.swapCard {
+  background: var(--background_content, #ffffff);
+  border: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.08));
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .swapCard {
+    border-radius: 24px;
+    padding: 20px;
+    gap: 14px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .swapCard {
+  background: #18181a;
+  border-color: rgba(229, 229, 234, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.36);
+}
+
+/* --------------------------------------------------------------------------
+   4. Swap Boxes & Central Direction Switcher
+   -------------------------------------------------------------------------- */
+.swapBoxesGroup {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  gap: 6px;
+}
+
+/* Central Divider / Swap Switcher Button */
+.swapDividerWrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.swapFlipBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--background_content, #ffffff);
+  border: 3px solid var(--background_page, #f3f3f5);
+  color: var(--foreground_subhead, #7b7b85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .swapFlipBtn {
+  background: #1e1e21;
+  border-color: #18181a;
+  color: #a9a9b2;
+}
+
+.swapFlipBtn:hover,
+.swapFlipBtn:active {
+  background: var(--button_primary_background, #3069ff);
+  color: #ffffff;
+  transform: rotate(180deg) scale(1.05);
+}
+
+/* Swap Field Box */
+.swapBox {
+  background: var(--background_page, #f7f7f9);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .swapBox {
+    border-radius: 18px;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .swapBox {
+  background: #121213;
+  border-color: rgba(229, 229, 234, 0.04);
+}
+
+.swapBox:focus-within {
+  border-color: rgba(48, 105, 255, 0.4);
+  background: var(--background_content, #ffffff);
+  box-shadow: 0 0 0 3px rgba(48, 105, 255, 0.08);
+}
+
+:global(body[data-color-scheme="dark"]) .swapBox:focus-within {
+  background: #141416;
+  border-color: rgba(48, 105, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(48, 105, 255, 0.15);
+}
+
+/* Dedicated Line 1: Label Header */
+.boxHeaderLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.boxLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground_subhead, #7b7b85);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.badgePill {
+  font-size: 11px;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 2px 7px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* Dedicated Line 2: Amount Input & Token Pill */
+.boxMainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.amountInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground_primary, #000000);
+  padding: 0;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+:global(body[data-color-scheme="dark"]) .amountInput {
+  color: #ffffff;
+}
+
+.amountInput::placeholder {
+  color: var(--foreground_tertiary, #a9a9b2);
+  font-weight: 600;
+}
+
+.amountDisplay {
+  flex: 1;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground_primary, #000000);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+:global(body[data-color-scheme="dark"]) .amountDisplay {
+  color: #ffffff;
+}
+
+/* Token Selector Trigger Pill */
+.tokenPillTrigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--background_content, #ffffff);
+  border: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.1));
+  border-radius: 100px;
+  padding: 4px 10px 4px 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 640px) {
+  .tokenPillTrigger {
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .tokenPillTrigger {
+  background: #202023;
+  border-color: rgba(229, 229, 234, 0.1);
+}
+
+.tokenPillTrigger:hover,
+.tokenPillTrigger:active {
+  background: var(--background_hover, #f3f3f5);
+  border-color: rgba(48, 105, 255, 0.3);
+}
+
+:global(body[data-color-scheme="dark"]) .tokenPillTrigger:hover,
+:global(body[data-color-scheme="dark"]) .tokenPillTrigger:active {
+  background: #2a2a2e;
+}
+
+.tokenImg {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .tokenImg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.tokenPillText {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.tokenPillSymbol {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground_primary, #000);
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .tokenPillSymbol {
+    font-size: 15px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .tokenPillSymbol {
+  color: #fff;
+}
+
+.tokenPillBadge {
+  background: rgba(19, 19, 20, 0.06);
+  color: var(--foreground_subhead, #7b7b85);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .tokenPillBadge {
+  background: rgba(229, 229, 234, 0.1);
+  color: #a9a9b2;
+}
+
+.tokenPillChevron {
+  color: var(--foreground_subhead, #7b7b85);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Locked Destination Token (TON) */
+.lockedTonPill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 136, 204, 0.08);
+  border: 1px solid rgba(0, 136, 204, 0.2);
+  border-radius: 100px;
+  padding: 4px 10px 4px 6px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .lockedTonPill {
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .lockedTonPill {
+  background: rgba(0, 136, 204, 0.15);
+  border-color: rgba(0, 136, 204, 0.3);
+}
+
+/* Dedicated Line 3: Fiat Equivalent & Live Price */
+.boxSubLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 12px;
+  color: var(--foreground_subhead, #7b7b85);
+  font-weight: 500;
+}
+
+.subText {
+  color: var(--foreground_subhead, #7b7b85);
+  white-space: nowrap;
+}
+
+.subRateText {
+  color: var(--foreground_secondary, #8a8a93);
+  white-space: nowrap;
+}
+
+.feeNoticeGreen {
+  color: #10b981;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Dedicated Line 4: Quick Presets Bar */
+.presetsRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 2px;
+}
+
+.presetsRow::-webkit-scrollbar {
+  display: none;
+}
+
+.presetButton {
+  background: var(--background_hover, rgba(19, 19, 20, 0.05));
+  border: none;
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--foreground_subhead, #7b7b85);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .presetButton {
+  background: rgba(229, 229, 234, 0.07);
+  color: var(--foreground_subhead, #8c8c93);
+}
+
+.presetButton:hover,
+.presetButton:active {
+  background: rgba(48, 105, 255, 0.12);
+  color: var(--button_primary_background, #3069ff);
+}
+
+/* --------------------------------------------------------------------------
+   5. Destination Address Card
+   -------------------------------------------------------------------------- */
+.addressCard {
+  background: var(--background_page, #f7f7f9);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .addressCard {
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .addressCard {
+  background: #121213;
+  border-color: rgba(229, 229, 234, 0.04);
+}
+
+.addressCard:focus-within {
+  border-color: rgba(48, 105, 255, 0.4);
+  background: var(--background_content, #ffffff);
+  box-shadow: 0 0 0 3px rgba(48, 105, 255, 0.08);
+}
+
+:global(body[data-color-scheme="dark"]) .addressCard:focus-within {
+  background: #141416;
+  border-color: rgba(48, 105, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(48, 105, 255, 0.15);
+}
+
+/* Dedicated Line 1: Label Header */
+.addressHeaderLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.addressTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground_subhead, #7b7b85);
+  white-space: nowrap;
+}
+
+/* Dedicated Line 2: Connected Wallet Quick Chip */
+.connectedWalletRow {
+  display: flex;
+  width: 100%;
+}
+
+.useWalletChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(48, 105, 255, 0.08);
+  border: 1px solid rgba(48, 105, 255, 0.2);
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--button_primary_background, #3069ff);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.useWalletChip:hover,
+.useWalletChip:active {
+  background: rgba(48, 105, 255, 0.15);
+  border-color: var(--button_primary_background, #3069ff);
+}
+
+/* Dedicated Line 3: Address Input & Action Buttons */
+.addressFieldRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.addressTextInput {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--foreground_primary, #000);
+  min-width: 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .addressTextInput {
+    font-size: 14px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .addressTextInput {
+  color: #fff;
+}
+
+.addressTextInput::placeholder {
+  color: var(--foreground_tertiary, #a9a9b2);
+}
+
+.actionBtnSmall {
+  background: var(--background_hover, rgba(19, 19, 20, 0.06));
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--button_primary_background, #3069ff);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .actionBtnSmall {
+  background: rgba(229, 229, 234, 0.1);
+}
+
+.actionBtnSmall:hover,
+.actionBtnSmall:active {
+  background: rgba(48, 105, 255, 0.15);
+}
+
+.clearFieldBtn {
+  background: transparent;
+  border: none;
+  color: var(--foreground_subhead, #7b7b85);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Dedicated Line 4: Validation Status */
+.statusFeedbackLine {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1.3;
+  width: 100%;
+}
+
+.feedbackValid {
+  color: #10b981;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.feedbackInvalid {
+  color: #ef4444;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   6. Collapsible Refund Address Drawer
+   -------------------------------------------------------------------------- */
+.refundToggleLine {
+  display: flex;
+  align-items: center;
+}
+
+.refundToggle {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  color: var(--foreground_subhead, #7b7b85);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.refundToggle:hover,
+.refundToggle:active {
+  color: var(--button_primary_background, #3069ff);
+}
+
+.refundBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--background_page, #f7f7f9);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+:global(body[data-color-scheme="dark"]) .refundBox {
+  background: #121213;
+}
+
+/* --------------------------------------------------------------------------
+   7. Compact Metrics / Info Strip
+   -------------------------------------------------------------------------- */
+.metricsStrip {
+  background: var(--background_page, #f7f7f9);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .metricsStrip {
+    border-radius: 16px;
+    padding: 12px 16px;
+    gap: 8px;
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .metricsStrip {
+  background: #141416;
+}
+
+.metricRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground_subhead, #7b7b85);
+  white-space: nowrap;
+}
+
+.metricRow strong {
+  color: var(--foreground_primary, #000);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .metricRow strong {
+  color: #fff;
+}
+
+.highlightGreen {
+  color: #10b981 !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   8. Ergonomic Main Action Button (CTA)
+   -------------------------------------------------------------------------- */
+.mainActionButton {
+  width: 100%;
+  height: 50px;
+  background: var(--button_primary_background, #3069ff);
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(48, 105, 255, 0.25);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 16px;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 640px) {
+  .mainActionButton {
+    height: 52px;
+    font-size: 16px;
+  }
+}
+
+.mainActionButton:hover:not(:disabled),
+.mainActionButton:active:not(:disabled) {
+  background: #2554db;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(48, 105, 255, 0.35);
+}
+
+.mainActionButton:disabled {
+  background: var(--background_hover, rgba(19, 19, 20, 0.08));
+  color: var(--foreground_subhead, #7b7b85);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+:global(body[data-color-scheme="dark"]) .mainActionButton:disabled {
+  background: rgba(229, 229, 234, 0.08);
+  color: #606066;
+}
+
+/* --------------------------------------------------------------------------
+   9. Mobile-First Bottom Sheet & Modal System
+   -------------------------------------------------------------------------- */
+.sheetOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: flex-end; /* Bottom sheet on mobile */
+  justify-content: center;
+  padding: 0;
+  z-index: 1000;
+}
+
+@media (min-width: 640px) {
+  .sheetOverlay {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.sheetCard {
+  background: var(--background_content, #ffffff);
+  border: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.1));
+  border-radius: 24px 24px 0 0; /* Bottom sheet on mobile */
+  width: 100%;
+  max-width: 440px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+@media (min-width: 640px) {
+  .sheetCard {
+    border-radius: 24px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+  }
+}
+
+:global(body[data-color-scheme="dark"]) .sheetCard {
+  background: #18181a;
+  border-color: rgba(229, 229, 234, 0.1);
+}
+
+.grabBar {
+  width: 36px;
+  height: 4px;
+  background: var(--stroke_separator, rgba(19, 19, 20, 0.2));
+  border-radius: 10px;
+  margin: 10px auto 2px;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .grabBar {
+    display: none;
+  }
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.06));
+}
+
+:global(body[data-color-scheme="dark"]) .sheetHeader {
+  border-color: rgba(229, 229, 234, 0.08);
+}
+
+.sheetTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--foreground_primary, #000);
+  margin: 0;
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .sheetTitle {
+  color: #fff;
+}
+
+.sheetCloseBtn {
+  background: var(--background_hover, rgba(19, 19, 20, 0.06));
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--foreground_subhead, #7b7b85);
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .sheetCloseBtn {
+  background: rgba(229, 229, 234, 0.1);
+  color: #a9a9b2;
+}
+
+/* Token Selector Components */
+.searchBoxWrap {
+  padding: 10px 16px 6px;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--background_page, #f3f3f5);
+  border-radius: 12px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+:global(body[data-color-scheme="dark"]) .searchBar {
+  background: #121213;
+}
+
+.searchBar:focus-within {
+  border-color: var(--button_primary_background, #3069ff);
+  background: var(--background_content, #ffffff);
+}
+
+:global(body[data-color-scheme="dark"]) .searchBar:focus-within {
+  background: #18181a;
+}
+
+.searchField {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--foreground_primary, #000);
+  min-width: 0;
+}
+
+:global(body[data-color-scheme="dark"]) .searchField {
+  color: #fff;
+}
+
+.networkPillsScroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 4px 16px 8px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.networkPillsScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.networkPill {
+  background: var(--background_page, #f3f3f5);
+  border: none;
+  border-radius: 100px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground_subhead, #7b7b85);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .networkPill {
+  background: #141416;
+  color: #8c8c93;
+}
+
+.networkPillActive {
+  background: var(--button_primary_background, #3069ff);
+  color: #fff !important;
+}
+
+.tokenItemsList {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  max-height: 50vh;
+  padding: 4px 10px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .tokenItemsList {
+    max-height: 380px;
+    padding: 6px 12px 16px;
+  }
+}
+
+.tokenRowItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tokenRowItem:hover,
+.tokenRowItem:active {
+  background: var(--background_page, #f3f3f5);
+}
+
+:global(body[data-color-scheme="dark"]) .tokenRowItem:hover,
+:global(body[data-color-scheme="dark"]) .tokenRowItem:active {
+  background: #202023;
+}
+
+.tokenRowItemSelected {
+  background: rgba(48, 105, 255, 0.08);
+}
+
+:global(body[data-color-scheme="dark"]) .tokenRowItemSelected {
+  background: rgba(48, 105, 255, 0.16);
+}
+
+.tokenRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tokenRowDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tokenRowSymbolLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.tokenRowSymbol {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground_primary, #000);
+}
+
+:global(body[data-color-scheme="dark"]) .tokenRowSymbol {
+  color: #fff;
+}
+
+.tokenRowNetworkBadge {
+  background: rgba(19, 19, 20, 0.06);
+  color: var(--foreground_subhead, #7b7b85);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .tokenRowNetworkBadge {
+  background: rgba(229, 229, 234, 0.1);
+  color: #a9a9b2;
+}
+
+.tokenRowSub {
+  font-size: 12px;
+  color: var(--foreground_subhead, #7b7b85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tokenRowRight {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.tokenRowPrice {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground_primary, #000);
+}
+
+:global(body[data-color-scheme="dark"]) .tokenRowPrice {
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   10. Confirmation Sheet Specifics
+   -------------------------------------------------------------------------- */
+.confirmSheetBody {
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.routeReviewCard {
+  background: var(--background_page, #f7f7f9);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:global(body[data-color-scheme="dark"]) .routeReviewCard {
+  background: #121213;
+}
+
+.routeTokenRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.routeTokenLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.routeAmountVal {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--foreground_primary, #000);
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .routeAmountVal {
+  color: #fff;
+}
+
+.routeArrowLine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground_subhead, #7b7b85);
+  margin: -2px 0;
+}
+
+.confirmSummaryList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  padding: 0 2px;
+}
+
+.confirmSummaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--foreground_subhead, #7b7b85);
+  white-space: nowrap;
+}
+
+.confirmSummaryRow strong {
+  color: var(--foreground_primary, #000);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .confirmSummaryRow strong {
+  color: #fff;
+}
+
+.securityPillNotice {
+  background: rgba(48, 105, 255, 0.06);
+  border: 1px solid rgba(48, 105, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--foreground_subhead, #7b7b85);
+  line-height: 1.4;
+}
+
+:global(body[data-color-scheme="dark"]) .securityPillNotice {
+  background: rgba(48, 105, 255, 0.1);
+  color: #8c8c93;
+}
+
+.buttonRowTwo {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.secondaryCancelBtn {
+  flex: 1;
+  height: 48px;
+  background: var(--background_page, #f3f3f5);
+  color: var(--foreground_primary, #000);
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .secondaryCancelBtn {
+  background: #202023;
+  color: #fff;
+}
+
+.secondaryCancelBtn:hover,
+.secondaryCancelBtn:active {
+  background: var(--stroke_separator, rgba(19, 19, 20, 0.1));
+}
+
+/* --------------------------------------------------------------------------
+   11. Deposit & Order Tracking View (SwapOrderView)
+   -------------------------------------------------------------------------- */
+.orderViewWrap {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.orderNavHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.backArrowBtn {
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--foreground_subhead, #7b7b85);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.backArrowBtn:hover,
+.backArrowBtn:active {
+  color: var(--button_primary_background, #3069ff);
+}
+
+.orderTagBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--background_content, #fff);
+  border: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.1));
+  border-radius: 100px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--foreground_primary, #000);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .orderTagBtn {
+  background: #18181a;
+  border-color: rgba(229, 229, 234, 0.1);
+  color: #fff;
+}
+
+/* Timeline */
+.timelineStepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stepCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.stepDot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--background_hover, rgba(19, 19, 20, 0.08));
+  color: var(--foreground_subhead, #7b7b85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+:global(body[data-color-scheme="dark"]) .stepDot {
+  background: rgba(229, 229, 234, 0.1);
+}
+
+.stepDotActive {
+  background: var(--button_primary_background, #3069ff);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(48, 105, 255, 0.2);
+  animation: pulseBlue 2s infinite;
+}
+
+.stepDotDone {
+  background: #10b981;
+  color: #fff;
+}
+
+.stepTitle {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--foreground_subhead, #7b7b85);
+  white-space: nowrap;
+}
+
+.stepTitleActive {
+  color: var(--button_primary_background, #3069ff);
+  font-weight: 700;
+}
+
+.stepConnector {
+  position: absolute;
+  top: 13px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: var(--stroke_separator, rgba(19, 19, 20, 0.1));
+  z-index: 1;
+}
+
+:global(body[data-color-scheme="dark"]) .stepConnector {
+  background: rgba(229, 229, 234, 0.1);
+}
+
+@keyframes pulseBlue {
+  0% { box-shadow: 0 0 0 0 rgba(48, 105, 255, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(48, 105, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(48, 105, 255, 0); }
+}
+
+/* Deposit Hero */
+.depositCard {
+  background: var(--background_page, #f7f7f9);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+:global(body[data-color-scheme="dark"]) .depositCard {
+  background: #121213;
+}
+
+.amountBoxInner {
+  background: var(--background_content, #fff);
+  border: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.08));
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+:global(body[data-color-scheme="dark"]) .amountBoxInner {
+  background: #18181a;
+  border-color: rgba(229, 229, 234, 0.08);
+}
+
+.amountHeroNum {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--foreground_primary, #000);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .amountHeroNum {
+  color: #fff;
+}
+
+.warningBannerPill {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #b45309;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+:global(body[data-color-scheme="dark"]) .warningBannerPill {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.addressBoxInner {
+  background: var(--background_content, #fff);
+  border: 1px solid var(--stroke_separator, rgba(19, 19, 20, 0.08));
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+:global(body[data-color-scheme="dark"]) .addressBoxInner {
+  background: #18181a;
+  border-color: rgba(229, 229, 234, 0.08);
+}
+
+.addressHeroText {
+  font-family: monospace;
+  font-size: 12px;
+  word-break: break-all;
+  color: var(--foreground_primary, #000);
+  line-height: 1.4;
+}
+
+:global(body[data-color-scheme="dark"]) .addressHeroText {
+  color: #fff;
+}
+
+.copyDepositAddressBtn {
+  background: var(--button_primary_background, #3069ff);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.copyDepositAddressBtn:hover,
+.copyDepositAddressBtn:active {
+  background: #2554db;
+}
+
+.qrContainerBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: #fff;
+  border-radius: 14px;
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.countdownPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground_subhead, #7b7b85);
+  align-self: center;
+  white-space: nowrap;
+}
+
+.countdownWarning {
+  color: #ef4444;
+}
+
+/* History List inside Tab */
+.historyCardItem {
+  background: var(--background_page, #f7f7f9);
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:global(body[data-color-scheme="dark"]) .historyCardItem {
+  background: #141416;
+}
+
+.historyCardItem:hover,
+.historyCardItem:active {
+  border-color: rgba(48, 105, 255, 0.3);
+}
+
+.historyItemHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--foreground_subhead, #7b7b85);
+  white-space: nowrap;
+}
+
+.historyItemBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground_primary, #000);
+  white-space: nowrap;
+}
+
+:global(body[data-color-scheme="dark"]) .historyItemBody {
+  color: #fff;
+}
+
+.statusTag {
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.statusAwaiting {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+
+.statusConfirming {
+  background: rgba(48, 105, 255, 0.15);
+  color: var(--button_primary_background, #3069ff);
+}
+
+.statusCompleted {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.statusExpired {
+  background: rgba(107, 114, 128, 0.15);
+  color: #6b7280;
+}
+
+.emptyStateCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  gap: 10px;
+  color: var(--foreground_subhead, #7b7b85);
+  text-align: center;
+}

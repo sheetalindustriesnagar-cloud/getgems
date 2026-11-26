@@ -1,6 +1,10 @@
+@import './getgems-official-global.css';
+@import './getgems-official-page.css';
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
 :root {
+  --panel_header_height: 60px;
+  --tg_inset_top: 0px;
   --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 
   --max_content_width: 1920px;
@@ -83,35 +87,103 @@
 }
 
 body {
-  --accents_accent: #3069ff;
-  --accents_accent_hover: #4076ff;
-  --accents_accent_alpha_08: #3069ff14;
-  --accents_destructive: #ff5c5c;
-  --background_page: #000;
-  --background_content: #000;
+  --accents_accent: #1D8FE1;
+  --accents_accent_hover: #1675ba;
+  --accents_accent_alpha_08: rgba(29, 143, 225, 0.08);
+  --accents_destructive: #ef4444;
+  --background_page: #ffffff;
+  --background_content: #ffffff;
   --background_content_alpha_0: transparent;
-  --background_modal: #111;
+  --background_modal: #ffffff;
   --background_modal_alpha_0: transparent;
-  --background_card: #000;
-  --background_tint_card: #111;
-  --background_tint_card_modal: #111;
+  --background_card: #ffffff;
+  --background_tint_card: #f3f5f8;
+  --background_tint_card_modal: #f4f6f9;
+  --background_secondary: #f4f6f9;
+  --background_snackbar: rgba(17, 24, 39, 0.9);
+  --background_content_alpha: rgba(255, 255, 255, 0.95);
+  --background_skeleton: rgba(0, 0, 0, 0.04);
+  --background_hover: #f3f5f8;
+  --background_hover_alpha: rgba(0, 0, 0, 0.04);
+  --background_header: #ffffff;
+  --background_tooltip: rgba(17, 24, 39, 0.95);
+  --background_tabbar: rgba(255, 255, 255, 0.85);
+  --foreground_primary: #111827;
+  --foreground_subhead: #374151;
+  --foreground_secondary: #6B7280;
+  --foreground_tertiary: #9CA3AF;
+  --button_primary_background: #3069ff;
+  --button_primary_background_hover: #1e54e4;
+  --button_primary_foreground: #ffffff;
+  --button_secondary_background: #f3f5f8;
+  --button_secondary_background_hover: #e5e7eb;
+  --button_secondary_foreground: #111827;
+  --button_contrast_background: #111827;
+  --button_contrast_background_hover: #1f2937;
+  --button_destructive_background: #ef4444;
+  --button_destructive_background_hover: #dc2626;
+  --button_destructive_foreground: #ffffff;
+  --button_switch_indicator: #ffffff;
+  --stroke_separator: #e5e7eb;
+  --stroke_image_border: #e5e7eb;
+  --segment_background: #f3f5f8;
+  --segment_active_background: #ffffff;
+  --segment_active_foreground: #111827;
+  --segment_disable_foreground: #9ca3af;
+  --input_default: #f3f5f8;
+  --input_error: #fef2f2;
+  --input_error_stroke: #ef4444;
+  --dynamic_gray: #6b7280;
+  --dynamic_red: #ef4444;
+  --dynamic_red_alpha_10: rgba(239, 68, 68, 0.1);
+  --dynamic_green: #10b981;
+  --dynamic_green_alpha_12: rgba(16, 185, 129, 0.12);
+  --dynamic_orange: #f59e0b;
+  --dynamic_orange_alpha_10: rgba(245, 158, 11, 0.1);
+  --dynamic_violet: #8b5cf6;
+  --dynamic_purple: #8b5cf6;
+  --dynamic_purple_alpha_10: rgba(139, 92, 246, 0.1);
+  --dynamic_mint: #06b6d4;
+  --dynamic_mint_alpha_12: rgba(6, 182, 212, 0.12);
+  --dynamic_pink: #ec4899;
+  --dynamic_pink_alpha_10: rgba(236, 72, 153, 0.1);
+  --gradient_content_vertical: linear-gradient(180deg, rgba(255,255,255,0), #ffffff);
+  --gradient_modal_vertical: linear-gradient(180deg, rgba(255,255,255,0), #ffffff);
+  --scrolbar_thumb_color: #d1d5db;
+  --scrolbar_thumb_hover_color: #9ca3af;
+}
+
+body[data-color-scheme="dark"] {
+  --accents_accent: #1D8FE1;
+  --accents_accent_hover: #4076ff;
+  --accents_accent_alpha_08: rgba(29, 143, 225, 0.14);
+  --accents_destructive: #ff5c5c;
+  --background_page: #0d0e12;
+  --background_content: #0d0e12;
+  --background_content_alpha_0: transparent;
+  --background_modal: #121318;
+  --background_modal_alpha_0: transparent;
+  --background_card: #121318;
+  --background_tint_card: #181a22;
+  --background_tint_card_modal: #181a22;
+  --background_secondary: #181a22;
   --background_snackbar: rgba(255,255,255,0.1);
-  --background_content_alpha: rgba(0,0,0,0.9);
+  --background_content_alpha: rgba(13,14,18,0.95);
   --background_skeleton: rgba(255,255,255,0.04);
-  --background_hover: #111;
+  --background_hover: #181a22;
   --background_hover_alpha: rgba(255,255,255,0.04);
-  --background_header: #000;
+  --background_header: #0d0e12;
   --background_tooltip: rgba(0,0,0,0.95);
   --background_tabbar: rgba(10,10,10,0.6);
   --foreground_primary: #ffffff;
   --foreground_subhead: rgba(255,255,255,0.85);
-  --foreground_secondary: rgba(255,255,255,0.8);
-  --foreground_tertiary: rgba(255,255,255,0.5);
+  --foreground_secondary: rgba(255,255,255,0.7);
+  --foreground_tertiary: rgba(255,255,255,0.45);
   --button_primary_background: #3069ff;
-  --button_primary_background_hover: #4076ff;
+  --button_primary_background_hover: #1e54e4;
   --button_primary_foreground: #ffffff;
-  --button_secondary_background: rgba(255,255,255,0.06);
-  --button_secondary_background_hover: rgba(255,255,255,0.1);
+  --button_secondary_background: rgba(255,255,255,0.08);
+  --button_secondary_background_hover: rgba(255,255,255,0.12);
   --button_secondary_foreground: #ffffff;
   --button_contrast_background: #1a1a1a;
   --button_contrast_background_hover: #222222;
@@ -119,10 +191,10 @@ body {
   --button_destructive_background_hover: #ff7676;
   --button_destructive_foreground: #ffffff;
   --button_switch_indicator: #ffffff;
-  --stroke_separator: rgba(255,255,255,0.15);
-  --stroke_image_border: rgba(255,255,255,0.15);
+  --stroke_separator: rgba(255,255,255,0.1);
+  --stroke_image_border: rgba(255,255,255,0.1);
   --segment_background: rgba(255,255,255,0.06);
-  --segment_active_background: #1a1a1a;
+  --segment_active_background: #181a22;
   --segment_active_foreground: #ffffff;
   --segment_disable_foreground: rgba(255,255,255,0.4);
   --input_default: rgba(255,255,255,0.04);
@@ -130,22 +202,10 @@ body {
   --input_error_stroke: #ff5c5c;
   --dynamic_gray: #a3adb8;
   --dynamic_red: #ff3347;
-  --dynamic_red_alpha_10: #ff33471a;
   --dynamic_green: #4bb34b;
-  --dynamic_green_alpha_12: #4bb34b1f;
   --dynamic_orange: #ffa800;
-  --dynamic_orange_alpha_10: #ffa8001a;
   --dynamic_violet: #8f44d6;
   --dynamic_purple: #937ff5;
-  --dynamic_purple_alpha_10: #937ff51a;
-  --dynamic_purple_alpha_90: #937ff5e6;
-  --dynamic_mint: #5beaea;
-  --dynamic_mint_alpha_12: #5beaea1f;
-  --dynamic_pink: #ff1dcd;
-  --dynamic_pink_alpha_10: #ff1dcd1a;
-  --dynamic_night_blue: #334552;
-  --dynamic_sky_blue: #3cb3ff;
-  --dynamic_sky_blue_alpha_12: #3cb3ff1f;
   --gradient_content_vertical: linear-gradient(180deg,#11111100,#111111);
   --gradient_modal_vertical: linear-gradient(180deg,#1a1a1a00,#1a1a1a);
   --scrolbar_thumb_color: #6b6b6b;
@@ -161,7 +221,7 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  color: #ffffff;
+  color: var(--foreground_primary);
   font-weight: 600;
 }
 
@@ -177,7 +237,7 @@ html {
   text-size-adjust: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
   scrollbar-gutter: stable;
-  background-color: #18181b;
+  background-color: var(--background_page);
   margin: 0;
   padding: 0;
 }
